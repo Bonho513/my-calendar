@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 檢查 index.html 與原始檔一致
+        run: node scripts/build.mjs --check
+
+      - name: 單元測試（同步伺服器、加密、還原、回顧）
+        run: node --test "tests/unit/*.test.mjs"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安裝瀏覽器
+        run: |
+          pip install playwright==1.* pytest
+          python -m playwright install --with-deps chromium
+
+      - name: 端對端測試
+        run: python -m pytest -q tests/e2e
+
+      - name: 保存失敗時的建置結果
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: |
+            index.html
+            dist/
