@@ -1,0 +1,16 @@
+<!-- Note editor -->
+<div class="overlay" id="ovNote"><div class="sheet" role="dialog" aria-label="編輯記事">
+  <h3><span id="ntHead">新增優惠券</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div class="ntseg" id="ntKind"><button data-k="coupon">優惠券</button><button data-k="note">記事</button></div>
+  <details class="ntpaste" id="ntPasteBox"><summary>貼上文字自動填寫</summary><textarea id="ntPaste" placeholder="把優惠訊息或券上的文字貼在這裏"></textarea><button class="btn ghost" id="ntParse">自動填寫</button></details>
+  <div class="field"><label for="ntTitle" id="ntTitleL">商戶或名稱</label><input id="ntTitle" autocomplete="off"></div>
+  <div class="ntcp">
+    <div class="field"><label for="ntValue">優惠內容</label><input id="ntValue" autocomplete="off" placeholder="例如：滿 $200 減 $30"></div>
+    <div class="row field"><div><label for="ntCode">優惠碼</label><input id="ntCode" autocomplete="off" autocapitalize="characters" placeholder="可留空"></div><div><label for="ntExp">到期日</label><input id="ntExp" type="date"></div></div>
+    <div class="field"><label class="toggle">到期日顯示在日曆<input type="checkbox" id="ntCal"></label></div>
+  </div>
+  <div class="field"><label for="ntBody" id="ntBodyL">使用條件及備註</label><textarea id="ntBody" style="min-height:72px"></textarea></div>
+  <div class="field"><label class="toggle">置頂於今日頁<input type="checkbox" id="ntPin"></label></div>
+  <div class="actions"><button class="btn danger" id="ntDel">刪除</button><button class="btn ghost" id="ntUse">標記已使用</button><button class="btn primary" id="ntSave">儲存</button></div>
+</div></div>
+

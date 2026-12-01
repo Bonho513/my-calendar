@@ -1,0 +1,17 @@
+<!-- Google Drive help -->
+<div class="overlay" id="ovGd"><div class="sheet" role="dialog" aria-label="Google Drive 同步設定">
+  <h3><span>設定 Google Drive 同步</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <p class="hint" style="margin:0 0 6px">建議在電腦上完成，約需 5 分鐘，只需設定一次。</p>
+  <ol class="steps">
+    <li>在電腦開啟 <b>script.google.com</b>，以你的 Google 帳號登入，點選「新專案」</li>
+    <li>刪除編輯器內的預設內容，貼上<b>伺服器程式碼</b><span class="sub">點選下方「複製伺服器程式碼」。程式碼已包含你的同步密碼，無須修改。</span></li>
+    <li>點選「儲存」，再點選右上角 <b>部署 → 新增部署作業</b></li>
+    <li>類型選擇 <b>網頁應用程式</b><span class="sub">執行身分選「我」；具有存取權的使用者選「所有人」；然後點選「部署」。</span></li>
+    <li>點選 <b>授權存取</b> 並選擇你的 Google 帳號<span class="sub">如出現「Google 尚未驗證這個應用程式」，點選「進階」→「前往（不安全）」→「允許」。這是你自己的程式，只會讀寫 my-calendar-data.json 這個檔案。</span></li>
+    <li>複製 <b>網頁應用程式網址</b>，貼到設定中的「Apps Script 網址」，點選「連接 Google Drive」</li>
+    <li>在其他裝置開啟日曆 App，同步方式選 Google Drive，填入<b>同一網址及同步密碼</b></li>
+  </ol>
+  <p class="hint">已部署舊版本？貼上新程式碼並儲存後，點選「部署 → 管理部署作業 → 編輯（鉛筆圖示）」，版本選「新版本」再點選「部署」即可，網址維持不變。</p>
+  <div class="actions" style="margin-top:14px"><button class="btn primary" id="gdCopy">複製伺服器程式碼</button><button class="btn ghost" data-close>完成</button></div>
+</div></div>
+

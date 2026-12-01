@@ -1,0 +1,17 @@
+/* ---------- day strip / metrics ---------- */
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px}
+.pill{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 10px;border-radius:16px;cursor:pointer}
+.pill small{font-size:11.5px;color:var(--muted)}
+.pill b{font-family:var(--num);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.pill .load{width:24px;height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.pill .load i{display:block;height:100%;background:var(--ai);border-radius:2px}
+.pill.today:not(.sel) b,.pill.today:not(.sel) small{color:var(--cyan)}
+.pill.sel{background:var(--cobalt);box-shadow:0 0 20px rgba(61,107,255,.55)}
+.pill.sel small{color:rgba(255,255,255,.82)}
+.pill.sel .load{background:rgba(255,255,255,.25)}.pill.sel .load i{background:#fff}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.metric{padding:12px 13px 11px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
+.metric b{display:block;font-family:var(--num);font-size:22px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.metric b small{font-size:12px;color:var(--muted);font-weight:400;margin-left:2px;font-family:var(--sans)}
+.metric span{font-size:12px;color:var(--muted)}
+

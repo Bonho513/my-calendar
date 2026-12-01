@@ -1,0 +1,14 @@
+<!-- Holiday editor -->
+<div class="overlay" id="ovHol"><div class="sheet" role="dialog" aria-label="假期">
+  <h3><span id="hlTitle">新增假期</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div class="field"><label for="hlName">名稱</label><input id="hlName" placeholder="例如：聖誕節" autocomplete="off"></div>
+  <div class="field"><label>類型</label><div class="htype" id="hlType"><button data-t="ph">公眾假期</button><button data-t="comp">補假</button><button data-t="own">自訂假期</button></div></div>
+  <div class="row">
+    <div class="field"><label for="hlDate">開始日期</label><input id="hlDate" type="date"></div>
+    <div class="field"><label for="hlEnd">結束日期（可留空）</label><input id="hlEnd" type="date"></div>
+  </div>
+  <div class="field"><label class="toggle">每年同一日子重複<input type="checkbox" id="hlYearly"></label></div>
+  <p class="hint" style="margin:-4px 0 16px">農曆新年、中秋節等農曆假期每年日子不同，請逐年加入，不要選擇每年重複。</p>
+  <div class="actions"><button class="btn danger" id="hlDel">刪除</button><button class="btn primary" id="hlSave">儲存</button></div>
+</div></div>
+

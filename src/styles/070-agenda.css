@@ -1,0 +1,31 @@
+/* ---------- agenda rows ---------- */
+.agenda{padding:18px 18px 10px}
+.dayhead{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.bignum{font-family:var(--num);font-weight:600;font-size:52px;line-height:.9;letter-spacing:-1.5px;min-width:60px}
+.daymeta{flex:1}
+.daymeta b{display:block;font-size:18px;font-weight:700}
+.daymeta span{font-size:13px;color:var(--muted)}
+.rel{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;color:var(--cyan);background:rgba(79,227,255,.1);border:1px solid rgba(79,227,255,.25)}
+.addc{width:42px;height:42px;border-radius:14px;background:var(--glass-hi);border:1px solid var(--line-hi);display:grid;place-items:center;flex:none}
+.addc svg{width:20px;height:20px}
+.ev{display:flex;gap:12px;padding:12px 2px;cursor:pointer;border-radius:12px;align-items:stretch}
+.ev+.ev{border-top:1px solid var(--line)}
+.ev .t{width:50px;flex:none;font-size:12.5px;line-height:1.4;color:var(--muted);text-align:right;padding-top:2px;font-family:var(--num);font-variant-numeric:tabular-nums}
+.ev .t b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.ev .t .ad{font-family:var(--sans);font-size:13px;color:var(--ink);font-weight:500}
+.ev .bar{width:3px;border-radius:3px;background:var(--c);flex:none;box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent)}
+.ev .b{flex:1;min-width:0}
+.ev .ti{font-size:16px;font-weight:500;line-height:1.35;word-break:break-word}
+.ev .sub{font-size:13px;color:var(--muted);margin-top:3px;white-space:pre-wrap;word-break:break-word;line-height:1.45}
+.ev .sub svg{width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-right:2px}
+.ev.done .ti{text-decoration:line-through;color:var(--muted)}
+.ev.done .bar{opacity:.4}
+.chk{width:26px;height:26px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 75%,transparent);flex:none;align-self:center;display:grid;place-items:center}
+.chk.on,.bchk.on{background:var(--c);border-color:var(--c)}
+.chk.on::after,.bchk.on::after{content:"";width:5px;height:9px;border:solid #061032;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.bchk.on::after{width:4px;height:7px}
+.empty{padding:26px 6px 22px;text-align:center;color:var(--muted)}
+.empty p{margin:0 0 14px}
+.linkbtn{font-weight:600;font-size:14px;padding:9px 16px;border-radius:12px;background:var(--glass-hi);border:1px solid var(--line-hi);color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.linkbtn svg{width:16px;height:16px}
+

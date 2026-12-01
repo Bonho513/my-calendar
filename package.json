@@ -1,0 +1,14 @@
+{
+  "name": "my-calendar",
+  "private": true,
+  "type": "module",
+  "appVersion": "2026.12.01-1",
+  "description": "我的日曆：iPhone 主畫面網頁 App（AI 輸入、Google Drive 同步、小工具）",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "e2e": "python -m pytest -q tests/e2e"
+  },
+  "engines": { "node": ">=20" }
+}

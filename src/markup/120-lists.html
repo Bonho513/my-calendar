@@ -1,0 +1,12 @@
+<!-- Lists -->
+<div class="overlay" id="ovList"><div class="sheet" role="dialog" aria-label="清單">
+  <h3><span>清單</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div class="ls-tabs" id="lsTabs"></div>
+  <div class="field"><label for="lsName">清單名稱</label><input id="lsName" autocomplete="off" placeholder="例如：本週要做"></div>
+  <div class="field"><label for="lsBulk">加入事項</label><textarea id="lsBulk" style="min-height:96px;line-height:1.6" placeholder="每行一項，可一次貼上多行&#10;覆電郵&#10;交表格&#10;買文具"></textarea></div>
+  <button class="btn primary" id="lsAddGo" style="width:100%">加入清單</button>
+  <div class="ls-cats" id="lsFilter"></div>
+  <div id="lsItems"></div>
+  <div class="actions" style="margin-top:16px"><button class="btn danger" id="lsDel">刪除清單</button><button class="btn ghost" data-close>完成</button></div>
+</div></div>
+

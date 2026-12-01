@@ -1,0 +1,20 @@
+<!-- Reminders help -->
+<div class="overlay" id="ovHelp"><div class="sheet" role="dialog" aria-label="設定捷徑教學">
+  <h3><span>設定「加入提醒」捷徑</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <p class="hint" style="margin:0 0 6px">請在 iPhone 開啟「捷徑」App，點選右上角「＋」建立新捷徑，並依序加入以下動作。動作名稱可透過底部搜尋欄查找。</p>
+  <ol class="steps">
+    <li>把捷徑命名為 <b id="helpName">加入提醒</b><span class="sub">名稱須與 App 設定中的「捷徑名稱」完全相同。</span></li>
+    <li>加入 <b>從輸入取得辭典</b><span class="sub">輸入選擇「捷徑輸入」；如詢問接收類型，請選「文字」。</span></li>
+    <li>加入 <b>取得辭典值</b>，鍵填 <b>items</b></li>
+    <li>加入 <b>重複每一個</b>，項目選上一步的「辭典值」</li>
+    <li>在重複裡面加三次 <b>取得辭典值</b>，鍵分別填 <b>title</b>、<b>due</b>、<b>notes</b><span class="sub">每次的辭典均選擇「重複項目」。</span></li>
+    <li>在重複裡面加 <b>從輸入取得日期</b>，輸入選 due 的值</li>
+    <li>在重複裡面加 <b>加入新提醒事項</b><span class="sub">標題選 title 的值；點選「顯示更多」，開啟「提醒我」，時間選上一步的「日期」；備註選 notes 的值；清單選擇要存放的清單。</span></li>
+    <li>在「結束重複」之後加 <b>顯示通知</b>，內容填「已加入提醒事項」</li>
+    <li>返回日曆 App，點選「加入 iPhone 提醒事項」測試<span class="sub">首次執行時會要求存取提醒事項的權限，請選擇「允許」。</span></li>
+  </ol>
+  <div class="actions" style="margin-top:14px"><button class="btn primary" data-close>明白</button></div>
+</div></div>
+
+<div class="toast" id="toast" role="status"></div>
+

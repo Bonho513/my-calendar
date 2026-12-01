@@ -1,0 +1,24 @@
+<!-- Editor -->
+<div class="overlay" id="ovEdit"><div class="sheet" role="dialog" aria-label="行程">
+  <h3><span id="edTitle">新行程</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <p class="hint" id="gcNote" style="display:none;margin:0 0 12px;color:#FFC94D"></p>
+  <div class="field"><input id="fTitle" placeholder="事項名稱" style="font-size:19px;font-weight:500"></div>
+  <div class="fcoup" id="fCoupons"></div>
+  <div class="field"><label>分類<span class="autocat" id="fAuto"></span></label><div class="cats" id="fCats"></div></div>
+  <div class="field"><label for="fDate">日期</label><input id="fDate" type="date"></div>
+  <div class="field"><label class="toggle">全日<input type="checkbox" id="fAll"></label></div>
+  <div class="row field" id="timeRow">
+    <div><label for="fStart">開始</label><input id="fStart" type="time"></div>
+    <div><label for="fEnd">結束</label><input id="fEnd" type="time"></div>
+  </div>
+  <div class="field"><label for="fLoc">地點</label><input id="fLoc" placeholder="可留空"></div>
+  <div class="field"><label for="fNotes">備註</label><textarea id="fNotes" placeholder="可留空" style="min-height:70px;resize:vertical"></textarea></div>
+  <div class="field" id="doneRow"><label class="toggle">已完成<input type="checkbox" id="fDone"></label></div>
+  <button class="btn ghost rem" id="wkOpenEd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>健身紀錄</button>
+  <button class="btn ghost rem" id="remOne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>加入 iPhone 提醒事項</button>
+  <div class="actions">
+    <button class="btn danger" id="delBtn">刪除</button>
+    <button class="btn primary" id="saveBtn">儲存</button>
+  </div>
+</div></div>
+

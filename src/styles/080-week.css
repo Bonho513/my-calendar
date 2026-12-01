@@ -1,0 +1,24 @@
+/* ---------- week ---------- */
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;padding:12px 12px 12px}
+.bcol{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;justify-content:flex-end;min-width:0}
+.bcol .hv{font-family:var(--num);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bstack{width:100%;max-width:28px;display:flex;flex-direction:column-reverse;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.04)}
+.bstack i{display:block;width:100%;flex:none}
+.bstack i+i{border-bottom:1px solid rgba(6,10,28,.6)}
+.bcol small{font-size:11.5px;color:var(--muted)}
+.bcol.today small,.bcol.today .hv{color:var(--cyan)}
+.week{padding:4px 16px}
+.wrow{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.wrow:last-child{border-bottom:0}
+.wd{width:50px;flex:none;text-align:center;cursor:pointer}
+.wd small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.wd .num{font-family:var(--num);font-size:20px;font-weight:600;width:40px;height:40px;line-height:40px;margin:0 auto;border-radius:50%}
+.wrow.today .wd .num{background:var(--cobalt);box-shadow:0 0 18px rgba(61,107,255,.85)}
+.wrow.today .wd small{color:var(--cyan)}
+.wevs{flex:1;min-width:0}
+.wevs .ev{padding:6px 0}
+.wevs .ev+.ev{border-top:0}
+.wevs .ev .t{width:46px}
+.wevs .chk{width:22px;height:22px}
+.wnone{height:100%;min-height:40px;cursor:pointer;border-radius:10px}
+

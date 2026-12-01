@@ -1,0 +1,15 @@
+<!-- Geo shortcut help -->
+<div class="overlay" id="ovGeo"><div class="sheet" role="dialog" aria-label="設定自動打卡捷徑">
+  <h3><span>設定自動打卡捷徑</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <p class="hint" style="margin:0 0 6px">iPhone 會在你到達或離開地點時自動執行捷徑，直接把記錄寫入 Google Drive，毋須開啟日曆 App。每個地點需建立「到達」及「離開」兩個自動化。</p>
+  <div id="geoUrls"></div>
+  <ol class="steps">
+    <li>開啟「捷徑」App，點選底部 <b>自動化</b>，再點選右上角「＋」</li>
+    <li>選擇 <b>到達</b>，點選「位置」並搜尋你的健身室<span class="sub">下方選擇「立即執行」。如沒有此選項，請選「執行前確認」，到達時點一下通知即可。</span></li>
+    <li>點選「下一步」→「新增空白自動化」，加入動作 <b>取得 URL 內容</b><span class="sub">網址貼上上方複製的「到達」網址，方法保持「GET」。</span></li>
+    <li>加入動作 <b>顯示通知</b>，內容選「URL 內容」<span class="sub">到達時會顯示「已開始記錄健身」。此步可略過。</span></li>
+    <li>重複以上步驟，建立 <b>離開</b> 自動化<span class="sub">網址改為貼上「離開」網址。停留少於 10 分鐘（例如路過）不會留下記錄。</span></li>
+  </ol>
+  <div class="actions" style="margin-top:14px"><button class="btn ghost" data-close>完成</button></div>
+</div></div>
+

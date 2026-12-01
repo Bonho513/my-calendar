@@ -1,0 +1,41 @@
+/* ---------- 地點打卡 ---------- */
+.gycard{padding:14px 16px}
+.gy-top{display:flex;align-items:center;gap:12px}
+.gycard.live{border-color:rgba(63,224,165,.45);background:linear-gradient(120deg,rgba(63,224,165,.17),rgba(20,30,70,.52) 62%)}
+.gy-pin{position:relative;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;flex:none;color:var(--ok);background:rgba(63,224,165,.12);border:1px solid rgba(63,224,165,.3)}
+.gy-pin svg{width:22px;height:22px}
+.gycard.live .gy-pin::after{content:"";position:absolute;inset:-5px;border-radius:19px;border:2px solid rgba(63,224,165,.55);animation:gypulse 2.2s ease-out infinite}
+@keyframes gypulse{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.2)}}
+.gy-b{flex:1;min-width:0}
+.gy-b b{display:block;font-size:16px;font-weight:700}
+.gy-b span{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.45}
+.gy-b em{font-style:normal;font-family:var(--num);color:var(--ok);font-weight:600}
+.gy-go{flex:none;font-size:13.5px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink)}
+.gy-go.pri{background:var(--ok);color:#04261A;border-color:transparent;font-weight:700}
+.gy-sum{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:13.5px;line-height:1.55}
+.gy-sum em{font-style:normal;font-family:var(--num);color:var(--ok);font-weight:600}
+.gy-acts{display:flex;gap:8px;margin-top:10px}
+.gy-acts .gy-go{flex:1;padding:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+.gy-acts .gy-go svg{width:18px;height:18px}
+.gy-go:disabled{opacity:.6}
+@media (prefers-reduced-motion:reduce){.gycard.live .gy-pin::after{animation:none;opacity:.5}}
+.plc{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;margin-bottom:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:left;color:var(--ink)}
+.plc svg{width:20px;height:20px;color:var(--ok);flex:none}
+.plc .pb{flex:1;min-width:0}
+.plc .pb b{display:block;font-size:15px;font-weight:600}
+.plc .pb span{font-size:12.5px;color:var(--muted)}
+.plc .pe{font-size:12.5px;color:var(--cyan)}
+.geourl{padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.geourl b{display:block;font-size:14.5px;margin-bottom:8px}
+.habit{padding:0 16px 16px}
+.habit .hk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}
+.habit .hk div{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.habit .hk b{display:block;font-family:var(--num);font-size:21px;font-weight:600;color:var(--ok)}
+.habit .hk span{font-size:12px;color:var(--muted)}
+.hbars{display:flex;align-items:flex-end;gap:6px;height:64px}
+.hbars i{flex:1;border-radius:6px 6px 3px 3px;background:rgba(63,224,165,.16);min-height:4px}
+.hbars i.on{background:linear-gradient(180deg,#3FE0A5,rgba(63,224,165,.4))}
+.hbars i.cur{outline:1.5px solid var(--ok);outline-offset:2px}
+.hlbl{display:flex;gap:6px;margin-top:7px}
+.hlbl span{flex:1;text-align:center;font-size:10.5px;color:var(--faint);font-family:var(--num)}
+

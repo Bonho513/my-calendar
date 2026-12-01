@@ -1,0 +1,94 @@
+<!-- Settings -->
+<div class="overlay" id="ovSet"><div class="sheet" role="dialog" aria-label="設定">
+  <h3><span>設定</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <h4>AI 助手</h4>
+  <div class="field"><label for="sPreset">服務商</label>
+    <select id="sPreset">
+      <option value="">自訂</option>
+      <option value="https://api.deepseek.com|deepseek-chat">DeepSeek</option>
+      <option value="https://api.siliconflow.cn/v1|deepseek-ai/DeepSeek-V3">硅基流動 SiliconFlow</option>
+      <option value="https://dashscope.aliyuncs.com/compatible-mode/v1|qwen-turbo">阿里通義千問</option>
+      <option value="https://api.moonshot.cn/v1|moonshot-v1-8k">Moonshot Kimi</option>
+      <option value="https://openrouter.ai/api/v1|deepseek/deepseek-chat">OpenRouter</option>
+    </select>
+  </div>
+  <div class="field"><label for="sBase">API 網址</label><input id="sBase" placeholder="https://api.deepseek.com"></div>
+  <div class="field"><label for="sModel">模型</label><input id="sModel" placeholder="deepseek-chat"></div>
+  <div class="field"><label for="sKey">API Key</label><input id="sKey" type="password" placeholder="sk-..." autocomplete="off"></div>
+  <button class="btn ghost" id="testAi" style="width:100%">測試連線</button>
+  <p class="hint">API Key 只儲存於本裝置，不會同步至雲端。</p>
+  <div class="sec">
+    <h4>iPhone 提醒事項</h4>
+    <div class="field"><label for="sRemName">捷徑名稱</label><input id="sRemName" placeholder="加入提醒"></div>
+    <div class="field"><label for="sRemLead">提早提醒</label>
+      <select id="sRemLead"><option value="0">準時</option><option value="5">5 分鐘前</option><option value="15">15 分鐘前</option><option value="30">30 分鐘前</option><option value="60">1 小時前</option></select></div>
+    <button class="btn ghost" id="remHelp" style="width:100%">設定捷徑教學</button>
+    <p class="hint">全日事項將於當天上午 9:00 提醒。使用此功能前，須先在 iPhone「捷徑」App 建立捷徑（只需設定一次）。</p>
+  </div>
+  <div class="sec">
+    <h4>每日簡報</h4>
+    <div class="field"><label class="toggle">每日首次開啟時顯示今日簡報<input type="checkbox" id="sBrief"></label></div>
+    <div class="field"><label class="toggle">晚上 8 時後顯示明日預告<input type="checkbox" id="sEve"></label></div>
+  </div>
+  <div class="sec">
+    <h4>通知</h4>
+    <div id="pushBox"></div>
+  </div>
+  <div class="sec">
+    <h4>跨裝置同步</h4>
+    <div class="field"><label for="sMode">同步方式</label>
+      <select id="sMode"><option value="none">不同步</option><option value="gdrive">Google Drive（建議）</option><option value="gist">GitHub Gist</option></select></div>
+    <div class="syncgrp" data-mode="gdrive">
+      <div class="field"><label for="sGdUrl">Apps Script 網址</label><input id="sGdUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
+      <div class="field"><label for="sGdKey">同步密碼</label><input id="sGdKey" autocomplete="off" spellcheck="false"></div>
+      <div class="actions"><button class="btn primary" id="gdConnect">連接 Google Drive</button><button class="btn ghost" id="gdHelp">設定教學</button></div>
+      <div id="srvBox"></div>
+      <p class="hint">資料儲存於你 Google Drive 的「my-calendar-data.json」。於其他裝置填入同一網址及同步密碼，即可同步同一份日曆。</p>
+      <div class="swbox"><h5>換機</h5><div class="actions"><button class="btn ghost" id="swCopy">複製換機碼</button><button class="btn ghost" data-swopen>輸入換機碼</button></div><p class="hint">換機碼包含 Apps Script 網址、同步密碼及 AI 金鑰。請存放在安全地方（例如 iPhone「密碼」App 的備註），切勿傳給他人。新手機輸入一次，即可還原所有紀錄及設定。</p></div>
+      <div class="gcbox"><div class="field"><label class="toggle">與 Google 日曆雙向同步<input type="checkbox" id="sGcal"></label></div><p class="hint" style="margin:8px 0 0">開啟後，日曆 App 的行程會寫入你的 Google 主要日曆，Google 日曆的行程亦會顯示在 App。任何一邊新增、修改或刪除，另一邊都會跟着更改。同步範圍為過去 30 日至未來 1 年。在 iPhone「設定 → App → 日曆 → 日曆帳號」加入同一個 Google 帳戶，即可使用 iPhone 內置的日曆小工具。</p><p class="hint" id="gcStat"></p></div>
+    </div>
+    <div class="syncgrp" data-mode="gist">
+      <div class="field"><label for="sGh">GitHub Token（只需 gist 權限）</label><input id="sGh" type="password" placeholder="ghp_..." autocomplete="off"></div>
+      <div class="field"><label for="sGist">Gist ID</label><input id="sGist" placeholder="首部裝置請留空，系統將自動建立"></div>
+      <p class="hint">GitHub → Settings → Developer settings → Personal access tokens (classic)，只勾 gist。於其他裝置填入同一 Gist ID，即可同步同一份日曆。</p>
+    </div>
+    <div class="field" style="margin-top:12px"><label class="toggle">自動同步（修改後及每 2 分鐘）<input type="checkbox" id="sAuto"></label></div>
+    <button class="btn ghost" id="syncNow" style="width:100%">立即同步</button>
+  </div>
+  <div class="sec">
+    <h4>iPhone 主畫面小工具</h4>
+    <p class="hint" style="margin:0 0 12px">透過免費 App「Scriptable」，在主畫面顯示月曆、待辦及即將到期的優惠券。細尺寸顯示待辦及概覽；中尺寸加入月曆；大尺寸是全覽：月曆、未來 7 天、清單進度、優惠券及本週健身。清單、優惠券及健身只在有資料時才顯示，並會按手機尺寸自動調整。須先完成 Google Drive 同步設定。</p>
+    <div class="actions"><button class="btn ghost" id="wgCopy">複製小工具程式碼</button><button class="btn ghost" id="wgHelp">設定教學</button></div>
+  </div>
+  <div class="sec">
+    <h4>地點打卡</h4>
+    <p class="hint" style="margin:0 0 12px">設定健身室等常去地點。身處該地點時開啟 App，會自動開始記錄；離開後再開啟 App，會自動結束並計算時間。配合 iPhone 捷徑自動化，毋須開啟 App 亦可記錄。</p>
+    <div id="placeList"></div>
+    <button class="btn ghost" id="placeAdd" style="width:100%">＋ 新增地點</button>
+    <div class="field" style="margin-top:12px"><label class="toggle">開啟 App 時自動偵測位置<input type="checkbox" id="sGeoAuto"></label></div>
+    <button class="btn ghost" id="geoHelp" style="width:100%">設定自動打卡捷徑</button>
+  </div>
+  <div class="sec">
+    <h4>假期</h4>
+    <p class="hint" style="margin:0 0 12px">公眾假期及補假以紅色標示，自訂假期（例如年假）以橙色標示，並在月曆顯示名稱。假期會經 Google Drive 同步至所有裝置。</p>
+    <div id="holList"></div>
+    <div class="actions"><button class="btn ghost" id="holAdd">＋ 新增假期</button><button class="btn ghost" id="holBulk">批量加入</button></div>
+  </div>
+  <div class="sec">
+    <h4>備份與還原</h4>
+    <p class="hint" style="margin:0 0 12px">每日自動備份，誤刪或同步出錯時可以還原到之前的版本。</p>
+    <button class="btn ghost" id="bkOpen" style="width:100%">查看備份及還原</button>
+  </div>
+  <div class="sec">
+    <h4>匯入及匯出</h4>
+    <div class="actions">
+      <button class="btn ghost" id="expIcs">匯出 .ics</button>
+      <button class="btn ghost" id="expJson">備份 JSON</button>
+    </div>
+    <div class="actions"><button class="btn ghost" id="impBtn">匯入 .ics 或 JSON</button></div>
+    <input type="file" id="impFile" accept=".ics,.json,text/calendar,application/json" hidden>
+    <p class="hint">.ics 檔案可於 iPhone「行事曆」、Google 日曆或 Outlook 開啟，一次匯入所有行程。</p>
+  </div>
+  <div class="actions" style="margin-top:20px"><button class="btn primary" id="saveSet">儲存設定</button></div>
+</div></div>
+

@@ -1,0 +1,24 @@
+<!-- Life planning -->
+<div class="overlay" id="ovLife"><div class="sheet" role="dialog" aria-label="人生規劃">
+  <h3><span>人生規劃</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div id="lfBody"></div>
+</div></div>
+<div class="overlay" id="ovGoal"><div class="sheet" role="dialog" aria-label="目標">
+  <h3><span id="glHead">新目標</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div class="field"><label for="glTitle">目標</label><input id="glTitle" placeholder="例如：考取專業證書" autocomplete="off"></div>
+  <div class="field"><label>範疇</label><div class="lf-areas" id="glArea"></div></div>
+  <div class="field"><label>時間</label><div class="ntseg" id="glHz" style="margin:0"></div></div>
+  <div class="field"><label for="glDue">目標日期（可留空）</label><input id="glDue" type="date"></div>
+  <div class="field"><label for="glWhy">為甚麼重要</label><textarea id="glWhy" style="min-height:64px" placeholder="寫下動機，提醒自己"></textarea></div>
+  <div class="field"><label>步驟</label><div id="glSteps"></div><div class="lf-addstep"><input id="glStepIn" placeholder="加入步驟，例如：報名考試" enterkeyhint="done" autocomplete="off"><button class="btn ghost" id="glStepAdd">加入</button></div></div>
+  <div class="actions"><button class="btn danger" id="glDel">刪除</button><button class="btn ghost" id="glDone">標記達成</button><button class="btn primary" id="glSave">儲存</button></div>
+</div></div>
+<div class="overlay" id="ovAch"><div class="sheet" role="dialog" aria-label="成就">
+  <h3><span id="acHead">記錄成就</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div class="field"><label for="acTitle">完成了甚麼</label><input id="acTitle" placeholder="例如：完成第一次 10 公里跑" autocomplete="off"></div>
+  <div class="field"><label for="acDate">日期</label><input id="acDate" type="date"></div>
+  <div class="field"><label>範疇</label><div class="lf-areas" id="acArea"></div></div>
+  <div class="field"><label for="acNote">感想（可留空）</label><textarea id="acNote" style="min-height:72px"></textarea></div>
+  <div class="actions"><button class="btn danger" id="acDel">刪除</button><button class="btn primary" id="acSave">儲存</button></div>
+</div></div>
+

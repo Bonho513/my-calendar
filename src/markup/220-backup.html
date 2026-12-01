@@ -1,0 +1,18 @@
+<!-- Backup and restore -->
+<div class="overlay" id="ovBackup"><div class="sheet" role="dialog" aria-label="備份與還原">
+  <h3><span>備份與還原</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div id="bkBody"></div>
+</div></div>
+<!-- Server update -->
+<div class="overlay" id="ovSrv"><div class="sheet" role="dialog" aria-label="更新同步伺服器">
+  <h3><span>更新同步伺服器</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div id="srvBody"></div>
+  <ol class="steps">
+    <li>在電腦開啟 <b>script.google.com</b>，打開你之前建立的日曆專案</li>
+    <li>刪除編輯器內全部內容，貼上<b>新的伺服器程式碼</b>，然後點選「儲存」<span class="sub">點選下方「複製伺服器程式碼」。程式碼已包含你的同步密碼。</span></li>
+    <li>在上方的函式選單選擇 <b>setup</b>，點選「執行」，再按指示授權<span class="sub">新版本需要「連接外部服務」（傳送通知）及「排程」權限。如出現「Google 尚未驗證這個應用程式」，點選「進階」→「前往（不安全）」→「允許」。</span></li>
+    <li>點選 <b>部署 → 管理部署作業 → 編輯（鉛筆圖示）</b>，版本選「新版本」，再點選「部署」<span class="sub">網址維持不變，其他裝置毋須重新設定。</span></li>
+    <li>回到 App，點選「立即同步」。此頁會顯示「已是最新版本」。</li>
+  </ol>
+  <div class="actions" style="margin-top:14px"><button class="btn primary" id="srvCopy">複製伺服器程式碼</button><button class="btn ghost" data-close>完成</button></div>
+</div></div>

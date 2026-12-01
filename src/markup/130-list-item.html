@@ -1,0 +1,11 @@
+<!-- List item editor -->
+<div class="overlay" id="ovLi"><div class="sheet" role="dialog" aria-label="清單事項">
+  <h3><span>清單事項</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div class="field"><textarea id="liText" style="min-height:64px;font-size:17px;line-height:1.5" placeholder="事項內容"></textarea></div>
+  <div class="field"><label>分類<span class="autocat" id="liAuto"></span></label><div class="cats" id="liCats"></div></div>
+  <div class="field"><label for="liDue">安排到日曆（可留空）</label><input id="liDue" type="date"></div>
+  <p class="hint" style="margin:-4px 0 14px">設定日期後，此事項會以全日事項出現在日曆，並同步到 Google 日曆。在任何一邊完成，另一邊亦會標記完成。</p>
+  <div class="field"><label for="liNote">備註</label><textarea id="liNote" style="min-height:60px"></textarea></div>
+  <div class="actions"><button class="btn danger" id="liDel">刪除</button><button class="btn ghost" id="liTop">移到最前</button><button class="btn primary" id="liSave">儲存</button></div>
+</div></div>
+

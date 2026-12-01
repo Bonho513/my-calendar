@@ -1,0 +1,50 @@
+/* ---------- 記事 ---------- */
+.ntcard{--c:#FF9E5E}
+.nt-items{display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}
+.ntc{display:flex;align-items:stretch;border-radius:16px;overflow:hidden;background:rgba(10,17,48,.72);border:1px solid rgba(255,158,94,.28);cursor:pointer}
+.ntc-v{width:88px;flex:none;display:grid;place-items:center;padding:12px 8px;text-align:center;background:linear-gradient(150deg,#FFC94D,#FF8A5B);color:#3A1600;border-right:2px dashed rgba(10,17,48,.6)}
+.ntc-v b{font-size:18px;font-weight:900;line-height:1.2;word-break:break-word}
+.ntc-v b.sm{font-size:14px}
+.ntc-b{flex:1;min-width:0;padding:11px 12px 11px 14px;display:flex;flex-direction:column;gap:5px}
+.ntc-t{font-size:15.5px;font-weight:600;line-height:1.35;word-break:break-word}
+.ntc-d{font-size:12.5px;color:var(--muted);line-height:1.5;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ntc-m{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.ntb{font-style:normal;font-size:11.5px;line-height:1.7;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted);white-space:nowrap}
+.ntb.warm{color:#FFC94D;background:rgba(255,201,77,.12)}
+.ntb.hot{color:#FF9E5E;background:rgba(255,158,94,.16);font-weight:600}
+.ntb.late{color:var(--danger);background:rgba(255,92,122,.12)}
+.ntb.used{color:var(--ok);background:rgba(63,224,165,.12)}
+.ntc-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.ntc-acts button{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.ntc-acts .code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px;border-style:dashed;border-color:rgba(255,201,77,.55);color:#FFE3A3}
+.ntc-acts svg{width:14px;height:14px}
+.ntc.used,.ntc.expired{opacity:.55}
+.ntc.used .ntc-v,.ntc.expired .ntc-v{background:linear-gradient(150deg,#5B6482,#3B4363);color:#D8DEF2}
+.ntc.used .ntc-t{text-decoration:line-through}
+.ntn{border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer}
+.ntn-t{display:flex;align-items:center;gap:6px;font-size:15.5px;font-weight:600;word-break:break-word}
+.ntn-t svg{width:14px;height:14px;color:var(--cyan);flex:none}
+.ntn-d{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:4px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ntn-m{font-size:11.5px;color:var(--faint);margin-top:6px}
+.nt-line{padding:0 16px 12px;font-size:14px;color:var(--muted);line-height:1.6}
+.nt-quick{display:flex;gap:8px;padding:0 12px 14px}
+.nt-quick button{flex:1;font-size:13.5px;padding:9px;border-radius:12px;border:1px dashed var(--line-hi);color:var(--muted)}
+.nt-top{display:flex;gap:8px;margin-bottom:12px}
+.nt-top input{flex:1;min-width:0}
+.nt-top .btn{flex:none;padding:0 14px;white-space:nowrap}
+#ntFilter{padding:0 0 12px}
+#ntList{display:flex;flex-direction:column;gap:8px}
+#ntList .sempty{padding:16px 4px}
+.nt-sec{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.ntseg{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:14px}
+.ntseg button{flex:1;padding:8px;border-radius:9px;font-size:14px;color:var(--muted)}
+.ntseg button.on{background:var(--cobalt);color:#fff}
+.ntpaste{margin-bottom:14px;border-radius:14px;border:1px dashed rgba(79,227,255,.35);padding:10px 12px}
+.ntpaste summary{font-size:14px;color:var(--cyan);cursor:pointer;list-style:none}
+.ntpaste summary::-webkit-details-marker{display:none}
+.ntpaste textarea{margin:10px 0 8px;min-height:90px}
+.ntpaste .btn{width:100%}
+.ntbrief{display:block;width:100%;text-align:left;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:rgba(255,158,94,.1);border:1px solid rgba(255,158,94,.3);font-size:13.5px;line-height:1.6;color:var(--ink)}
+.ntbrief b{color:#FF9E5E;margin-right:6px}
+.tk .dt b.sm{font-size:14px;line-height:1.25;padding:0 6px;text-align:center}
+

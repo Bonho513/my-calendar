@@ -1,0 +1,18 @@
+<!-- Encrypted memo -->
+<div class="overlay" id="ovVault"><div class="sheet" role="dialog" aria-label="備忘錄">
+  <h3><span>備忘錄</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div id="vtBody"></div>
+</div></div>
+<div class="overlay" id="ovVi"><div class="sheet" role="dialog" aria-label="備忘錄項目">
+  <h3><span id="viHead">新增密碼</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div class="ntseg" id="viKind"><button data-k="acct">帳戶密碼</button><button data-k="note">安全備忘</button></div>
+  <div class="field"><label for="viTitle">名稱</label><input id="viTitle" autocomplete="off" placeholder="例如：Gmail、網上銀行"></div>
+  <div class="vi-acct">
+    <div class="field"><label for="viUser">帳號或電郵</label><div class="vt-pw"><input id="viUser" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-1p-ignore><button data-vicp="viUser">複製</button></div></div>
+    <div class="field"><label for="viPw">密碼</label><div class="vt-pw"><input id="viPw" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-1p-ignore><button id="viShow">顯示</button><button id="viGen">產生</button><button data-vicp="viPw">複製</button></div></div>
+    <div class="field"><label for="viUrl">網址（可留空）</label><input id="viUrl" autocomplete="off" autocapitalize="none" autocorrect="off" inputmode="url" spellcheck="false"></div>
+  </div>
+  <div class="field"><label for="viNote" id="viNoteL">備註</label><textarea id="viNote" style="min-height:84px" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea></div>
+  <div class="actions"><button class="btn danger" id="viDel">刪除</button><button class="btn primary" id="viSave">儲存</button></div>
+</div></div>
+

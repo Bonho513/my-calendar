@@ -1,12 +1,25 @@
 # 我的日曆（my-calendar）
 
-個人日曆 PWA，主要在 iPhone 主畫面使用。單一檔案 `index.html`（原生 JavaScript，無建置步驟、無外部套件），託管於 GitHub Pages：https://bonho513.github.io/my-calendar/
+個人日曆 PWA，主要在 iPhone 主畫面使用。原生 JavaScript、無外部套件；原始碼按功能分檔，建置成單一檔案 `index.html`，託管於 GitHub Pages：https://bonho513.github.io/my-calendar/
+
+## 原始碼及建置
+
+- `src/app/NNN-*.js`（App 程式）、`src/styles/NNN-*.css`、`src/markup/NNN-*.html`、`src/index.html`（骨架）、`server/Code.gs`（Apps Script 伺服器）、`widget/calendar-widget.js`（Scriptable 範本）、`sw.js`、`manifest.webmanifest`、`icons/`。
+- `node scripts/build.mjs` 依檔名次序組合成根目錄的 `index.html`（部署檔）及 `dist/demo.html`（示範版）。**不要直接修改根目錄的 `index.html`**；CI 用 `--check` 檢查兩者一致。
+- `src/app/*.js` 串連後在同一個 IIFE 內執行，共用作用域。頂層程式依檔名次序執行，所以新檔案的頂層程式不可呼叫較後檔案的 `const`／`let`；只在執行期間呼叫的函式則沒有限制。新功能加新檔案（例如 `330-xxx.js`），開機呼叫加在 `990-boot.js`。
+- 純邏輯放獨立檔案（例如 `260-safety.js`、`310-review-core.js`），不可存取 DOM 或 App 狀態，以便單元測試直接載入。
+
+## 測試
+
+- `node --test "tests/unit/*.test.mjs"`：單元測試，毋須安裝套件。`tests/helpers/gas.mjs` 在 Node 模擬 Apps Script（Utilities、DriveApp、PropertiesService 等）載入真正的 `server/Code.gs`；加密功能以 Node 標準加密庫交叉驗證。
+- `python -m pytest -q tests/e2e`：Playwright 端對端測試。`tests/helpers/gas-server.mjs` 以 HTTP 提供真正的伺服器程式，測試把 `script.google.com` 轉駁到本機；AI 回應以攔截模擬。Face ID 以 Chrome 虛擬驗證器（PRF）測試。
+- GitHub Actions（`.github/workflows/ci.yml`）每次推送都會執行以上全部測試。
 
 ## 部署
 
 - 推送到 `main` 即自動部署（GitHub Pages，根目錄）。
-- **每次修改都要更新 `APP_VERSION`**（格式 `YYYY.MM.DD-n`，例如 `2026.11.20-3`）。App 會定時讀取網頁上的版本號，不同即自動重新載入；不更新版本號，使用者的 iPhone 不會取得新版。
-- Google Apps Script 伺服器**不會**隨推送更新：伺服器原始碼在 `index.html` 的 `<script type="text/plain" id="tplServer">` 範本內（`__KEY__` 為佔位符）。修改後須由使用者在 Apps Script 專案「我的日曆同步」貼上並「管理部署作業 → 編輯 → 新版本」。
+- **每次修改都要更新 `package.json` 的 `appVersion`**（格式 `YYYY.MM.DD-n`），建置時寫入 `APP_VERSION`。App 會定時讀取網頁上的版本號，不同即自動重新載入；不更新版本號，使用者的 iPhone 不會取得新版。
+- Google Apps Script 伺服器**不會**隨推送更新。修改 `server/Code.gs` 後要提高 `SERVER_VERSION` 及 App 的 `SERVER_LATEST`（`280-server.js`），設定頁會提示使用者更新；使用者在 Apps Script 貼上新程式碼、執行一次 `setup`（授權），再「管理部署作業 → 編輯 → 新版本」。
 
 ## 機密資料（絕對不可寫入此 repo）
 
@@ -19,7 +32,7 @@
 - 記事及優惠券：今日頁 `noteCard()`、底部表單 `#ovNotes`（列表、搜尋、篩選）及 `#ovNote`（編輯）。點擊由 document 層的 `data-nt*` 處理器統一處理。
 - 健身日曆：底部表單 `#ovFit`，`openFit()` / `renderFit()`，由今日頁健身卡及概覽「運動習慣」的 `data-fitcal` 按鈕開啟。是否算作健身由 `isWorkout(e)` 判斷（運動分類，並且有打卡、已完成或有動作紀錄）；顏色深淺按組數或時數。
 - 點擊以主委派處理器（`data-*` 屬性）分派；底部表單為 `.overlay > .sheet`，以 `openOv('#id')` / `closeOv(el)` 開關。
-- 新功能慣例：CSS 區塊加在 `</style>` 前；HTML 表單加在 `<!-- Code viewer -->` 前；JS 區塊加在檔尾 `autosize();\nrender();` 前，並以 `/* ---------- 名稱 ---------- */` 標示。
+- 新功能慣例：CSS、HTML 表單及 JS 各自加新檔案於 `src/styles`、`src/markup`、`src/app`，檔頭以 `/* ---------- 名稱 ---------- */` 標示。
 
 ### 事項資料（`events` 內）
 
@@ -60,16 +73,34 @@
 - 目標：`{id:'gl-…', cfg:'goal', title, area, hz:'y1'|'y3'|'y5'|'life', due, why, steps:[{id,t,done,doneAt}], status:'active'|'done', doneAt, created, order, updatedAt}`。
 - 成就：`{id:'ac-…', cfg:'ach', title, date, area, note, updatedAt}`。「我的足跡」由成就及已達成的目標合併顯示（`lfFeed()`），不會複製紀錄。
 - 範疇 `LF_AREAS`：事業、學習、健康、財務、家庭、人際、興趣、旅遊。入口是今日頁 `spaceTiles()` 的方塊，介面在 `#ovLife`、`#ovGoal`、`#ovAch`。
-- AI 對話動作 `achieve`（記錄成就）及 `goal`（新增目標，可附步驟），只寫入；人生規劃內容不會放入 AI 提示（使用者已獲告知），不可改為傳送。
+- AI 對話動作 `achieve`（記錄成就）及 `goal`（新增目標，可附步驟），只寫入；人生規劃內容不會放入 AI 對話提示（使用者已獲告知），不可改為傳送。
+- 每週回顧（`310-review-core.js`、`320-review.js`、`#ovReview`）：`reviewStats()` 本機計算；只有使用者按「用 AI 撰寫」才會傳送本週統計、目標及步驟名稱（介面已註明），結果存為 `{id:'rv-<週一>', cfg:'review', week, ai:{summary,wins,stuck,next}, note, stats}`。今日頁於星期日 18 時後及星期一、二顯示提示（`reviewBanner()`）。
+- 目標步驟排期：`goalSchedule()` 建立全日行程，行程有 `gl`（目標 id）及 `gs`（步驟 id），步驟有 `ev`（行程 id）。`goalLinkDone()`（行程 → 步驟）及 `goalStepsToEvents()`（步驟 → 行程）雙向同步完成狀態。
 
-### 備忘錄（加密）
+### 備忘錄（加密，第 2 版信封加密）
 
-- 主密碼以 PBKDF2-SHA256（310,000 次）產生 AES-GCM 金鑰，只在記憶體保存；主密碼及明文永不儲存、同步或傳送給 AI。
-- `cfg-vault`（`cfg:'vaultkey'`）存 `salt`、`iter`、`kid`、驗證密文 `chk` 及使用者自訂提示 `hint`；每項內容一個 `{id:'vt-…', cfg:'vault', kid, iv, ct, updatedAt}`。
-- 閒置 3 分鐘或 App 轉到背景超過 30 秒會自動鎖上（`vtLock`）。更改主密碼會重新加密所有項目並更新 `kid`；`kid` 不符的項目顯示為無法解鎖。
-- 建立主密碼前會先同步一次，避免兩部裝置各自建立。不可加入任何繞過主密碼、記錄主密碼或把內容加入 AI 對話的功能。
+- 內容以隨機資料金鑰（DEK，AES-256-GCM）加密。DEK 以主密碼（PBKDF2-SHA256 310,000 次）包裹成 `wk`，以救援碼（24 字元 Crockford Base32，PBKDF2 100,000 次）包裹成 `rc`；Face ID 以 WebAuthn PRF 包裹，只存本機 IndexedDB（`kv/vtbio`）。DEK、主密碼、救援碼及明文只在記憶體，永不儲存、同步或傳送給 AI。
+- `cfg-vault`（`cfg:'vaultkey'`）存 `v:2`、`salt`、`iter`、`kid`、`wk`、`rc`、驗證密文 `chk`（以 DEK 加密）及提示 `hint`；每項內容一個 `{id:'vt-…', cfg:'vault', kid, iv, ct, updatedAt}`。
+- 第 1 版（`v` 未設定，內容直接以主密碼金鑰加密）於下次解鎖時自動升級：原金鑰即為 DEK，`kid` 不變，內容毋須重新加密。
+- 更改主密碼或以救援碼重設只會重新包裹 DEK（`vtRewrap`），`kid` 不變，Face ID 及救援碼繼續有效。
+- 閒置 3 分鐘或 App 轉到背景超過 30 秒會自動鎖上（`vtLock`）。複製密碼後 30 秒，下一次觸碰時清除剪貼簿（iPhone 只容許用戶操作時寫入剪貼簿）。
+- 建立主密碼前會先同步一次，避免兩部裝置各自建立。不可加入任何繞過主密碼、記錄主密碼、救援碼或 DEK，或把內容加入 AI 對話的功能。
 
 刪除一律用墓碑（`deleted:true` 並更新 `updatedAt`），不可直接從陣列移除，否則同步會把它帶回來。
+
+### 資料安全網（`260-safety.js`、`270-backup.js`）
+
+- 本機快照存 IndexedDB `mycal`（示範版 `mycal-demo`）的 `snaps`：每日一份（`d-日期`，保留 14 份），以及還原、匯入、AI 刪除、同步大量刪除（≥10 項，`safetyAfterMerge`）前的操作快照（`o-時間`，保留 10 份）。
+- 伺服器第 4 版在每日第一次寫入前，把資料檔複製到 Drive 的 `my-calendar-backups/`（保留 14 日）；`?act=snaps` 列出，`?act=snap&name=` 讀取。
+- `planRestore()` 把快照以新修改寫回（`updatedAt` 為現在），不改動備忘錄及 `cfg-gcal`／`cfg-prefs`，亦不刪除快照沒有的設定。還原前一定先另存快照。
+- AI 一次刪除三項或以上（`aiSplitDeletes`）會暫緩，在對話顯示確認卡（`aiDelBlock`）。
+
+### 推送通知（`300-push.js`、`sw.js`、伺服器第 4 版）
+
+- 只有主畫面 App（iOS 16.4 或以上）可以開啟；需要 `manifest.webmanifest`（`display: standalone`）及 `sw.js`。
+- 流程：`Notification.requestPermission()`（必須在按鈕事件內第一個呼叫）→ `?act=vapid` 取得公鑰 → `pushManager.subscribe` → POST `{act:'sub', sub, prefs, tz}`。偏好：`ev` 行程開始前（提早時間跟「提早提醒」）、`dl` 截止及考試前一晚、`cp` 優惠券到期、`brief` 早晨摘要、`review` 星期日回顧。
+- 伺服器 `pushTick()` 由排程每 5 分鐘執行，`pushPlan_()` 計算通知；內容以 RFC 8291 加密，VAPID 以 ES256 簽署（BigInt 實作的 P-256，私鑰只在指令碼屬性）。404／410 會自動移除訂閱。
+- 通知連結 `#d=日期` 開啟該日，`#review` 開啟每週回顧（`openFromLink()`）。
 
 ### iPhone 小工具（Scriptable）
 
@@ -82,7 +113,8 @@
 
 - 換機碼：`MYCAL1-` 加 base64url 的 `{u, k, a, b, m}`（Apps Script 網址、同步密碼、AI 金鑰、AI 網址、模型），只在使用者裝置產生及輸入（`swMake()` / `swParse()`），不可記錄在任何地方。未設定同步時，今日頁會顯示 `cloudCard()` 提示。
 - Google Drive：App 以 `text/plain` POST `{key, events, calForce}` 到 Apps Script；伺服器以 `updatedAt` 較新者合併（墓碑 90 日後清除），寫入 Drive 的 `my-calendar-data.json`，回傳 `{ok, events, more, calErr}`。
-- Google 日曆（伺服器 v3）：推送 App 事項到預設日曆，每 90 秒（或手動同步時）拉取 −30 至 +365 日的事項。
+- Google 日曆（伺服器 v3 起）：推送 App 事項到預設日曆，每 90 秒（或手動同步時）拉取 −30 至 +365 日的事項。
+- 伺服器版本由同步回應的 `server` 欄位得知（`settings.gdServer`）；`gdCan(4)` 判斷可否使用備份及推送功能。
 - 另有舊的 GitHub Gist 同步模式。
 
 ## 介面與文字慣例
@@ -92,10 +124,10 @@
 - 區塊樣式：`.glass.sect` 卡片、`.sh` 標題列（`b`、`.cnt`、`.sd`、`.r` 按鈕）、`.chk` 圓形勾選（顏色用 `--c`）、`.sempty` 空白提示、`.donefold` 已完成摺疊、`.more-btn`。
 - 類別顏色（`CATS`）：工作 #4F7BFF、截止 #FFC94D、生活 #FF6F9C、運動 #3FE0A5、學習 #A98BFF、健康 #3FD3F0、其他 #8C97B8。
 
-## 本機測試
+## 本機預覽
 
 ```
-python -m http.server 8765
+node scripts/build.mjs && python -m http.server 8765
 ```
 
-然後開啟 http://localhost:8765/index.html（建議用手機尺寸 390×844）。測試時不要連接真實的同步網址；如需測試同步，可攔截 `script.google.com` 的請求並以本機模擬伺服器回應。提交前檢查瀏覽器主控台沒有錯誤。
+然後開啟 http://localhost:8765/index.html 或 http://localhost:8765/dist/demo.html（建議用手機尺寸 390×844）。不要連接真實的同步網址；端對端測試已示範如何攔截 `script.google.com`。提交前執行全部測試。

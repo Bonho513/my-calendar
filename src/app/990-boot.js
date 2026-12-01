@@ -1,0 +1,11 @@
+autosize();
+render();
+snapDaily();
+swRegister();
+openFromLink(location.hash);
+setTimeout(maybeBrief,700);
+if(view==='ai')scrollChat(false);
+if(syncReady())sync();
+setTimeout(checkUpdate,2500);
+setTimeout(geoAutoCheck,1200);
+setTimeout(maybeWkPrompt,3500);
