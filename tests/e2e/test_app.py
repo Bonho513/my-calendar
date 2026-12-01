@@ -319,3 +319,27 @@ def test_demo_build_boots(browser, web):
     p.wait_for_selector('.rv-tiles')
     ctx.close()
     assert errs == []
+
+
+def test_gym_manual_checkin_without_location(app, gas):
+    gas([])
+    a = app(settings={'places': [{'id': 'gym', 'name': '舊地點', 'act': '健身', 'r': 150, 'lat': 22.19, 'lng': 113.54}], 'geoAuto': True})
+    calls = a.page.evaluate('''()=>{window.__geo=0;const g=navigator.geolocation;if(g){g.getCurrentPosition=()=>{window.__geo++};g.watchPosition=()=>{window.__geo++}}return 1}''')
+    a.page.click('.dock [data-v="todo"]')
+    card = a.page.inner_text('.gycard')
+    assert '耀晉健身房' in card and '開始健身' in card and '打卡' not in card
+    a.page.click('[data-wkstart]')
+    a.page.wait_for_timeout(300)
+    ev = [e for e in a.events() if e.get('wkLive') and not e.get('deleted')]
+    assert len(ev) == 1 and ev[0]['location'] == '耀晉健身房' and ev[0]['title'] == '健身'
+    a.page.evaluate("document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'))")
+    a.page.click(f'[data-gyend="{ev[0]["id"]}"]')
+    a.page.wait_for_timeout(300)
+    assert next(e for e in a.events() if e['id'] == ev[0]['id'])['done'] is True
+    a.settings_open()
+    assert a.page.input_value('#sGymName') == '耀晉健身房'
+    a.page.fill('#sGymName', '公司健身室')
+    a.page.dispatch_event('#sGymName', 'change')
+    assert a.settings()['gymName'] == '公司健身室' and a.settings()['geoAuto'] is False
+    assert a.page.evaluate('window.__geo') == 0, '不應讀取位置'
+    assert a.errors == []

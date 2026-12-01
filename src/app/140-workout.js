@@ -20,10 +20,11 @@ function wkDef(e,x){
   return wkDraft[x.n]=s?{w:+s.w||0,r:+s.r||10}:{w:WK_BODY.test(x.n)?0:20,r:10};
 }
 function wkStart(){
-  const p=(settings.places||[])[0],d=new Date(),s=hmNow(d);
-  const ev={id:`wk-${todayStr()}-${s.replace(':','')}`,title:p?p.act||'健身':'健身',date:todayStr(),allDay:false,start:s,end:s,location:p?p.name:'',notes:'',
-    color:colorFor('',p?p.act||'健身':'健身'),done:false,wkLive:true,wk:[],updatedAt:+d};
-  geoFixEnd(ev);events.push(ev);persist();scheduleSync();geoMissAt=0;render();store.set('cal.wkPrompted',ev.id);openWk(ev.id);
+  const d=new Date(),s=hmNow(d);
+  if(geoActive()[0]){openWk(geoActive()[0].id);return}
+  const ev={id:`wk-${todayStr()}-${s.replace(':','')}`,title:'健身',date:todayStr(),allDay:false,start:s,end:s,location:gymName(),notes:'',
+    color:COLORS[3],done:false,wkLive:true,wk:[],updatedAt:+d};
+  geoFixEnd(ev);events.push(ev);persist();scheduleSync();geoMissAt=0;render();store.set('cal.wkPrompted',ev.id);toast(`已開始記錄：${gymName()}　${s}`);openWk(ev.id);
 }
 function maybeWkPrompt(){
   if(DEMO||document.visibilityState!=='visible')return;

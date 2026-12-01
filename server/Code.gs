@@ -2,7 +2,7 @@
 // 由日曆 App 自動產生，已包含你的同步密碼。
 // 首次部署：部署 → 新增部署作業 → 網頁應用程式 → 執行身分「我」→ 具有存取權的使用者「所有人」。
 // 更新：貼上新程式碼並儲存 → 函式選單選「setup」並按「執行」（授權）→ 部署 → 管理部署作業 → 編輯 → 版本選「新版本」→ 部署（網址不變）。
-// 第 4 版新增：Google Drive 每日備份（保留 14 日）、推送通知（Web Push，VAPID 金鑰只儲存在此專案）。
+// 第 4 版新增：Google Drive 自動備份（最近 14 日每日一份、之前 12 週每週一份、12 個月每月一份）、推送通知（Web Push，VAPID 金鑰只儲存在此專案）。
 const KEY = "__KEY__";
 const FILE_NAME = "my-calendar-data.json";
 const SERVER_VERSION = 4;
@@ -302,8 +302,9 @@ function setup() {
   return "已完成設定（通知排程 " + n + " 個）。請記得部署新版本。";
 }
 
-// ---------- 每日備份（Google Drive「my-calendar-backups」資料夾，保留 14 日） ----------
-const SNAP_FOLDER = "my-calendar-backups", SNAP_KEEP = 14, SNAP_RE = /^my-calendar-\d{4}-\d{2}-\d{2}\.json$/;
+// ---------- 自動備份（Google Drive「my-calendar-backups」資料夾） ----------
+// 保留：最近 14 份每日備份，另加最近 12 週每週最後一份、最近 12 個月每月最後一份（最多約 38 份）。
+const SNAP_FOLDER = "my-calendar-backups", SNAP_KEEP = 14, SNAP_WEEKS = 12, SNAP_MONTHS = 12, SNAP_RE = /^my-calendar-\d{4}-\d{2}-\d{2}\.json$/;
 const SNAP_SKIP = { vault: 1, vaultkey: 1, holidays: 1, gcal: 1, prefs: 1 };
 
 function tz_() {
@@ -337,8 +338,23 @@ function snapshot_(f, evs) {
   props.setProperty("snapDay", day);
   const files = [], it = folder.getFiles();
   while (it.hasNext()) { const y = it.next(); if (SNAP_RE.test(y.getName())) files.push(y); }
-  files.sort(function (a, b) { return b.getName().localeCompare(a.getName()); });
-  files.slice(SNAP_KEEP).forEach(function (y) { y.setTrashed(true); });
+  const keep = snapKeep_(files.map(function (y) { return y.getName(); }));
+  files.forEach(function (y) { if (!keep[y.getName()]) y.setTrashed(true); });
+}
+
+// 決定保留哪些備份（純邏輯，可測試）
+function snapKeep_(names) {
+  const sorted = names.slice().sort().reverse(), keep = {}, wk = {}, mo = {};
+  sorted.slice(0, SNAP_KEEP).forEach(function (n) { keep[n] = true; });
+  sorted.forEach(function (n) {
+    const d = n.slice(12, 22), p = d.split("-").map(Number), t = Date.UTC(p[0], p[1] - 1, p[2]);
+    const w = new Date(t - ((new Date(t).getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10), m = d.slice(0, 7);
+    if (!(w in wk)) wk[w] = n;
+    if (!(m in mo)) mo[m] = n;
+  });
+  Object.keys(wk).sort().reverse().slice(0, SNAP_WEEKS).forEach(function (w) { keep[wk[w]] = true; });
+  Object.keys(mo).sort().reverse().slice(0, SNAP_MONTHS).forEach(function (m) { keep[mo[m]] = true; });
+  return keep;
 }
 
 function snapList_() {

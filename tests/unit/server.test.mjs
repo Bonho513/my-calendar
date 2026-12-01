@@ -183,5 +183,18 @@ test('同步：合併及每日快照（保留 14 日）', () => {
   for (let i = 1; i <= 20; i++) fo.createFile(`my-calendar-2026-10-${String(i).padStart(2, '0')}.json`, '{"events":[]}');
   S.props.snapDay = '';
   S.post({ key: 'k1', events: [] });
-  assert.equal(S.get({ key: 'k1', act: 'snaps' }).snaps.length, 14);
+  const left = S.get({ key: 'k1', act: 'snaps' }).snaps.map((s) => s.name);
+  assert.ok(left.length < 21 && left.length >= 14, '舊備份會按規則刪除');
+});
+
+test('備份保留：14 份每日＋12 週每週＋12 個月每月', () => {
+  const { api } = loadServer();
+  const names = [];
+  for (let t = Date.UTC(2025, 0, 1); t <= Date.UTC(2026, 11, 1); t += 864e5) names.push(`my-calendar-${new Date(t).toISOString().slice(0, 10)}.json`);
+  const keep = Object.keys(api.snapKeep_(names)).map((n) => n.slice(12, 22)).sort();
+  assert.ok(keep.length <= 38 && keep.length >= 30, `保留 ${keep.length} 份`);
+  for (let i = 0; i < 14; i++) assert.ok(keep.includes(new Date(Date.UTC(2026, 11, 1) - i * 864e5).toISOString().slice(0, 10)), '最近 14 日全部保留');
+  assert.ok(keep.includes('2026-10-31') && keep.includes('2026-01-31'), '每月最後一份');
+  assert.ok(!keep.includes('2025-12-31') && !keep.includes('2025-06-15'), '超過 12 個月的刪除');
+  assert.ok(keep.includes('2026-09-20') && !keep.includes('2026-09-19'), '每週最後一份（星期日）');
 });

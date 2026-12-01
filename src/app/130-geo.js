@@ -61,6 +61,7 @@ async function geoCheck(manual){
   finally{geoBusy=false;if(view==='todo'&&!document.querySelector('.overlay.show')){const y=window.scrollY;render();window.scrollTo(0,y)}maybeWkPrompt()}
 }
 async function geoAutoCheck(){
+  return; /* 已停用位置偵測：健身改為自己打卡 */
   if(DEMO||settings.geoAuto===false||!(settings.places||[]).length||document.visibilityState!=='visible')return;
   if(!(await geoPermitted()))return;
   for(let i=0;i<40&&syncing;i++)await new Promise(r=>setTimeout(r,250));
@@ -95,14 +96,12 @@ function gymCard(){
   const fin=live().filter(e=>e.date===t&&catIdx(e.color)===3&&((e.geo||e.wkLive)?e.geoOut:wkSets(e)>0)).sort((a,b)=>b.start.localeCompare(a.start))[0];
   if(fin){const n=wkSets(fin),mins=toMin(fin.end||fin.start)-toMin(fin.start);
     return `<section class="glass gycard"><div class="gy-top"><div class="gy-pin">${DUMB}</div><div class="gy-b"><b>今日${esc(fin.title)}已完成</b><span>${mins>0?durTxt(mins):''}${n?`　共 <em>${n}</em> 組`:''}${fin.location?'　'+esc(fin.location):''}</span></div>${FITB}<button class="gy-go" data-wkopen="${fin.id}">查看紀錄</button></div>${n?`<div class="gy-sum">${esc(wkSummary(fin))}</div>`:''}</section>`}
-  if(!pl.length){if(!live().some(isWorkout))return '';const k=weekWorkouts(startOfWeek(new Date())).length;
-    return `<section class="glass gycard"><div class="gy-top"><div class="gy-pin">${DUMB}</div><div class="gy-b"><b>健身日曆</b><span>本週已運動 <em>${k}</em> 次</span></div><button class="gy-go" data-fitcal>打開</button></div></section>`}
-  const n=weekWorkouts(startOfWeek(new Date())).length,miss=Date.now()-geoMissAt<180000;
-  return `<section class="glass gycard"><div class="gy-top"><div class="gy-pin">${ICON_PIN}</div><div class="gy-b"><b>地點打卡</b><span>${esc(pl.map(p=>p.name).join('、'))}　本週已運動 <em>${n}</em> 次</span></div>${FITB}${miss?'<button class="gy-go" data-wkstart>仍然開始</button>':''}<button class="gy-go" data-gycheck ${geoBusy?'disabled':''}>${geoBusy?'偵測中…':'打卡'}</button></div></section>`;
+  const n=weekWorkouts(startOfWeek(new Date())).length;
+  return `<section class="glass gycard"><div class="gy-top"><div class="gy-pin">${DUMB}</div><div class="gy-b"><b>${esc(gymName())}</b><span>本週已運動 <em>${n}</em> 次</span></div>${FITB}<button class="gy-go pri" data-wkstart>開始健身</button></div></section>`;
 }
 function habitCard(s){
   const W=[];for(let i=7;i>=0;i--){const ws=addDays(s,-7*i),l=weekWorkouts(ws);W.push({ws,n:l.length,h:l.reduce((x,e)=>x+hoursOf(e),0)})}
-  if(!(settings.places||[]).length&&!W.some(w=>w.n))return '';
+  if(!W.some(w=>w.n))return '';
   const cur=W[7],max=Math.max(3,...W.map(w=>w.n));
   let st=0;for(let i=7;i>=0;i--){if(W[i].n)st++;else if(i===7)continue;else break}
   return `<section class="glass"><div class="ptitle">運動習慣<span>最近 8 週<button class="ptbtn" data-fitcal>健身日曆</button></span></div><div class="habit">

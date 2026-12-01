@@ -104,7 +104,7 @@ async function renderBackup(){
     return;
   }
   const cloudOk=gdCan(4);
-  let h=`<p class="hint" style="margin:0 0 14px">App 每日首次開啟時自動備份，並會在還原、匯入、AI 大量刪除及同步大量刪除之前另存一份。${cloudOk?'Google Drive 亦會每日保存一份，保留 14 日。':''}</p>
+  let h=`<p class="hint" style="margin:0 0 14px">App 每日首次開啟時自動備份，並會在還原、匯入、AI 大量刪除及同步大量刪除之前另存一份。${cloudOk?'Google Drive 亦會自動保存：最近 14 日每日一份，之前 12 週每週一份、12 個月每月一份。':''}</p>
     <div class="ntseg"><button data-bktab="local" class="${bkTab==='local'?'on':''}">這部裝置</button><button data-bktab="cloud" class="${bkTab==='cloud'?'on':''}">Google Drive</button></div><div id="bkList">`;
   if(bkTab==='cloud'&&!cloudOk){
     h+=settings.syncMode!=='gdrive'||!settings.gdUrl?`<div class="vt-empty">未連接 Google Drive 同步。</div>`

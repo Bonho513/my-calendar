@@ -9,7 +9,7 @@ iPhone 主畫面 App（index.html，GitHub Pages）
   │
   ├─ POST {key, events} ───────────▶ Google Apps Script（server/Code.gs，使用者自己的 Google 帳戶）
   │                                     ├─ Drive：my-calendar-data.json（全部紀錄）
-  │                                     ├─ Drive：my-calendar-backups/（每日快照，保留 14 日）
+  │                                     ├─ Drive：my-calendar-backups/（每日、每週、每月快照）
   │                                     ├─ Google 日曆雙向同步
   │                                     └─ 每 5 分鐘 pushTick() ──▶ Apple／Google 推送服務 ──▶ sw.js
   ├─ AI（DeepSeek 等，金鑰只存裝置）
@@ -31,7 +31,7 @@ App 是單一檔案，方便 iPhone 主畫面使用、離線開啟及版本偵�
 |---|---|---|---|
 | 本機每日快照 | 每日首次開啟或同步後 | IndexedDB `mycal/snaps` | 14 份 |
 | 本機操作前快照 | 還原、匯入、AI 刪除、同步大量刪除（≥10 項）前 | 同上 | 10 份 |
-| 雲端每日快照 | 每日第一次寫入前的檔案 | Drive `my-calendar-backups/` | 14 日 |
+| 雲端自動快照 | 每日第一次寫入前的檔案 | Drive `my-calendar-backups/` | 最近 14 日每日、12 週每週、12 個月每月 |
 
 還原（`planRestore`）以「新修改」寫回：恢復、移除或改回的紀錄 `updatedAt` 設為現在，經正常同步傳到雲端及其他裝置；不會改動備忘錄及 Google 日曆連接設定。AI 一次刪除三項或以上要先確認。
 

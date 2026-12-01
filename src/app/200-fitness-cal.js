@@ -58,7 +58,7 @@ $('#fitBody').onclick=e=>{
   if(b){fitSel=b.dataset.fitd;const d=parseYmd(fitSel);if(d.getMonth()!==fitMonth.getMonth()||d.getFullYear()!==fitMonth.getFullYear())fitMonth=new Date(d.getFullYear(),d.getMonth(),1);renderFit();return}
   b=e.target.closest('[data-fitwk]');if(b){closeOv($('#ovFit'));openWk(b.dataset.fitwk);return}
   b=e.target.closest('[data-fitlog]');
-  if(b){const pl=(settings.places||[])[0],ev={id:uid(),title:pl&&pl.act||'健身',date:b.dataset.fitlog,allDay:true,start:'',end:'',location:pl?pl.name:'',notes:'補記',done:true,color:COLORS[3],updatedAt:Date.now()};
+  if(b){const ev={id:uid(),title:'健身',date:b.dataset.fitlog,allDay:true,start:'',end:'',location:gymName(),notes:'補記',done:true,color:COLORS[3],updatedAt:Date.now()};
     events.push(ev);persist();scheduleSync();closeOv($('#ovFit'));const y=window.scrollY;render();window.scrollTo(0,y);openWk(ev.id);toast('已補記，可在此記錄動作');return}
   b=e.target.closest('[data-fitplan]');if(b){closeOv($('#ovFit'));openEditor(null,b.dataset.fitplan,{title:'健身',color:COLORS[3]});return}
 };

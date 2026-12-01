@@ -61,12 +61,10 @@
     <div class="actions"><button class="btn ghost" id="wgCopy">複製小工具程式碼</button><button class="btn ghost" id="wgHelp">設定教學</button></div>
   </div>
   <div class="sec">
-    <h4>地點打卡</h4>
-    <p class="hint" style="margin:0 0 12px">設定健身室等常去地點。身處該地點時開啟 App，會自動開始記錄；離開後再開啟 App，會自動結束並計算時間。配合 iPhone 捷徑自動化，毋須開啟 App 亦可記錄。</p>
-    <div id="placeList"></div>
-    <button class="btn ghost" id="placeAdd" style="width:100%">＋ 新增地點</button>
-    <div class="field" style="margin-top:12px"><label class="toggle">開啟 App 時自動偵測位置<input type="checkbox" id="sGeoAuto"></label></div>
-    <button class="btn ghost" id="geoHelp" style="width:100%">設定自動打卡捷徑</button>
+    <h4>健身室</h4>
+    <div class="field"><label for="sGymName">健身室名稱</label><input id="sGymName" placeholder="耀晉健身房" autocomplete="off"></div>
+    <p class="hint" style="margin:0">到達後在今日頁點「開始健身」，完成後點「結束健身」。App 不會讀取你的位置。</p>
+    <div hidden><div id="placeList"></div><button id="placeAdd"></button><input type="checkbox" id="sGeoAuto"><button id="geoHelp"></button></div>
   </div>
   <div class="sec">
     <h4>假期</h4>

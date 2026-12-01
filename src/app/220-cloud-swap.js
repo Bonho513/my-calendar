@@ -1,5 +1,5 @@
 /* ---------- 雲端設定同步及換機碼 ---------- */
-const prefsPick=s=>({places:Array.isArray(s.places)?s.places:[],brief:s.brief!==false,eve:s.eve!==false,geoAuto:s.geoAuto!==false,remName:s.remName||'加入提醒',remLead:Number.isFinite(+s.remLead)?+s.remLead:15,baseUrl:s.baseUrl||'',model:s.model||''});
+const prefsPick=s=>({gymName:String(s.gymName||'耀晉健身房'),places:Array.isArray(s.places)?s.places:[],brief:s.brief!==false,eve:s.eve!==false,geoAuto:false,remName:s.remName||'加入提醒',remLead:Number.isFinite(+s.remLead)?+s.remLead:15,baseUrl:s.baseUrl||'',model:s.model||''});
 const prefsDefault=p=>!p.places.length&&p.brief&&p.eve;
 function prefsReconcile(){
   const r=events.find(e=>e.id==='cfg-prefs'&&!e.deleted),cur=prefsPick(settings),cj=JSON.stringify(cur);

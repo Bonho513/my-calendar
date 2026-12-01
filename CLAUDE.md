@@ -30,6 +30,7 @@
 - 狀態：`events`（陣列，`localStorage` 鍵 `cal.events`）與 `settings`（`cal.settings`）。`persist()` 儲存事項，`saveSettings()` 儲存設定，`scheduleSync()` 排程同步。
 - `render()` 依 `view` 重繪；今日頁由 `renderTodo()` 組成（進度卡 → 健身卡 → 清單卡 → 逾期 → 今日 / 明日 / 後續待辦）；`renderChat()` 繪畫 AI 頁。
 - 記事及優惠券：今日頁 `noteCard()`、底部表單 `#ovNotes`（列表、搜尋、篩選）及 `#ovNote`（編輯）。點擊由 document 層的 `data-nt*` 處理器統一處理。
+- 健身打卡（2026-12-01 起）：不再讀取位置（`geoAutoCheck()` 停用、`settings.geoAuto` 固定為 false）。今日頁健身卡顯示 `gymName()`（`settings.gymName`，預設「耀晉健身房」，經 `cfg-prefs` 同步），點「開始健身」由 `wkStart()` 建立 `wkLive` 行程，「結束健身」由 `geoEnd()` 結束。舊的地點設定及捷徑自動化程式碼仍保留，但介面已隱藏。
 - 健身日曆：底部表單 `#ovFit`，`openFit()` / `renderFit()`，由今日頁健身卡及概覽「運動習慣」的 `data-fitcal` 按鈕開啟。是否算作健身由 `isWorkout(e)` 判斷（運動分類，並且有打卡、已完成或有動作紀錄）；顏色深淺按組數或時數。
 - 點擊以主委派處理器（`data-*` 屬性）分派；底部表單為 `.overlay > .sheet`，以 `openOv('#id')` / `closeOv(el)` 開關。
 - 新功能慣例：CSS、HTML 表單及 JS 各自加新檔案於 `src/styles`、`src/markup`、`src/app`，檔頭以 `/* ---------- 名稱 ---------- */` 標示。
@@ -91,7 +92,7 @@
 ### 資料安全網（`260-safety.js`、`270-backup.js`）
 
 - 本機快照存 IndexedDB `mycal`（示範版 `mycal-demo`）的 `snaps`：每日一份（`d-日期`，保留 14 份），以及還原、匯入、AI 刪除、同步大量刪除（≥10 項，`safetyAfterMerge`）前的操作快照（`o-時間`，保留 10 份）。
-- 伺服器第 4 版在每日第一次寫入前，把資料檔複製到 Drive 的 `my-calendar-backups/`（保留 14 日）；`?act=snaps` 列出，`?act=snap&name=` 讀取。
+- 伺服器第 4 版在每日第一次寫入前，把資料檔複製到 Drive 的 `my-calendar-backups/`；`snapKeep_()` 保留最近 14 份每日、12 週每週最後一份及 12 個月每月最後一份。`?act=snaps` 列出，`?act=snap&name=` 讀取。
 - `planRestore()` 把快照以新修改寫回（`updatedAt` 為現在），不改動備忘錄及 `cfg-gcal`／`cfg-prefs`，亦不刪除快照沒有的設定。還原前一定先另存快照。
 - AI 一次刪除三項或以上（`aiSplitDeletes`）會暫緩，在對話顯示確認卡（`aiDelBlock`）。
 

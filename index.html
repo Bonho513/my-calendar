@@ -1146,12 +1146,10 @@ body.typing.ai .dock{display:none}
     <div class="actions"><button class="btn ghost" id="wgCopy">複製小工具程式碼</button><button class="btn ghost" id="wgHelp">設定教學</button></div>
   </div>
   <div class="sec">
-    <h4>地點打卡</h4>
-    <p class="hint" style="margin:0 0 12px">設定健身室等常去地點。身處該地點時開啟 App，會自動開始記錄；離開後再開啟 App，會自動結束並計算時間。配合 iPhone 捷徑自動化，毋須開啟 App 亦可記錄。</p>
-    <div id="placeList"></div>
-    <button class="btn ghost" id="placeAdd" style="width:100%">＋ 新增地點</button>
-    <div class="field" style="margin-top:12px"><label class="toggle">開啟 App 時自動偵測位置<input type="checkbox" id="sGeoAuto"></label></div>
-    <button class="btn ghost" id="geoHelp" style="width:100%">設定自動打卡捷徑</button>
+    <h4>健身室</h4>
+    <div class="field"><label for="sGymName">健身室名稱</label><input id="sGymName" placeholder="耀晉健身房" autocomplete="off"></div>
+    <p class="hint" style="margin:0">到達後在今日頁點「開始健身」，完成後點「結束健身」。App 不會讀取你的位置。</p>
+    <div hidden><div id="placeList"></div><button id="placeAdd"></button><input type="checkbox" id="sGeoAuto"><button id="geoHelp"></button></div>
   </div>
   <div class="sec">
     <h4>假期</h4>
@@ -1430,7 +1428,7 @@ body.typing.ai .dock{display:none}
 // 由日曆 App 自動產生，已包含你的同步密碼。
 // 首次部署：部署 → 新增部署作業 → 網頁應用程式 → 執行身分「我」→ 具有存取權的使用者「所有人」。
 // 更新：貼上新程式碼並儲存 → 函式選單選「setup」並按「執行」（授權）→ 部署 → 管理部署作業 → 編輯 → 版本選「新版本」→ 部署（網址不變）。
-// 第 4 版新增：Google Drive 每日備份（保留 14 日）、推送通知（Web Push，VAPID 金鑰只儲存在此專案）。
+// 第 4 版新增：Google Drive 自動備份（最近 14 日每日一份、之前 12 週每週一份、12 個月每月一份）、推送通知（Web Push，VAPID 金鑰只儲存在此專案）。
 const KEY = "__KEY__";
 const FILE_NAME = "my-calendar-data.json";
 const SERVER_VERSION = 4;
@@ -1730,8 +1728,9 @@ function setup() {
   return "已完成設定（通知排程 " + n + " 個）。請記得部署新版本。";
 }
 
-// ---------- 每日備份（Google Drive「my-calendar-backups」資料夾，保留 14 日） ----------
-const SNAP_FOLDER = "my-calendar-backups", SNAP_KEEP = 14, SNAP_RE = /^my-calendar-\d{4}-\d{2}-\d{2}\.json$/;
+// ---------- 自動備份（Google Drive「my-calendar-backups」資料夾） ----------
+// 保留：最近 14 份每日備份，另加最近 12 週每週最後一份、最近 12 個月每月最後一份（最多約 38 份）。
+const SNAP_FOLDER = "my-calendar-backups", SNAP_KEEP = 14, SNAP_WEEKS = 12, SNAP_MONTHS = 12, SNAP_RE = /^my-calendar-\d{4}-\d{2}-\d{2}\.json$/;
 const SNAP_SKIP = { vault: 1, vaultkey: 1, holidays: 1, gcal: 1, prefs: 1 };
 
 function tz_() {
@@ -1765,8 +1764,23 @@ function snapshot_(f, evs) {
   props.setProperty("snapDay", day);
   const files = [], it = folder.getFiles();
   while (it.hasNext()) { const y = it.next(); if (SNAP_RE.test(y.getName())) files.push(y); }
-  files.sort(function (a, b) { return b.getName().localeCompare(a.getName()); });
-  files.slice(SNAP_KEEP).forEach(function (y) { y.setTrashed(true); });
+  const keep = snapKeep_(files.map(function (y) { return y.getName(); }));
+  files.forEach(function (y) { if (!keep[y.getName()]) y.setTrashed(true); });
+}
+
+// 決定保留哪些備份（純邏輯，可測試）
+function snapKeep_(names) {
+  const sorted = names.slice().sort().reverse(), keep = {}, wk = {}, mo = {};
+  sorted.slice(0, SNAP_KEEP).forEach(function (n) { keep[n] = true; });
+  sorted.forEach(function (n) {
+    const d = n.slice(12, 22), p = d.split("-").map(Number), t = Date.UTC(p[0], p[1] - 1, p[2]);
+    const w = new Date(t - ((new Date(t).getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10), m = d.slice(0, 7);
+    if (!(w in wk)) wk[w] = n;
+    if (!(m in mo)) mo[m] = n;
+  });
+  Object.keys(wk).sort().reverse().slice(0, SNAP_WEEKS).forEach(function (w) { keep[wk[w]] = true; });
+  Object.keys(mo).sort().reverse().slice(0, SNAP_MONTHS).forEach(function (m) { keep[mo[m]] = true; });
+  return keep;
 }
 
 function snapList_() {
@@ -2703,7 +2717,7 @@ Script.complete();
 <script>
 (()=>{
 const DEMO=false;
-const APP_VERSION='2026.12.01-1';
+const APP_VERSION='2026.12.01-2';
 const $=s=>document.querySelector(s);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -2736,6 +2750,11 @@ if(!chat){chat=DEMO?demoChat():[]}
 let settings=Object.assign({baseUrl:'https://api.deepseek.com',model:'deepseek-chat',apiKey:'',ghToken:'',gistId:'',autoSync:true,lastSync:0,remName:'加入提醒',remLead:15,brief:true,eve:true,syncMode:'',gdUrl:'',gdKey:'',places:[],geoAuto:true,geoOk:false,gdServer:0},store.get('cal.settings',{}));
 if(!settings.syncMode)settings.syncMode=settings.ghToken?'gist':'none';
 if(!Array.isArray(settings.places))settings.places=[];
+/* 健身改為自己打卡：不再讀取位置，預設健身室為耀晉健身房 */
+const GYM_DEFAULT='耀晉健身房';
+if(!settings.gymName)settings.gymName=GYM_DEFAULT;
+settings.geoAuto=false;
+const gymName=()=>String(settings.gymName||GYM_DEFAULT).trim()||GYM_DEFAULT;
 if(DEMO&&!settings.places.length)settings.places=[{id:'gym',name:'健身室',act:'健身',r:150,lat:22.1935,lng:113.539}];
 let view=store.get('cal.view','todo');
 if(!['todo','day','week','month','ai','stats'].includes(view))view='todo';
@@ -3761,6 +3780,7 @@ async function geoCheck(manual){
   finally{geoBusy=false;if(view==='todo'&&!document.querySelector('.overlay.show')){const y=window.scrollY;render();window.scrollTo(0,y)}maybeWkPrompt()}
 }
 async function geoAutoCheck(){
+  return; /* 已停用位置偵測：健身改為自己打卡 */
   if(DEMO||settings.geoAuto===false||!(settings.places||[]).length||document.visibilityState!=='visible')return;
   if(!(await geoPermitted()))return;
   for(let i=0;i<40&&syncing;i++)await new Promise(r=>setTimeout(r,250));
@@ -3795,14 +3815,12 @@ function gymCard(){
   const fin=live().filter(e=>e.date===t&&catIdx(e.color)===3&&((e.geo||e.wkLive)?e.geoOut:wkSets(e)>0)).sort((a,b)=>b.start.localeCompare(a.start))[0];
   if(fin){const n=wkSets(fin),mins=toMin(fin.end||fin.start)-toMin(fin.start);
     return `<section class="glass gycard"><div class="gy-top"><div class="gy-pin">${DUMB}</div><div class="gy-b"><b>今日${esc(fin.title)}已完成</b><span>${mins>0?durTxt(mins):''}${n?`　共 <em>${n}</em> 組`:''}${fin.location?'　'+esc(fin.location):''}</span></div>${FITB}<button class="gy-go" data-wkopen="${fin.id}">查看紀錄</button></div>${n?`<div class="gy-sum">${esc(wkSummary(fin))}</div>`:''}</section>`}
-  if(!pl.length){if(!live().some(isWorkout))return '';const k=weekWorkouts(startOfWeek(new Date())).length;
-    return `<section class="glass gycard"><div class="gy-top"><div class="gy-pin">${DUMB}</div><div class="gy-b"><b>健身日曆</b><span>本週已運動 <em>${k}</em> 次</span></div><button class="gy-go" data-fitcal>打開</button></div></section>`}
-  const n=weekWorkouts(startOfWeek(new Date())).length,miss=Date.now()-geoMissAt<180000;
-  return `<section class="glass gycard"><div class="gy-top"><div class="gy-pin">${ICON_PIN}</div><div class="gy-b"><b>地點打卡</b><span>${esc(pl.map(p=>p.name).join('、'))}　本週已運動 <em>${n}</em> 次</span></div>${FITB}${miss?'<button class="gy-go" data-wkstart>仍然開始</button>':''}<button class="gy-go" data-gycheck ${geoBusy?'disabled':''}>${geoBusy?'偵測中…':'打卡'}</button></div></section>`;
+  const n=weekWorkouts(startOfWeek(new Date())).length;
+  return `<section class="glass gycard"><div class="gy-top"><div class="gy-pin">${DUMB}</div><div class="gy-b"><b>${esc(gymName())}</b><span>本週已運動 <em>${n}</em> 次</span></div>${FITB}<button class="gy-go pri" data-wkstart>開始健身</button></div></section>`;
 }
 function habitCard(s){
   const W=[];for(let i=7;i>=0;i--){const ws=addDays(s,-7*i),l=weekWorkouts(ws);W.push({ws,n:l.length,h:l.reduce((x,e)=>x+hoursOf(e),0)})}
-  if(!(settings.places||[]).length&&!W.some(w=>w.n))return '';
+  if(!W.some(w=>w.n))return '';
   const cur=W[7],max=Math.max(3,...W.map(w=>w.n));
   let st=0;for(let i=7;i>=0;i--){if(W[i].n)st++;else if(i===7)continue;else break}
   return `<section class="glass"><div class="ptitle">運動習慣<span>最近 8 週<button class="ptbtn" data-fitcal>健身日曆</button></span></div><div class="habit">
@@ -3882,10 +3900,11 @@ function wkDef(e,x){
   return wkDraft[x.n]=s?{w:+s.w||0,r:+s.r||10}:{w:WK_BODY.test(x.n)?0:20,r:10};
 }
 function wkStart(){
-  const p=(settings.places||[])[0],d=new Date(),s=hmNow(d);
-  const ev={id:`wk-${todayStr()}-${s.replace(':','')}`,title:p?p.act||'健身':'健身',date:todayStr(),allDay:false,start:s,end:s,location:p?p.name:'',notes:'',
-    color:colorFor('',p?p.act||'健身':'健身'),done:false,wkLive:true,wk:[],updatedAt:+d};
-  geoFixEnd(ev);events.push(ev);persist();scheduleSync();geoMissAt=0;render();store.set('cal.wkPrompted',ev.id);openWk(ev.id);
+  const d=new Date(),s=hmNow(d);
+  if(geoActive()[0]){openWk(geoActive()[0].id);return}
+  const ev={id:`wk-${todayStr()}-${s.replace(':','')}`,title:'健身',date:todayStr(),allDay:false,start:s,end:s,location:gymName(),notes:'',
+    color:COLORS[3],done:false,wkLive:true,wk:[],updatedAt:+d};
+  geoFixEnd(ev);events.push(ev);persist();scheduleSync();geoMissAt=0;render();store.set('cal.wkPrompted',ev.id);toast(`已開始記錄：${gymName()}　${s}`);openWk(ev.id);
 }
 function maybeWkPrompt(){
   if(DEMO||document.visibilityState!=='visible')return;
@@ -4405,7 +4424,7 @@ $('#fitBody').onclick=e=>{
   if(b){fitSel=b.dataset.fitd;const d=parseYmd(fitSel);if(d.getMonth()!==fitMonth.getMonth()||d.getFullYear()!==fitMonth.getFullYear())fitMonth=new Date(d.getFullYear(),d.getMonth(),1);renderFit();return}
   b=e.target.closest('[data-fitwk]');if(b){closeOv($('#ovFit'));openWk(b.dataset.fitwk);return}
   b=e.target.closest('[data-fitlog]');
-  if(b){const pl=(settings.places||[])[0],ev={id:uid(),title:pl&&pl.act||'健身',date:b.dataset.fitlog,allDay:true,start:'',end:'',location:pl?pl.name:'',notes:'補記',done:true,color:COLORS[3],updatedAt:Date.now()};
+  if(b){const ev={id:uid(),title:'健身',date:b.dataset.fitlog,allDay:true,start:'',end:'',location:gymName(),notes:'補記',done:true,color:COLORS[3],updatedAt:Date.now()};
     events.push(ev);persist();scheduleSync();closeOv($('#ovFit'));const y=window.scrollY;render();window.scrollTo(0,y);openWk(ev.id);toast('已補記，可在此記錄動作');return}
   b=e.target.closest('[data-fitplan]');if(b){closeOv($('#ovFit'));openEditor(null,b.dataset.fitplan,{title:'健身',color:COLORS[3]});return}
 };
@@ -4556,7 +4575,7 @@ document.addEventListener('click',e=>{
   b=e.target.closest('[data-ntf]');if(b){ntFilt=b.dataset.ntf;renderNotes()}
 });
 /* ---------- 雲端設定同步及換機碼 ---------- */
-const prefsPick=s=>({places:Array.isArray(s.places)?s.places:[],brief:s.brief!==false,eve:s.eve!==false,geoAuto:s.geoAuto!==false,remName:s.remName||'加入提醒',remLead:Number.isFinite(+s.remLead)?+s.remLead:15,baseUrl:s.baseUrl||'',model:s.model||''});
+const prefsPick=s=>({gymName:String(s.gymName||'耀晉健身房'),places:Array.isArray(s.places)?s.places:[],brief:s.brief!==false,eve:s.eve!==false,geoAuto:false,remName:s.remName||'加入提醒',remLead:Number.isFinite(+s.remLead)?+s.remLead:15,baseUrl:s.baseUrl||'',model:s.model||''});
 const prefsDefault=p=>!p.places.length&&p.brief&&p.eve;
 function prefsReconcile(){
   const r=events.find(e=>e.id==='cfg-prefs'&&!e.deleted),cur=prefsPick(settings),cj=JSON.stringify(cur);
@@ -5319,7 +5338,7 @@ async function renderBackup(){
     return;
   }
   const cloudOk=gdCan(4);
-  let h=`<p class="hint" style="margin:0 0 14px">App 每日首次開啟時自動備份，並會在還原、匯入、AI 大量刪除及同步大量刪除之前另存一份。${cloudOk?'Google Drive 亦會每日保存一份，保留 14 日。':''}</p>
+  let h=`<p class="hint" style="margin:0 0 14px">App 每日首次開啟時自動備份，並會在還原、匯入、AI 大量刪除及同步大量刪除之前另存一份。${cloudOk?'Google Drive 亦會自動保存：最近 14 日每日一份，之前 12 週每週一份、12 個月每月一份。':''}</p>
     <div class="ntseg"><button data-bktab="local" class="${bkTab==='local'?'on':''}">這部裝置</button><button data-bktab="cloud" class="${bkTab==='cloud'?'on':''}">Google Drive</button></div><div id="bkList">`;
   if(bkTab==='cloud'&&!cloudOk){
     h+=settings.syncMode!=='gdrive'||!settings.gdUrl?`<div class="vt-empty">未連接 Google Drive 同步。</div>`
@@ -5397,7 +5416,8 @@ function openServerUpdate(){
 }
 $('#srvCopy').onclick=()=>{readSettings();copyText(serverCode(),'伺服器程式碼')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-srvupd]')&&!e.target.closest('#ovBackup'))openServerUpdate()});
-function settingsExtras(){renderSrvBox();renderPushBox()}
+function settingsExtras(){renderSrvBox();renderPushBox();$('#sGymName').value=gymName()}
+$('#sGymName').addEventListener('change',()=>{settings.gymName=$('#sGymName').value.trim()||GYM_DEFAULT;$('#sGymName').value=settings.gymName;saveSettings();if(prefsReconcile()){persist();scheduleSync()}if(view==='todo'){const y=window.scrollY;render();window.scrollTo(0,y)}});
 /* ---------- 推送通知（Service Worker＋Web Push） ----------
    iPhone 須 iOS 16.4 或以上，並由「主畫面」開啟的 App 才可以開啟。
    通知由 Google Drive 同步伺服器（第 4 版）每 5 分鐘檢查一次後發出，內容經加密，只有這部裝置可以讀取。 */

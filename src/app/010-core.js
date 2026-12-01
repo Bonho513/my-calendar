@@ -32,6 +32,11 @@ if(!chat){chat=DEMO?demoChat():[]}
 let settings=Object.assign({baseUrl:'https://api.deepseek.com',model:'deepseek-chat',apiKey:'',ghToken:'',gistId:'',autoSync:true,lastSync:0,remName:'加入提醒',remLead:15,brief:true,eve:true,syncMode:'',gdUrl:'',gdKey:'',places:[],geoAuto:true,geoOk:false,gdServer:0},store.get('cal.settings',{}));
 if(!settings.syncMode)settings.syncMode=settings.ghToken?'gist':'none';
 if(!Array.isArray(settings.places))settings.places=[];
+/* 健身改為自己打卡：不再讀取位置，預設健身室為耀晉健身房 */
+const GYM_DEFAULT='耀晉健身房';
+if(!settings.gymName)settings.gymName=GYM_DEFAULT;
+settings.geoAuto=false;
+const gymName=()=>String(settings.gymName||GYM_DEFAULT).trim()||GYM_DEFAULT;
 if(DEMO&&!settings.places.length)settings.places=[{id:'gym',name:'健身室',act:'健身',r:150,lat:22.1935,lng:113.539}];
 let view=store.get('cal.view','todo');
 if(!['todo','day','week','month','ai','stats'].includes(view))view='todo';

@@ -90,7 +90,7 @@ export function loadServer({ files = {}, fetch } = {}) {
   };
   vm.createContext(ctx);
   const code = readFileSync(new URL('../../server/Code.gs', import.meta.url), 'utf8').replace('"__KEY__"', '"k1"');
-  const api = vm.runInContext(code + '\n;({doGet,doPost,pushPlan_,pushTick,pushApi_,encrypt_,vapid_,vapidJwt_,es256_,aesGcm_,snapshot_,snapList_,snapGet_,genKey_,ecMul_,EC_G,unb64u_,b64u_})', ctx);
+  const api = vm.runInContext(code + '\n;({doGet,doPost,pushPlan_,pushTick,pushApi_,encrypt_,vapid_,vapidJwt_,es256_,aesGcm_,snapshot_,snapList_,snapGet_,snapKeep_,genKey_,ecMul_,EC_G,unb64u_,b64u_})', ctx);
   const call = (kind, x) => JSON.parse((kind === 'get' ? api.doGet({ parameter: x }) : api.doPost({ postData: { contents: JSON.stringify(x) } })).s);
   return { api, ctx, props, fetches, triggers, folders, root, get: (p) => call('get', p), post: (b) => call('post', b) };
 }

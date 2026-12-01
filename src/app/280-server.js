@@ -13,4 +13,5 @@ function openServerUpdate(){
 }
 $('#srvCopy').onclick=()=>{readSettings();copyText(serverCode(),'伺服器程式碼')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-srvupd]')&&!e.target.closest('#ovBackup'))openServerUpdate()});
-function settingsExtras(){renderSrvBox();renderPushBox()}
+function settingsExtras(){renderSrvBox();renderPushBox();$('#sGymName').value=gymName()}
+$('#sGymName').addEventListener('change',()=>{settings.gymName=$('#sGymName').value.trim()||GYM_DEFAULT;$('#sGymName').value=settings.gymName;saveSettings();if(prefsReconcile()){persist();scheduleSync()}if(view==='todo'){const y=window.scrollY;render();window.scrollTo(0,y)}});
