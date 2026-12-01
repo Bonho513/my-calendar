@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="日曆">
 <meta name="theme-color" content="#060A1C">
 <title>我的日曆</title>
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -909,6 +910,112 @@ body.typing.ai .dock{display:none}
 .lf-done{margin-top:4px}
 .lf-done summary{font-size:13px;color:var(--muted);cursor:pointer;padding:6px 2px 10px}
 .lf-empty{text-align:center;padding:14px 8px 6px;color:var(--muted);font-size:13.5px;line-height:1.6}
+/* ---------- 備份與還原 ---------- */
+.bk-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-bottom:8px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:left}
+.bk-row:active{background:rgba(255,255,255,.08)}
+.bk-d{flex:1;min-width:0}
+.bk-d b{display:block;font-size:15px}
+.bk-d span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-n{font-family:var(--num);font-size:18px;font-weight:600;color:var(--cyan);white-space:nowrap}
+.bk-n small{font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-left:2px;font-weight:400}
+.bk-wait{display:flex;align-items:center;justify-content:center;padding:22px;color:var(--muted);font-size:13.5px}
+.bk-back{font-size:14px;color:var(--cyan);padding:2px 0 12px}
+.bk-hero{padding:14px 16px;border-radius:16px;background:rgba(79,227,255,.07);border:1px solid rgba(79,227,255,.25);margin-bottom:14px}
+.bk-hero b{display:block;font-size:16px}
+.bk-hero span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.bk-grp{margin-bottom:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.bk-grp h5{margin:0 0 6px;font-size:13px;display:flex;align-items:center;gap:8px}
+.bk-grp h5 em{font-style:normal;font-family:var(--num);font-size:12px;padding:1px 8px;border-radius:9px;background:rgba(255,255,255,.08)}
+.bk-grp.add h5{color:var(--ok)}
+.bk-grp.del h5{color:var(--danger)}
+.bk-grp.chg h5{color:var(--cyan)}
+.bk-grp ul{margin:0;padding:0;list-style:none}
+.bk-grp li{font-size:13.5px;line-height:1.5;padding:3px 0;display:flex;gap:8px;min-width:0}
+.bk-grp li span{flex:none;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:0 6px;height:18px;line-height:17px;margin-top:2px}
+.bk-grp li.more{color:var(--muted);font-size:12.5px}
+
+/* ---------- AI 大量刪除確認 ---------- */
+.aiconfirm{margin-top:10px;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,92,122,.35);background:rgba(255,92,122,.07)}
+.aiconfirm b{display:block;font-size:14.5px;margin-bottom:6px}
+.aiconfirm ul{margin:0 0 4px;padding:0;list-style:none}
+.aiconfirm li{font-size:13.5px;padding:3px 0;display:flex;gap:10px}
+.aiconfirm li span{color:var(--muted);font-family:var(--num);font-size:12px;flex:none;padding-top:1px}
+.aiconfirm.done{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--muted);font-size:13px}
+
+/* ---------- 伺服器版本及通知 ---------- */
+.srvnote{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(79,227,255,.35);background:rgba(79,227,255,.06)}
+.srvnote b{display:block;font-size:14px;color:var(--cyan)}
+.srvnote span{display:block;font-size:12.5px;color:var(--muted);line-height:1.55;margin:4px 0 10px}
+.srvnote .btn{width:100%;padding:11px}
+.srvok{margin:0 0 6px;color:var(--ok);font-weight:700}
+.pushst{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ok);margin-bottom:12px}
+.pushst i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.toggle>span small{display:block;font-size:12px;color:var(--muted);margin-top:2px;font-weight:400}
+.toggle>span{padding-right:12px}
+
+/* ---------- 備忘錄：救援碼、Face ID、安全設定 ---------- */
+.vt-link{margin-top:14px;font-size:13px;color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.vt-bio{display:flex;align-items:center;justify-content:center;gap:8px}
+.vt-bio svg{width:20px;height:20px;color:var(--cyan)}
+.vt-rc{width:100%;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:19px;letter-spacing:.06em;line-height:1.6;padding:16px 12px;margin-bottom:14px;border-radius:16px;background:rgba(255,201,77,.08);border:1px dashed rgba(255,201,77,.5);color:#FFE3A6;word-break:break-all;user-select:all;-webkit-user-select:all}
+.vt-sec{display:flex;flex-direction:column;gap:10px}
+.vt-opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.vt-opt div{flex:1;min-width:0}
+.vt-opt b{display:block;font-size:15px}
+.vt-opt span{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.vt-opt .btn{flex:none;padding:9px 14px;font-size:13.5px}
+.vt-nudge{display:block;width:100%;text-align:left;margin-bottom:12px;padding:11px 14px;border-radius:14px;border:1px dashed rgba(255,201,77,.45);background:rgba(255,201,77,.07)}
+.vt-nudge b{display:block;font-size:14px;color:#FFD48A}
+.vt-nudge span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+/* ---------- 每週回顧 ---------- */
+.rv-banner{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;margin-bottom:12px;border-radius:20px;text-align:left;border:1px solid rgba(169,139,255,.4);background:linear-gradient(120deg,rgba(169,139,255,.22),rgba(61,107,255,.12) 70%)}
+.rv-banner i{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;color:#D9CCFF;background:rgba(169,139,255,.22)}
+.rv-banner i svg{width:20px;height:20px}
+.rv-banner b{display:block;font-size:15px}
+.rv-banner small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.rv-banner.sm{padding:10px 12px;border-radius:16px;margin-bottom:14px}
+.rv-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.rv-nav b{font-size:16px;display:flex;align-items:center;gap:8px}
+.rv-nav b em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--violet);padding:2px 8px;border-radius:9px;background:rgba(169,139,255,.16)}
+.rv-nav button{width:38px;height:38px;border-radius:12px;font-size:22px;line-height:1;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.rv-nav button:disabled{opacity:.3}
+.rv-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.rv-t{padding:12px 4px 10px;border-radius:16px;text-align:center;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.rv-t b{display:block;font-family:var(--num);font-size:22px;font-weight:600;line-height:1.15}
+.rv-t b small{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:400;margin-left:1px}
+.rv-t span{font-size:11.5px;color:var(--muted)}
+.rv-cats{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 2px 14px;font-size:12px;color:var(--muted)}
+.rv-cats span{display:inline-flex;align-items:center;gap:5px}
+.rv-cats i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.rv-sec{margin-bottom:14px}
+.rv-sec h5{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+.rv-sec ul{margin:0;padding:0;list-style:none;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.rv-sec li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:10px 12px;font-size:14px;line-height:1.45;border-bottom:1px solid var(--line)}
+.rv-sec li:last-child{border:0}
+.rv-sec li small{flex-basis:100%;font-size:12px;color:var(--muted)}
+.rv-sec li b{font-family:var(--num)}
+.tg{font-size:11px;font-weight:600;padding:1px 7px;border-radius:8px;color:var(--cyan);background:rgba(79,227,255,.1);flex:none}
+.tg.ok{color:var(--ok);background:rgba(63,224,165,.12)}
+.tg.warn{color:#FFC94D;background:rgba(255,201,77,.12)}
+.rv-go{margin-left:auto;font-size:12.5px;padding:5px 11px;border-radius:10px;color:var(--cyan);background:rgba(79,227,255,.08);border:1px solid rgba(79,227,255,.3)}
+.rv-ai{padding:14px;border-radius:18px;border:1px solid rgba(79,227,255,.3);background:linear-gradient(160deg,rgba(61,107,255,.14),rgba(79,227,255,.05))}
+.rv-ai.empty{background:none;border:0;padding:0}
+.rv-ai h5{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:14px;color:var(--cyan)}
+.rv-ai h5 svg,.rv-ai .btn svg{width:16px;height:16px;display:inline-block;vertical-align:-3px;margin-right:4px}
+.rv-ai p{margin:0 0 8px;font-size:14.5px;line-height:1.65}
+.rv-ai h6{margin:10px 0 4px;font-size:12.5px;color:var(--muted);font-weight:600}
+.rv-ai ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}
+.rv-ai ul.rv-next{padding:0;list-style:none}
+.rv-next li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.rv-next li:last-child{border:0}
+.rv-next li span{flex:1;min-width:0}
+.rv-next li small{display:block;font-size:12px;color:var(--muted)}
+.rv-next li em{font-style:normal;font-size:12px;color:var(--ok)}
+.rv-redo{margin-top:10px;font-size:12.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.lf-step .lf-sch{flex:none;font-size:12px;padding:3px 9px;border-radius:9px;color:var(--cyan);border:1px solid rgba(79,227,255,.3);background:rgba(79,227,255,.06)}
+.lf-step .lf-sch.on{color:var(--ok);border-color:rgba(63,224,165,.35);background:rgba(63,224,165,.08)}
+@media (max-width:360px){.rv-tiles{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -1009,6 +1116,10 @@ body.typing.ai .dock{display:none}
     <div class="field"><label class="toggle">晚上 8 時後顯示明日預告<input type="checkbox" id="sEve"></label></div>
   </div>
   <div class="sec">
+    <h4>通知</h4>
+    <div id="pushBox"></div>
+  </div>
+  <div class="sec">
     <h4>跨裝置同步</h4>
     <div class="field"><label for="sMode">同步方式</label>
       <select id="sMode"><option value="none">不同步</option><option value="gdrive">Google Drive（建議）</option><option value="gist">GitHub Gist</option></select></div>
@@ -1016,6 +1127,7 @@ body.typing.ai .dock{display:none}
       <div class="field"><label for="sGdUrl">Apps Script 網址</label><input id="sGdUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
       <div class="field"><label for="sGdKey">同步密碼</label><input id="sGdKey" autocomplete="off" spellcheck="false"></div>
       <div class="actions"><button class="btn primary" id="gdConnect">連接 Google Drive</button><button class="btn ghost" id="gdHelp">設定教學</button></div>
+      <div id="srvBox"></div>
       <p class="hint">資料儲存於你 Google Drive 的「my-calendar-data.json」。於其他裝置填入同一網址及同步密碼，即可同步同一份日曆。</p>
       <div class="swbox"><h5>換機</h5><div class="actions"><button class="btn ghost" id="swCopy">複製換機碼</button><button class="btn ghost" data-swopen>輸入換機碼</button></div><p class="hint">換機碼包含 Apps Script 網址、同步密碼及 AI 金鑰。請存放在安全地方（例如 iPhone「密碼」App 的備註），切勿傳給他人。新手機輸入一次，即可還原所有紀錄及設定。</p></div>
       <div class="gcbox"><div class="field"><label class="toggle">與 Google 日曆雙向同步<input type="checkbox" id="sGcal"></label></div><p class="hint" style="margin:8px 0 0">開啟後，日曆 App 的行程會寫入你的 Google 主要日曆，Google 日曆的行程亦會顯示在 App。任何一邊新增、修改或刪除，另一邊都會跟着更改。同步範圍為過去 30 日至未來 1 年。在 iPhone「設定 → App → 日曆 → 日曆帳號」加入同一個 Google 帳戶，即可使用 iPhone 內置的日曆小工具。</p><p class="hint" id="gcStat"></p></div>
@@ -1046,6 +1158,11 @@ body.typing.ai .dock{display:none}
     <p class="hint" style="margin:0 0 12px">公眾假期及補假以紅色標示，自訂假期（例如年假）以橙色標示，並在月曆顯示名稱。假期會經 Google Drive 同步至所有裝置。</p>
     <div id="holList"></div>
     <div class="actions"><button class="btn ghost" id="holAdd">＋ 新增假期</button><button class="btn ghost" id="holBulk">批量加入</button></div>
+  </div>
+  <div class="sec">
+    <h4>備份與還原</h4>
+    <p class="hint" style="margin:0 0 12px">每日自動備份，誤刪或同步出錯時可以還原到之前的版本。</p>
+    <button class="btn ghost" id="bkOpen" style="width:100%">查看備份及還原</button>
   </div>
   <div class="sec">
     <h4>匯入及匯出</h4>
@@ -1285,14 +1402,38 @@ body.typing.ai .dock{display:none}
 
 <div class="toast" id="toast" role="status"></div>
 
+<!-- Backup and restore -->
+<div class="overlay" id="ovBackup"><div class="sheet" role="dialog" aria-label="備份與還原">
+  <h3><span>備份與還原</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div id="bkBody"></div>
+</div></div>
+<!-- Server update -->
+<div class="overlay" id="ovSrv"><div class="sheet" role="dialog" aria-label="更新同步伺服器">
+  <h3><span>更新同步伺服器</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div id="srvBody"></div>
+  <ol class="steps">
+    <li>在電腦開啟 <b>script.google.com</b>，打開你之前建立的日曆專案</li>
+    <li>刪除編輯器內全部內容，貼上<b>新的伺服器程式碼</b>，然後點選「儲存」<span class="sub">點選下方「複製伺服器程式碼」。程式碼已包含你的同步密碼。</span></li>
+    <li>在上方的函式選單選擇 <b>setup</b>，點選「執行」，再按指示授權<span class="sub">新版本需要「連接外部服務」（傳送通知）及「排程」權限。如出現「Google 尚未驗證這個應用程式」，點選「進階」→「前往（不安全）」→「允許」。</span></li>
+    <li>點選 <b>部署 → 管理部署作業 → 編輯（鉛筆圖示）</b>，版本選「新版本」，再點選「部署」<span class="sub">網址維持不變，其他裝置毋須重新設定。</span></li>
+    <li>回到 App，點選「立即同步」。此頁會顯示「已是最新版本」。</li>
+  </ol>
+  <div class="actions" style="margin-top:14px"><button class="btn primary" id="srvCopy">複製伺服器程式碼</button><button class="btn ghost" data-close>完成</button></div>
+</div></div>
+<!-- Weekly review -->
+<div class="overlay" id="ovReview"><div class="sheet" role="dialog" aria-label="每週回顧">
+  <h3><span>每週回顧</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div id="rvBody"></div>
+</div></div>
 <script type="text/plain" id="tplServer">
-// 我的日曆：Google Drive 同步伺服器（Google Apps Script）第 3 版
+// 我的日曆：Google Drive 同步伺服器（Google Apps Script）第 4 版
 // 由日曆 App 自動產生，已包含你的同步密碼。
-// 部署：部署 → 新增部署作業 → 網頁應用程式 → 執行身分「我」→ 具有存取權的使用者「所有人」。
-// 更新：貼上新程式碼並儲存 → 部署 → 管理部署作業 → 編輯 → 版本選「新版本」→ 部署（網址不變）。
+// 首次部署：部署 → 新增部署作業 → 網頁應用程式 → 執行身分「我」→ 具有存取權的使用者「所有人」。
+// 更新：貼上新程式碼並儲存 → 函式選單選「setup」並按「執行」（授權）→ 部署 → 管理部署作業 → 編輯 → 版本選「新版本」→ 部署（網址不變）。
+// 第 4 版新增：Google Drive 每日備份（保留 14 日）、推送通知（Web Push，VAPID 金鑰只儲存在此專案）。
 const KEY = "__KEY__";
 const FILE_NAME = "my-calendar-data.json";
-const SERVER_VERSION = 3;
+const SERVER_VERSION = 4;
 const CAL_PAST_DAYS = 30, CAL_FUTURE_DAYS = 365, CAL_PULL_EVERY = 90 * 1000, CAL_MAX_PUSH = 40;
 const TO_GCOLOR = { "#4F7BFF": "9", "#FFC94D": "5", "#FF6F9C": "4", "#3FE0A5": "10", "#A98BFF": "3", "#3FD3F0": "7", "#8C97B8": "8" };
 const FROM_GCOLOR = { "9": "#4F7BFF", "5": "#FFC94D", "6": "#FFC94D", "4": "#FF6F9C", "11": "#FF6F9C", "10": "#3FE0A5", "2": "#3FE0A5", "3": "#A98BFF", "1": "#A98BFF", "7": "#3FD3F0", "8": "#8C97B8" };
@@ -1544,6 +1685,9 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.key !== KEY) return p.act ? text_("同步密碼不正確") : out_({ ok: false, error: "unauthorized" });
   if (p.act === "in" || p.act === "out") return geo_(p);
+  if (p.act === "snaps") return out_({ ok: true, snaps: snapList_() });
+  if (p.act === "snap") return out_(snapGet_(p.name));
+  if (p.act === "vapid") return out_({ ok: true, pub: vapid_().pub });
   const f = getFile_();
   return out_({ ok: true, server: SERVER_VERSION, events: read_(f), updated: f.getLastUpdated().getTime() });
 }
@@ -1556,11 +1700,13 @@ function doPost(e) {
     return out_({ ok: false, error: "bad_request" });
   }
   if (!body || body.key !== KEY) return out_({ ok: false, error: "unauthorized" });
+  if (body.act) return out_(pushApi_(body));
   const lock = LockService.getScriptLock();
   lock.waitLock(25000);
   try {
     const f = getFile_();
     const data = readAll_(f);
+    try { snapshot_(f, data.events); } catch (x) {}
     const merged = merge_(data.events, body.events);
     let more = false, calErr = "";
     try {
@@ -1573,6 +1719,400 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// 第一次使用第 4 版：在編輯器選擇此函式並按「執行」，授權後會自動建立每 5 分鐘的通知排程。
+function setup() {
+  CalendarApp.getDefaultCalendar().getName();
+  UrlFetchApp.getRequest("https://web.push.apple.com/");
+  const n = ensureTrigger_();
+  vapid_();
+  return "已完成設定（通知排程 " + n + " 個）。請記得部署新版本。";
+}
+
+// ---------- 每日備份（Google Drive「my-calendar-backups」資料夾，保留 14 日） ----------
+const SNAP_FOLDER = "my-calendar-backups", SNAP_KEEP = 14, SNAP_RE = /^my-calendar-\d{4}-\d{2}-\d{2}\.json$/;
+const SNAP_SKIP = { vault: 1, vaultkey: 1, holidays: 1, gcal: 1, prefs: 1 };
+
+function tz_() {
+  try { return Session.getScriptTimeZone() || "Asia/Macau"; } catch (e) { return "Asia/Macau"; }
+}
+
+function snapFolder_(props) {
+  const id = props.getProperty("snapFolder");
+  if (id) { try { const f0 = DriveApp.getFolderById(id); if (!f0.isTrashed()) return f0; } catch (e) {} }
+  const it = DriveApp.getFoldersByName(SNAP_FOLDER);
+  const f = it.hasNext() ? it.next() : DriveApp.createFolder(SNAP_FOLDER);
+  props.setProperty("snapFolder", f.getId());
+  return f;
+}
+
+function snapCount_(evs) {
+  return (evs || []).filter(function (e) { return e && !e.deleted && !(e.cfg && SNAP_SKIP[e.cfg]); }).length;
+}
+
+// 每日第一次寫入前，先保存當時的檔案內容
+function snapshot_(f, evs) {
+  const props = PropertiesService.getScriptProperties();
+  const day = Utilities.formatDate(new Date(), tz_(), "yyyy-MM-dd");
+  if (props.getProperty("snapDay") === day) return;
+  if (!evs || !evs.length) return;
+  const folder = snapFolder_(props), name = "my-calendar-" + day + ".json";
+  if (!folder.getFilesByName(name).hasNext()) {
+    const x = folder.createFile(name, f.getBlob().getDataAsString(), "application/json");
+    x.setDescription(String(snapCount_(evs)));
+  }
+  props.setProperty("snapDay", day);
+  const files = [], it = folder.getFiles();
+  while (it.hasNext()) { const y = it.next(); if (SNAP_RE.test(y.getName())) files.push(y); }
+  files.sort(function (a, b) { return b.getName().localeCompare(a.getName()); });
+  files.slice(SNAP_KEEP).forEach(function (y) { y.setTrashed(true); });
+}
+
+function snapList_() {
+  const folder = snapFolder_(PropertiesService.getScriptProperties()), list = [], it = folder.getFiles();
+  while (it.hasNext()) {
+    const x = it.next();
+    if (!SNAP_RE.test(x.getName())) continue;
+    list.push({ name: x.getName(), at: x.getDateCreated().getTime(), count: Number(x.getDescription() || 0) || null });
+  }
+  return list.sort(function (a, b) { return b.name.localeCompare(a.name); });
+}
+
+function snapGet_(name) {
+  if (!SNAP_RE.test(String(name || ""))) return { ok: false, error: "bad_name" };
+  const it = snapFolder_(PropertiesService.getScriptProperties()).getFilesByName(name);
+  if (!it.hasNext()) return { ok: false, error: "not_found" };
+  return { ok: true, events: readAll_(it.next()).events };
+}
+
+// ---------- 推送通知 ----------
+// 訂閱資料（各裝置的推送網址及偏好）儲存在指令碼屬性，不會寫入日曆資料檔。
+const PUSH_SUBJECT = "https://bonho513.github.io/my-calendar/";
+const PUSH_URL = "https://bonho513.github.io/my-calendar/";
+const PUSH_CATCHUP = 30 * 60000, PUSH_TICK_MIN = 5;
+const DL_COLOR = "#FFC94D", DL_RE = /考試|測驗|考核|筆試|面試|截止|限期|deadline|exam|quiz|test/i;
+const PUSH_PREFS = { ev: true, dl: true, cp: true, brief: false, review: true, lead: 15, briefAt: "07:30" };
+
+function pushLoad_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty("push") || "{}"); } catch (e) { return {}; }
+}
+
+function pushSave_(st) {
+  const sent = st.sent || {}, keys = Object.keys(sent), cut = Date.now() - 3 * 864e5;
+  keys.forEach(function (k) { if (sent[k] < cut) delete sent[k]; });
+  const ks = Object.keys(sent).sort(function (a, b) { return sent[b] - sent[a]; });
+  ks.slice(300).forEach(function (k) { delete sent[k]; });
+  st.sent = sent;
+  PropertiesService.getScriptProperties().setProperty("push", JSON.stringify(st));
+}
+
+function ensureTrigger_() {
+  const ts = ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === "pushTick"; });
+  if (!ts.length) ScriptApp.newTrigger("pushTick").timeBased().everyMinutes(PUSH_TICK_MIN).create();
+  return Math.max(1, ts.length);
+}
+
+function pushApi_(b) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const st = pushLoad_();
+    st.subs = st.subs || [];
+    if (b.act === "sub") {
+      const sub = b.sub || {}, k = sub.keys || {};
+      if (!/^https:\/\//.test(sub.endpoint || "") || !k.p256dh || !k.auth) return { ok: false, error: "bad_subscription" };
+      let x = st.subs.filter(function (s) { return s.ep === sub.endpoint; })[0];
+      if (!x) { x = { id: Utilities.getUuid().slice(0, 8), ep: sub.endpoint, created: Date.now() }; st.subs.push(x); }
+      x.p256dh = k.p256dh; x.auth = k.auth; x.ua = String(b.ua || "").slice(0, 60); x.fail = 0;
+      x.tz = String(b.tz || x.tz || "Asia/Macau"); x.prefs = pushPrefs_(b.prefs, x.prefs);
+      pushSave_(st);
+      let trig = true;
+      try { ensureTrigger_(); } catch (e) { trig = false; }
+      return { ok: true, id: x.id, prefs: x.prefs, trigger: trig };
+    }
+    const x = st.subs.filter(function (s) { return s.id === b.id; })[0];
+    if (b.act === "unsub") {
+      st.subs = st.subs.filter(function (s) { return s.id !== b.id; });
+      pushSave_(st);
+      return { ok: true };
+    }
+    if (!x) return { ok: false, error: "no_subscription" };
+    if (b.act === "subprefs") {
+      x.prefs = pushPrefs_(b.prefs, x.prefs); if (b.tz) x.tz = String(b.tz);
+      pushSave_(st);
+      return { ok: true, prefs: x.prefs };
+    }
+    if (b.act === "pushtest") {
+      const code = pushSend_(x, { title: "通知已開啟", body: "行程、截止日及優惠券到期時，會在這裡提醒你。", tag: "test", url: PUSH_URL });
+      if (code === 404 || code === 410) { st.subs = st.subs.filter(function (s) { return s.id !== x.id; }); pushSave_(st); }
+      return { ok: code >= 200 && code < 300, code: code, error: code >= 200 && code < 300 ? "" : "push_" + code };
+    }
+    return { ok: false, error: "bad_act" };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function pushPrefs_(p, old) {
+  const o = {}, src = p || {}, prev = old || {};
+  Object.keys(PUSH_PREFS).forEach(function (k) {
+    const v = k in src ? src[k] : k in prev ? prev[k] : PUSH_PREFS[k];
+    o[k] = typeof PUSH_PREFS[k] === "boolean" ? !!v : typeof PUSH_PREFS[k] === "number" ? Math.max(0, Math.min(240, Number(v) || 0)) : /^\d{2}:\d{2}$/.test(String(v)) ? String(v) : PUSH_PREFS[k];
+  });
+  return o;
+}
+
+// 由排程每 5 分鐘執行一次
+function pushTick() {
+  const st = pushLoad_();
+  if (!st.subs || !st.subs.length) return;
+  const evs = readAll_(getFile_()).events, now = Date.now();
+  st.sent = st.sent || {};
+  let changed = false;
+  st.subs.slice().forEach(function (sub) {
+    const due = pushPlan_(evs, sub, now).filter(function (n) { return !st.sent[sub.id + "|" + n.tag]; });
+    due.slice(0, 4).forEach(function (n) {
+      const code = pushSend_(sub, n);
+      if (code >= 200 && code < 300) { st.sent[sub.id + "|" + n.tag] = now; sub.fail = 0; }
+      else if (code === 404 || code === 410) { sub.gone = true; }
+      else sub.fail = (sub.fail || 0) + 1;
+      changed = true;
+    });
+  });
+  const before = st.subs.length;
+  st.subs = st.subs.filter(function (s) { return !s.gone && (s.fail || 0) < 50; });
+  if (changed || st.subs.length !== before) pushSave_(st);
+}
+
+// 計算現時應該發出的通知（純邏輯，可測試）
+function pushPlan_(evs, sub, now) {
+  const tz = sub.tz || "Asia/Macau", p = pushPrefs_(sub.prefs), out = [];
+  const today = Utilities.formatDate(new Date(now), tz, "yyyy-MM-dd");
+  const at = function (ds, hm) { return Utilities.parseDate(ds + " " + hm, tz, "yyyy-MM-dd HH:mm").getTime(); };
+  const inWin = function (t) { return t <= now && t > now - PUSH_CATCHUP; };
+  const dayOff = function (ds, n) { return Utilities.formatDate(new Date(at(ds, "12:00") + n * 864e5), tz, "yyyy-MM-dd"); };
+  const tomorrow = dayOff(today, 1);
+  const live = (evs || []).filter(function (e) { return e && !e.deleted; });
+  const plain = live.filter(function (e) { return !e.cfg && e.date && !e.nt && !e.geo && !e.done; });
+  plain.forEach(function (e) {
+    const isDl = e.color === DL_COLOR || DL_RE.test(String(e.title || ""));
+    if (p.ev && !e.allDay && e.start && e.date >= today && e.date <= tomorrow) {
+      const t0 = at(e.date, e.start), t = t0 - p.lead * 60000;
+      if (inWin(t) && t0 > now - 5 * 60000) out.push({ tag: "ev-" + e.id + "-" + e.date + e.start, title: e.title || "行程", body: (p.lead ? p.lead + " 分鐘後開始（" + e.start + "）" : "現在開始（" + e.start + "）") + (e.location ? "・" + e.location : ""), url: PUSH_URL + "#d=" + e.date });
+    }
+    if (p.dl && isDl) {
+      if (e.date === tomorrow && inWin(at(today, "20:00"))) out.push({ tag: "dl1-" + e.id + "-" + e.date, title: "明日：" + (e.title || "截止事項"), body: e.allDay || !e.start ? "全日" : e.start + " 開始，記得預備", url: PUSH_URL + "#d=" + e.date });
+      if (e.date === today && (e.allDay || !e.start) && inWin(at(today, "08:00"))) out.push({ tag: "dl0-" + e.id + "-" + e.date, title: "今日：" + (e.title || "截止事項"), body: "今日到期", url: PUSH_URL + "#d=" + e.date });
+    }
+  });
+  if (p.cp) {
+    live.filter(function (n) { return n.cfg === "note" && n.kind === "coupon" && !n.used && n.exp; }).forEach(function (n) {
+      [[3, "3 日後到期"], [0, "今日到期"]].forEach(function (d) {
+        if (n.exp === dayOff(today, d[0]) && inWin(at(today, "09:00"))) out.push({ tag: "cp" + d[0] + "-" + n.id + "-" + n.exp, title: "優惠券" + d[1], body: [n.title, n.value].filter(String).join("・"), url: PUSH_URL });
+      });
+    });
+  }
+  if (p.brief && inWin(at(today, p.briefAt))) {
+    const td = plain.filter(function (e) { return e.date === today; }).sort(function (a, b) { return String(a.start || "").localeCompare(String(b.start || "")); });
+    if (td.length) out.push({ tag: "brief-" + today, title: "今日 " + td.length + " 個行程", body: td.slice(0, 3).map(function (e) { return (e.start ? e.start + " " : "") + e.title; }).join("\n"), url: PUSH_URL });
+  }
+  if (p.review && Utilities.formatDate(new Date(now), tz, "u") === "7" && inWin(at(today, "20:00"))) {
+    out.push({ tag: "review-" + today, title: "本週回顧", body: "花 1 分鐘看看這星期完成了甚麼，並計劃下星期。", url: PUSH_URL + "#review" });
+  }
+  return out;
+}
+
+// ---------- Web Push（RFC 8291 加密內容＋RFC 8292 VAPID ES256），以 BigInt 實作 P-256 ----------
+const EC_P = BigInt("0xffffffff00000001000000000000000000000000ffffffffffffffffffffffff");
+const EC_N = BigInt("0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551");
+const EC_B = BigInt("0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b");
+const EC_G = [BigInt("0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296"), BigInt("0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5")];
+const B0 = BigInt(0), B1 = BigInt(1), B2 = BigInt(2), B3 = BigInt(3), B8 = BigInt(8), B256 = BigInt(256);
+
+function md_(a, m) { const r = a % m; return r < B0 ? r + m : r; }
+function mpow_(b, e, m) { let r = B1; b = md_(b, m); while (e > B0) { if (e & B1) r = r * b % m; b = b * b % m; e >>= B1; } return r; }
+function minv_(a, m) { return mpow_(md_(a, m), m - B2, m); }
+
+// Jacobian 座標
+function jDbl_(P) {
+  const X = P[0], Y = P[1], Z = P[2];
+  if (Y === B0 || Z === B0) return [B0, B1, B0];
+  const YY = Y * Y % EC_P, S = B2 * B2 * X * YY % EC_P, ZZ = Z * Z % EC_P;
+  const M = md_(B3 * (X - ZZ) * (X + ZZ), EC_P);
+  const X3 = md_(M * M - B2 * S, EC_P);
+  const Y3 = md_(M * (S - X3) - B8 * YY * YY, EC_P);
+  const Z3 = B2 * Y * Z % EC_P;
+  return [X3, Y3, Z3];
+}
+function jAdd_(P, Q) {
+  if (P[2] === B0) return Q;
+  if (Q[2] === B0) return P;
+  const Z1Z1 = P[2] * P[2] % EC_P, Z2Z2 = Q[2] * Q[2] % EC_P;
+  const U1 = P[0] * Z2Z2 % EC_P, U2 = Q[0] * Z1Z1 % EC_P;
+  const S1 = P[1] * Q[2] % EC_P * Z2Z2 % EC_P, S2 = Q[1] * P[2] % EC_P * Z1Z1 % EC_P;
+  if (U1 === U2) return S1 === S2 ? jDbl_(P) : [B0, B1, B0];
+  const H = md_(U2 - U1, EC_P), R = md_(S2 - S1, EC_P), HH = H * H % EC_P, HHH = H * HH % EC_P, V = U1 * HH % EC_P;
+  const X3 = md_(R * R - HHH - B2 * V, EC_P);
+  const Y3 = md_(R * (V - X3) - S1 * HHH, EC_P);
+  const Z3 = P[2] * Q[2] % EC_P * H % EC_P;
+  return [X3, Y3, Z3];
+}
+function ecMul_(k, pt) {
+  let R = [B0, B1, B0], Q = [pt[0], pt[1], B1];
+  while (k > B0) { if (k & B1) R = jAdd_(R, Q); Q = jDbl_(Q); k >>= B1; }
+  if (R[2] === B0) throw new Error("point at infinity");
+  const zi = minv_(R[2], EC_P), zi2 = zi * zi % EC_P;
+  return [R[0] * zi2 % EC_P, R[1] * zi2 % EC_P * zi % EC_P];
+}
+function onCurve_(pt) {
+  return md_(pt[1] * pt[1] - (pt[0] * pt[0] * pt[0] - B3 * pt[0] + EC_B), EC_P) === B0;
+}
+
+// 位元組工具（Apps Script 的 byte 是 -128..127）
+function u8_(a) { return a.map(function (x) { return x & 255; }); }
+function s8_(a) { return a.map(function (x) { return x > 127 ? x - 256 : x; }); }
+function utf8_(s) { return u8_(Utilities.newBlob(String(s)).getBytes()); }
+function b64u_(a) { return Utilities.base64EncodeWebSafe(s8_(a)).replace(/=+$/, ""); }
+function unb64u_(s) { s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return u8_(Utilities.base64Decode(s)); }
+function sha256_(a) { return u8_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s8_(a))); }
+function hmac_(key, msg) { return u8_(Utilities.computeHmacSha256Signature(s8_(msg), s8_(key))); }
+function int_(a) { let n = B0; for (let i = 0; i < a.length; i++) n = n * B256 + BigInt(a[i]); return n; }
+function bytes_(n, len) { const a = new Array(len); for (let i = len - 1; i >= 0; i--) { a[i] = Number(n & BigInt(255)); n >>= B8; } return a; }
+function rand_(len) {
+  let seed = [], out = [];
+  for (let i = 0; i < 4; i++) seed = seed.concat(utf8_(Utilities.getUuid()));
+  seed = seed.concat(utf8_(String(Date.now()) + String(Math.random())));
+  let ctr = 0;
+  while (out.length < len) out = out.concat(hmac_(seed, [ctr++]));
+  return out.slice(0, len);
+}
+function genKey_() {
+  const d = md_(int_(rand_(40)), EC_N - B1) + B1, Q = ecMul_(d, EC_G);
+  return { d: d, pub: [4].concat(bytes_(Q[0], 32), bytes_(Q[1], 32)) };
+}
+
+// RFC 6979 決定性 k，避免依賴隨機數品質
+function rfc6979_(d, h1) {
+  const x = bytes_(d, 32), h = bytes_(md_(int_(h1), EC_N), 32);
+  let V = [], K = [];
+  for (let i = 0; i < 32; i++) { V.push(1); K.push(0); }
+  K = hmac_(K, V.concat([0], x, h)); V = hmac_(K, V);
+  K = hmac_(K, V.concat([1], x, h)); V = hmac_(K, V);
+  for (;;) {
+    V = hmac_(K, V);
+    const k = int_(V);
+    if (k > B0 && k < EC_N) return k;
+    K = hmac_(K, V.concat([0])); V = hmac_(K, V);
+  }
+}
+function es256_(msgBytes, d) {
+  const h1 = sha256_(msgBytes), e = int_(h1), k = rfc6979_(d, h1);
+  const r = md_(ecMul_(k, EC_G)[0], EC_N);
+  const s = md_(minv_(k, EC_N) * (e + r * d), EC_N);
+  return bytes_(r, 32).concat(bytes_(s, 32));
+}
+
+function vapid_() {
+  const props = PropertiesService.getScriptProperties();
+  let v = null;
+  try { v = JSON.parse(props.getProperty("vapid") || "null"); } catch (e) {}
+  if (!v || !v.d || !v.pub) {
+    const kp = genKey_();
+    v = { d: kp.d.toString(16), pub: b64u_(kp.pub) };
+    props.setProperty("vapid", JSON.stringify(v));
+  }
+  return v;
+}
+function vapidJwt_(aud, v) {
+  const enc = function (o) { return b64u_(utf8_(JSON.stringify(o))); };
+  const input = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud: aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: PUSH_SUBJECT });
+  return input + "." + b64u_(es256_(utf8_(input), BigInt("0x" + v.d)));
+}
+
+// AES-128（只需加密方向）及 GCM
+const AES_SBOX = [99,124,119,123,242,107,111,197,48,1,103,43,254,215,171,118,202,130,201,125,250,89,71,240,173,212,162,175,156,164,114,192,183,253,147,38,54,63,247,204,52,165,229,241,113,216,49,21,4,199,35,195,24,150,5,154,7,18,128,226,235,39,178,117,9,131,44,26,27,110,90,160,82,59,214,179,41,227,47,132,83,209,0,237,32,252,177,91,106,203,190,57,74,76,88,207,208,239,170,251,67,77,51,133,69,249,2,127,80,60,159,168,81,163,64,143,146,157,56,245,188,182,218,33,16,255,243,210,205,12,19,236,95,151,68,23,196,167,126,61,100,93,25,115,96,129,79,220,34,42,144,136,70,238,184,20,222,94,11,219,224,50,58,10,73,6,36,92,194,211,172,98,145,149,228,121,231,200,55,109,141,213,78,169,108,86,244,234,101,122,174,8,186,120,37,46,28,166,180,198,232,221,116,31,75,189,139,138,112,62,181,102,72,3,246,14,97,53,87,185,134,193,29,158,225,248,152,17,105,217,142,148,155,30,135,233,206,85,40,223,140,161,137,13,191,230,66,104,65,153,45,15,176,84,187,22];
+function aesKey_(key) {
+  const w = key.slice(), rc = [1, 2, 4, 8, 16, 32, 64, 128, 0x1b, 0x36];
+  for (let i = 16; i < 176; i += 4) {
+    let t = w.slice(i - 4, i);
+    if (i % 16 === 0) { t = [AES_SBOX[t[1]] ^ rc[i / 16 - 1], AES_SBOX[t[2]], AES_SBOX[t[3]], AES_SBOX[t[0]]]; }
+    for (let j = 0; j < 4; j++) w[i + j] = w[i - 16 + j] ^ t[j];
+  }
+  return w;
+}
+function xt_(a) { return ((a << 1) ^ (a & 128 ? 0x1b : 0)) & 255; }
+function aesBlock_(w, inp) {
+  let s = inp.map(function (b, i) { return b ^ w[i]; });
+  for (let r = 1; r <= 10; r++) {
+    const t = new Array(16);
+    for (let c = 0; c < 4; c++) for (let row = 0; row < 4; row++) t[c * 4 + row] = AES_SBOX[s[((c + row) % 4) * 4 + row]];
+    if (r < 10) {
+      for (let c = 0; c < 4; c++) {
+        const a0 = t[c * 4], a1 = t[c * 4 + 1], a2 = t[c * 4 + 2], a3 = t[c * 4 + 3];
+        t[c * 4] = xt_(a0) ^ xt_(a1) ^ a1 ^ a2 ^ a3;
+        t[c * 4 + 1] = a0 ^ xt_(a1) ^ xt_(a2) ^ a2 ^ a3;
+        t[c * 4 + 2] = a0 ^ a1 ^ xt_(a2) ^ xt_(a3) ^ a3;
+        t[c * 4 + 3] = xt_(a0) ^ a0 ^ a1 ^ a2 ^ xt_(a3);
+      }
+    }
+    s = t.map(function (b, i) { return b ^ w[r * 16 + i]; });
+  }
+  return s;
+}
+function gmul_(X, Y) {
+  const R = BigInt("0xe1") << BigInt(120);
+  let Z = B0, V = Y;
+  for (let i = BigInt(127); i >= B0; i--) {
+    if ((X >> i) & B1) Z ^= V;
+    V = V & B1 ? (V >> B1) ^ R : V >> B1;
+  }
+  return Z;
+}
+function aesGcm_(key, iv, pt) {
+  const w = aesKey_(key), H = int_(aesBlock_(w, new Array(16).fill(0)));
+  const ctr = function (n) { return iv.concat(bytes_(BigInt(n), 4)); };
+  const ct = [];
+  for (let i = 0; i < pt.length; i += 16) {
+    const ks = aesBlock_(w, ctr(2 + i / 16)), blk = pt.slice(i, i + 16);
+    for (let j = 0; j < blk.length; j++) ct.push(blk[j] ^ ks[j]);
+  }
+  let S = B0;
+  for (let i = 0; i < ct.length; i += 16) {
+    const blk = ct.slice(i, i + 16); while (blk.length < 16) blk.push(0);
+    S = gmul_(S ^ int_(blk), H);
+  }
+  S = gmul_(S ^ BigInt(ct.length * 8), H);
+  const tag = bytes_(S ^ int_(aesBlock_(w, ctr(1))), 16);
+  return ct.concat(tag);
+}
+
+// RFC 8291：以訂閱者公鑰加密通知內容
+function encrypt_(sub, text) {
+  const ua = unb64u_(sub.p256dh), auth = unb64u_(sub.auth);
+  const uaPt = [int_(ua.slice(1, 33)), int_(ua.slice(33, 65))];
+  if (ua.length !== 65 || ua[0] !== 4 || !onCurve_(uaPt)) throw new Error("bad_p256dh");
+  const eph = genKey_(), secret = bytes_(ecMul_(eph.d, uaPt)[0], 32);
+  const prkKey = hmac_(auth, secret);
+  const ikm = hmac_(prkKey, utf8_("WebPush: info").concat([0], ua, eph.pub, [1]));
+  const salt = rand_(16), prk = hmac_(salt, ikm);
+  const cek = hmac_(prk, utf8_("Content-Encoding: aes128gcm").concat([0, 1])).slice(0, 16);
+  const nonce = hmac_(prk, utf8_("Content-Encoding: nonce").concat([0, 1])).slice(0, 12);
+  const body = aesGcm_(cek, nonce, utf8_(text).concat([2]));
+  return salt.concat([0, 0, 16, 0], [65], eph.pub, body);
+}
+
+function pushSend_(sub, n) {
+  const v = vapid_(), aud = String(sub.ep).match(/^https:\/\/[^\/]+/)[0];
+  const payload = encrypt_(sub, JSON.stringify({ title: n.title, body: n.body || "", tag: n.tag, url: n.url || PUSH_URL }));
+  const r = UrlFetchApp.fetch(sub.ep, {
+    method: "post",
+    contentType: "application/octet-stream",
+    payload: s8_(payload),
+    headers: { Authorization: "vapid t=" + vapidJwt_(aud, v) + ", k=" + v.pub, TTL: "86400", Urgency: "high", "Content-Encoding": "aes128gcm" },
+    muteHttpExceptions: true
+  });
+  return r.getResponseCode();
 }
 </script>
 <script type="text/plain" id="tplWidget">
@@ -2163,7 +2703,7 @@ Script.complete();
 <script>
 (()=>{
 const DEMO=false;
-const APP_VERSION='2026.11.23-1';
+const APP_VERSION='2026.12.01-1';
 const $=s=>document.querySelector(s);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -2485,7 +3025,7 @@ let tx=null,ty=null;
 $('#main').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $('#main').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
   if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)shift(dx<0?1:-1);tx=null},{passive:true});
-function toggleDone(id){const ev=events.find(e=>e.id===id);if(!ev)return;ev.done=!ev.done;ev.updatedAt=Date.now();persist();scheduleSync();
+function toggleDone(id){const ev=events.find(e=>e.id===id);if(!ev)return;ev.done=!ev.done;ev.updatedAt=Date.now();goalLinkDone(ev);persist();scheduleSync();
   const y=window.scrollY;render();window.scrollTo(0,y);toast(ev.done?'已完成：'+ev.title:'已取消完成標記')}
 let lastTap=null,lastTapT=0;
 $('#main').addEventListener('click',e=>{
@@ -2568,7 +3108,7 @@ $('#saveBtn').onclick=()=>{
   const allDay=$('#fAll').checked||!$('#fStart').value;
   const data={title,date:$('#fDate').value,allDay,start:allDay?'':$('#fStart').value,end:allDay?'':$('#fEnd').value,
     location:$('#fLoc').value.trim(),notes:$('#fNotes').value.trim(),color:editColor,done:editing?$('#fDone').checked:false,updatedAt:Date.now()};
-  if(editing){Object.assign(editing,data);delete editing.cq}
+  if(editing){Object.assign(editing,data);delete editing.cq;goalLinkDone(editing)}
   else{events.push({id:uid(),...data,...(catAuto&&classify(data.title+' '+data.notes)<0?{cq:1}:{})});if(catAuto)aiClassifySoon(2500)}
   persist();selected=data.date;const d=parseYmd(data.date);
   cursor=view==='month'?new Date(d.getFullYear(),d.getMonth(),1):d;
@@ -2595,7 +3135,7 @@ function renderChat(){
     const cards=(m.results||[]).map((r,j)=>resCard(r,i,j));
     const tk=cards.length?`<div class="tickets">${cards.slice(0,3).join('')}${cards.length>3?`<details><summary>顯示其餘 ${cards.length-3} 項</summary><div>${cards.slice(3).join('')}</div></details>`:''}</div>`:'';
     const ea=m.error?`<div class="erracts">${chat[i-1]&&chat[i-1].role==='user'?`<button data-retry="${i}">重試</button>`:''}${/API Key|設定/.test(m.text)?'<button data-aiset>前往設定</button>':''}</div>`:'';
-    return `<div class="msg ai ${m.error?'err':''}">${who}<div class="say">${esc(m.text)}</div>${ea}${tk}</div>`;
+    return `<div class="msg ai ${m.error?'err':''}">${who}<div class="say">${esc(m.text)}</div>${ea}${tk}${aiDelBlock(m,i)}</div>`;
   }).join('')+(aiBusy?`<div class="msg ai">${who}<div class="thinking" role="status">正在理解並安排<i></i><i></i><i></i></div></div>`:'');
 }
 function scrollChat(smooth=true){requestAnimationFrame(()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:smooth?'smooth':'auto'}))}
@@ -2784,8 +3324,8 @@ async function send(text){
     for(const m of hist)msgs.push(m.role==='user'?{role:'user',content:m.text}:{role:'assistant',content:JSON.stringify({reply:m.text,done:(m.results||[]).map(r=>({type:r.type,id:r.id,title:r.snap.title,date:r.snap.date,undone:!!r.undone}))})});
     msgs.push({role:'user',content:text});
     const out=parseJSON(await askAI(msgs));
-    const results=applyActions(out.actions);
-    chat.push({role:'ai',text:String(out.reply||(results.length?'完成。':'未能理解您的指示，請補充更多細節。')),results,t:Date.now()});
+    const sp=aiSplitDeletes(out.actions,events),results=applyActions(sp.now);
+    chat.push({role:'ai',text:String(out.reply||(results.length||sp.hold.length?'完成。':'未能理解您的指示，請補充更多細節。')),results,...(sp.hold.length?{hold:sp.hold}:{}),t:Date.now()});
     {const r=results.find(x=>x.type==='add'||x.type==='update')||results.find(x=>x.type==='delete');if(r)selected=r.snap.date}
   }catch(e){chat.push({role:'ai',text:netErr(e.message||String(e)),error:true,t:Date.now()})}
   aiBusy=false;saveChat();autosize();if(view==='ai'){renderChat();scrollChat()}
@@ -2961,6 +3501,7 @@ function fillSettings(){
   $('#sBrief').checked=settings.brief!==false;$('#sEve').checked=settings.eve!==false;
   $('#sRemName').value=settings.remName||'';$('#sRemLead').value=String(settings.remLead??15);
   const p=[...$('#sPreset').options].find(o=>o.value===settings.baseUrl+'|'+settings.model);$('#sPreset').value=p?p.value:'';
+  settingsExtras();
 }
 function readSettings(){
   settings.baseUrl=$('#sBase').value.trim()||'https://api.deepseek.com';settings.model=$('#sModel').value.trim()||'deepseek-chat';
@@ -3022,7 +3563,7 @@ async function sync(manual){
       const remote=await syncDrive();const merged=merge(events,remote);
       for(const e of merged)if(!e.cfg&&!e.color&&e.title)e.color=colorFor('',e.title+' '+(e.notes||''));
       const dd=geoDedupe(merged);const changedLocal=dd||JSON.stringify(merged)!==JSON.stringify(events);
-      events=merged;persist();settings.lastSync=Date.now();saveSettings();if(dd||evSig(merged)!==evSig(remote))syncAgain=true;
+      safetyAfterMerge(events,merged,'同步');events=merged;persist();settings.lastSync=Date.now();saveSettings();if(dd||evSig(merged)!==evSig(remote))syncAgain=true;snapDaily();
       if(changedLocal&&view!=='ai'){const y=window.scrollY;render();window.scrollTo(0,y)}
       if(manual)toast('已與 Google Drive 同步');
       if(gcErr&&(gcErr!==gcErrShown||manual)&&gcCfg()&&gcCfg().on){gcErrShown=gcErr;toast(gcErrMsg(gcErr),5000)}else if(!gcErr)gcErrShown='';
@@ -3037,7 +3578,7 @@ async function sync(manual){
     }
     const merged=merge(events,remote);
     const changedLocal=JSON.stringify(merged)!==JSON.stringify(events);
-    events=merged;persist();
+    safetyAfterMerge(events,merged,'同步');events=merged;persist();
     const content=JSON.stringify({app:'my-calendar',version:2,updated:Date.now(),events:merged});
     if(settings.gistId){
       if(JSON.stringify(merge(remote,[]))!==JSON.stringify(merged)||!remote.length)
@@ -3047,7 +3588,7 @@ async function sync(manual){
       settings.gistId=g.id;if($('#ovSet').classList.contains('show'))$('#sGist').value=g.id;
       if(manual)toast('已建立 Gist。其他裝置貼上同一個 Gist ID 即可同步',3500);
     }
-    settings.lastSync=Date.now();saveSettings();
+    settings.lastSync=Date.now();saveSettings();snapDaily();
     if(changedLocal&&view!=='ai'){const y=window.scrollY;render();window.scrollTo(0,y)}
     if(manual&&settings.gistId)toast('已同步');
   }catch(e){syncError=netErr(e.message);if(manual)toast(syncError,3500)}
@@ -3150,7 +3691,7 @@ $('#impFile').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{const t=await f.text();let list;
     if(/BEGIN:VCALENDAR/.test(t))list=parseICS(t);else{const j=JSON.parse(t);list=(j.events||j).filter(x=>x&&x.id&&(x.date||x.cfg))}
-    events=merge(events,list);persist();render();toast(`已匯入 ${list.length} 個行程`);scheduleSync();
+    await snapTake('匯入前',events);events=merge(events,list);persist();render();toast(`已匯入 ${list.length} 個行程`);scheduleSync();
   }catch(err){toast('匯入失敗：'+err.message,3500)}
   e.target.value='';
 };
@@ -4135,7 +4676,7 @@ function spaceTiles(){
   const near=act.filter(g=>g.due&&g.due>=todayStr()).sort((a,b)=>a.due.localeCompare(b.due))[0],nl=near?lfLeft(near):null;
   const ls=near&&nl<=60?(nl===0?`「${near.title}」今日到期`:`「${near.title}」尚餘 ${nl} 日`):act.length?`${act.length} 個目標進行中`:feed.length?`已記錄 ${feed.length} 項足跡`:'規劃未來，記錄成就';
   const vs=h?`已加密　${vtRecs().length} 項`:'加密保存密碼';
-  return `<div class="tiles2"><button class="tile" data-lfopen style="--c:#A98BFF"><i>${ICON_MTN}</i><b>人生規劃</b><span>${esc(ls)}</span></button><button class="tile" data-vtopen style="--c:#4FE3FF"><i>${ICON_LOCK}</i><b>備忘錄</b><span>${esc(vs)}</span></button></div>`;
+  return reviewBanner()+`<div class="tiles2"><button class="tile" data-lfopen style="--c:#A98BFF"><i>${ICON_MTN}</i><b>人生規劃</b><span>${esc(ls)}</span></button><button class="tile" data-vtopen style="--c:#4FE3FF"><i>${ICON_LOCK}</i><b>備忘錄</b><span>${esc(vs)}</span></button></div>`;
 }
 function lfDue(g){
   if(!g.due)return '';const d=parseYmd(g.due),act=g.status!=='done',late=act&&g.due<todayStr(),n=lfLeft(g);
@@ -4153,6 +4694,7 @@ function renderLife(){
   const thisYear=feed.filter(f=>f.date.slice(0,4)===String(y)).length;
   let h=`<div class="lf-year"><div class="lf-yt"><b>${y}</b><span>今年已過 ${yp}%</span></div><div class="lf-ybar"><i style="width:${yp}%"></i></div>`+
     `<div class="lf-stats"><div><b>${thisYear}</b><span>今年完成</span></div><div><b>${act.length}</b><span>進行中目標</span></div><div><b>${feed.length}</b><span>累計足跡</span></div></div></div>`;
+  h+=`<button class="rv-banner sm" data-rvopen=""><i>${ICON_REVIEW}</i><span><b>每週回顧</b><small>${rvRec(startOfWeekStr())?'已寫本週回顧':'看看這星期完成了甚麼'}</small></span></button>`;
   h+=`<div class="ntseg"><button data-lftab="plan" class="${lfTab==='plan'?'on':''}">規劃未來</button><button data-lftab="feed" class="${lfTab==='feed'?'on':''}">我的足跡</button></div>`;
   if(lfTab==='plan'){
     h+=`<div class="lf-act"><button class="btn primary" data-lfnew>＋ 新目標</button></div>`;
@@ -4177,7 +4719,9 @@ function renderLife(){
 function openLife(tab){if(tab)lfTab=tab;renderLife();openOv('#ovLife')}
 function lfAreaBtns(sel,cur){$(sel).innerHTML=LF_AREAS.map(([n,c],i)=>`<button data-${sel==='#glArea'?'glarea':'acarea'}="${i}" class="${i===cur?'on':''}" style="--c:${c}"><i></i>${n}</button>`).join('')}
 function glRenderSteps(){
-  $('#glSteps').innerHTML=lfSteps.map((x,i)=>`<div class="lf-step ${x.done?'done':''}"><input type="checkbox" data-glstep="${i}" ${x.done?'checked':''} aria-label="完成"><span>${esc(x.t)}</span><button data-gldel="${i}" aria-label="刪除步驟">✕</button></div>`).join('');
+  $('#glSteps').innerHTML=lfSteps.map((x,i)=>{const e=stepEv(x),d=e?parseYmd(e.date):null;
+    const sch=x.done?'':e?`<button class="lf-sch on" data-glsch="${i}">${d.getMonth()+1}月${d.getDate()}日</button>`:`<button class="lf-sch" data-glsch="${i}">排期</button>`;
+    return `<div class="lf-step ${x.done?'done':''}"><input type="checkbox" data-glstep="${i}" ${x.done?'checked':''} aria-label="完成"><span>${esc(x.t)}</span>${sch}<button data-gldel="${i}" aria-label="刪除步驟">✕</button></div>`}).join('');
 }
 function openGoal(id,preset){
   lfCur=id?events.find(e=>e.id===id):null;const g=lfCur||{};
@@ -4197,7 +4741,7 @@ function saveGoal(toggleDone){
   if($('#glStepIn').value.trim())glAddStep();
   const now=Date.now();let g=lfCur;
   if(!g){g={id:'gl-'+uid().slice(-9),cfg:'goal',status:'active',created:now,order:now};events.push(g)}
-  Object.assign(g,{title,area:lfArea,hz:lfHz,due:$('#glDue').value||'',why:$('#glWhy').value.trim(),steps:lfSteps,updatedAt:now});
+  Object.assign(g,{title,area:lfArea,hz:lfHz,due:$('#glDue').value||'',why:$('#glWhy').value.trim(),steps:lfSteps,updatedAt:now});goalStepsToEvents(g);
   let msg='已儲存目標';
   if(toggleDone){if(g.status==='done'){g.status='active';g.doneAt='';msg='已重新進行'}else{g.status='done';g.doneAt=todayStr();msg='恭喜！已加入我的足跡'}}
   persist();scheduleSync();closeOv($('#ovGoal'));lfRerender();toast(msg);
@@ -4236,25 +4780,92 @@ $('#acSave').onclick=saveAch;
 $('#acDel').onclick=delAch;
 
 /* ---------- 備忘錄（主密碼加密） ----------
-   內容以 PBKDF2-SHA256 由主密碼產生 AES-GCM 金鑰，喺本機加密後先儲存及同步；主密碼及明文永不儲存或上傳。
-   cfg-vault（cfg:'vaultkey'）存 salt、kid 及驗證密文；每項內容一個 cfg:'vault' 紀錄（只有 iv＋ct）。AI 及小工具都唔會讀取。 */
+   第 2 版採用「信封加密」：內容以隨機資料金鑰（DEK，AES-256-GCM）加密；DEK 再分別以
+   ① 主密碼（PBKDF2-SHA256 310,000 次）② 救援碼 ③ 本機 Face ID（WebAuthn PRF）包裹。
+   更改主密碼只需重新包裹 DEK，內容毋須重新加密。主密碼、救援碼、DEK 及明文永不儲存或上傳。
+   cfg-vault（cfg:'vaultkey'）存 v、salt、iter、kid、wk（主密碼包裹）、rc（救援碼包裹）、chk 及提示；
+   每項內容一個 cfg:'vault' 紀錄（只有 iv＋ct）。Face ID 包裹只存本機 IndexedDB。AI 及小工具都唔會讀取。
+   第 1 版（內容直接以主密碼金鑰加密）於下次解鎖時自動升級，原有內容毋須重新加密。 */
 const VT_ITER=310000,VT_IDLE=180000,VT_CHK='my-calendar-vault-ok';
+let vtRaw=null,vtView='',vtRcShow='',vtClipAt=0;const vtRawOf=new WeakMap();
 let vtKey=null,vtKid='',vtItems=new Map(),vtIdle=0,vtHidden=0,vtQ='',vtCur=null,vtType='acct',vtChg=false,vtBusy=false;
 const vtHead=()=>events.find(e=>e.id==='cfg-vault'&&e.cfg==='vaultkey'&&!e.deleted);
 const vtRecs=()=>events.filter(e=>e.cfg==='vault'&&!e.deleted);
 const vtOk=()=>!!(window.crypto&&crypto.subtle&&window.TextEncoder);
 function b64(buf){const a=new Uint8Array(buf);let s='';for(let i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
 function unb64(s){const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+const vtImport=async raw=>{const k=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt','decrypt']);vtRawOf.set(k,raw);return k};
 async function vtDerive(pw,salt,iter){
-  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return vtImport(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,256)));
 }
 async function vtEnc(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(obj)));return {iv:b64(iv),ct:b64(ct)}}
 async function vtDec(key,r){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(r.iv)},key,unb64(r.ct));return JSON.parse(new TextDecoder().decode(pt))}
+const vtWrap=(kek,raw)=>vtEnc(kek,b64(raw));
+const vtUnwrap=async(kek,w)=>vtImport(unb64(await vtDec(kek,w)));
+const vtRand=n=>crypto.getRandomValues(new Uint8Array(n));
+/* 以主密碼開啟：回傳資料金鑰（DEK），密碼錯誤則回傳 null */
+async function vtOpen(h,pw){
+  const kek=await vtDerive(pw,unb64(h.salt),h.iter||VT_ITER);
+  try{
+    const dek=h.v===2?await vtUnwrap(kek,h.wk):kek;
+    return (await vtDec(dek,h.chk))===VT_CHK?dek:null;
+  }catch(e){return null}
+}
+async function vtRewrap(h,pw,dek,hint){
+  const salt=vtRand(16),kek=await vtDerive(pw,salt,VT_ITER);
+  Object.assign(h,{v:2,salt:b64(salt),iter:VT_ITER,wk:await vtWrap(kek,vtRawOf.get(dek)),updatedAt:Date.now()});
+  if(hint!==undefined)h.hint=hint;
+}
+function vtSetKey(dek,kid){vtKey=dek;vtKid=kid;vtRaw=vtRawOf.get(dek)||null}
+/* 救援碼：24 個字元（120 位元），Crockford Base32，以 4 個字元一組顯示 */
+const RC_AL='0123456789ABCDEFGHJKMNPQRSTVWXYZ',RC_ITER=100000;
+const rcGen=()=>[...vtRand(24)].map(x=>RC_AL[x%32]).join('').match(/.{4}/g).join('-');
+const rcNorm=s=>String(s||'').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
+async function vtMakeRc(h,dek){
+  const code=rcGen(),salt=vtRand(16),kek=await vtDerive(rcNorm(code),salt,RC_ITER);
+  h.rc={salt:b64(salt),iter:RC_ITER,...(await vtWrap(kek,vtRawOf.get(dek)))};h.updatedAt=Date.now();
+  return code;
+}
+async function vtOpenRc(h,code){
+  if(!h.rc||rcNorm(code).length!==24)return null;
+  try{const dek=await vtUnwrap(await vtDerive(rcNorm(code),unb64(h.rc.salt),h.rc.iter||RC_ITER),h.rc);return (await vtDec(dek,h.chk))===VT_CHK?dek:null}catch(e){return null}
+}
+/* Face ID／Touch ID：WebAuthn PRF 延伸功能產生的金鑰只存在裝置的安全晶片，App 只保存以它包裹的 DEK（本機） */
+const vtBioCan=()=>!!(window.PublicKeyCredential&&navigator.credentials&&window.isSecureContext);
+const vtBioGet=()=>idbGet('kv','vtbio').catch(()=>null);
+async function vtBioKey(prf){
+  const base=await crypto.subtle.importKey('raw',prf,'HKDF',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:new Uint8Array(0),info:new TextEncoder().encode('my-calendar vault bio v1')},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function vtPrf(id,salt){
+  const a=await navigator.credentials.get({publicKey:{challenge:vtRand(32),rpId:location.hostname,allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+  const r=a&&a.getClientExtensionResults().prf;
+  if(!r||!r.results||!r.results.first)throw new Error('這部裝置不支援以 Face ID 解鎖（需要 iOS 18 或以上）');
+  return r.results.first;
+}
+async function vtBioEnable(){
+  const h=vtHead();if(!vtKey||!h||!vtRaw)return;
+  const salt=vtRand(32);
+  const c=await navigator.credentials.create({publicKey:{rp:{name:'我的日曆',id:location.hostname},user:{id:vtRand(16),name:'備忘錄',displayName:'我的日曆備忘錄'},challenge:vtRand(32),
+    pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+  const ext=c.getClientExtensionResults().prf;
+  if(!ext||ext.enabled===false)throw new Error('這部裝置不支援以 Face ID 解鎖（需要 iOS 18 或以上）');
+  const out=ext.results&&ext.results.first?ext.results.first:await vtPrf(c.rawId,salt);
+  const w=await vtWrap(await vtBioKey(out),vtRaw);
+  await idbPut('kv',{id:b64(c.rawId),salt:b64(salt),kid:h.kid,...w},'vtbio');
+}
+async function vtBioUnlock(){
+  const h=vtHead(),b=await vtBioGet();
+  if(!h||!b||b.kid!==h.kid)throw new Error('請先用主密碼解鎖');
+  const dek=await vtUnwrap(await vtBioKey(await vtPrf(unb64(b.id),unb64(b.salt))),b);
+  if((await vtDec(dek,h.chk))!==VT_CHK)throw new Error('Face ID 資料已失效，請用主密碼解鎖');
+  return dek;
+}
 function vtTouch(){clearTimeout(vtIdle);if(vtKey)vtIdle=setTimeout(()=>vtLock(true),VT_IDLE)}
 function vtClearForm(){['#viTitle','#viUser','#viPw','#viUrl','#viNote'].forEach(s=>{const el=$(s);if(el)el.value=''});$('#viPw').type='password';$('#viShow').textContent='顯示'}
 function vtLock(auto){
-  const was=!!vtKey;vtKey=null;vtKid='';vtItems=new Map();vtCur=null;vtChg=false;clearTimeout(vtIdle);vtClearForm();
+  const was=!!vtKey;if(vtRaw)vtRaw=null;vtView='';vtRcShow='';vtKey=null;vtKid='';vtItems=new Map();vtCur=null;vtChg=false;clearTimeout(vtIdle);vtClearForm();
   const vi=$('#ovVi');if(vi.classList.contains('show'))closeOv(vi);
   if($('#ovVault').classList.contains('show'))renderVault();
   if(view==='todo'){const y=window.scrollY;render();window.scrollTo(0,y)}
@@ -4268,6 +4879,7 @@ async function vtDecryptAll(){
   }
   vtItems=m;
 }
+const ICON_FACE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 16a4 4 0 0 0 5 0"/></svg>';
 const VT_COLS=['#4FE3FF','#A98BFF','#3FE0A5','#FFC94D','#FF6F9C','#FF9E5E','#8FB4FF'];
 const vtCol=t=>{let h=0;for(const c of String(t||''))h=(h*31+c.codePointAt(0))>>>0;return VT_COLS[h%VT_COLS.length]};
 function vtIcBox(){return `<div class="vt-ic">${ICON_LOCK}</div>`}
@@ -4284,39 +4896,68 @@ function vtListHTML(){
   if(!all.length)return `<div class="vt-empty">找不到相關內容。</div>`;
   return all.map(([id,x])=>vtRow(id,x)).join('');
 }
+function vtField(id,label,type,extra){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type||'password'}" ${extra||''}></div>`}
 function renderVault(){
   const b=$('#vtBody'),h=vtHead();
   if(!vtOk()){b.innerHTML=`<div class="vt-lock">${vtIcBox()}<h4>此瀏覽器不支援加密</h4><p>請用 Safari 開啟網頁版或主畫面上的 App。</p></div>`;return}
-  if(vtKey&&(!h||h.kid!==vtKid)){vtKey=null;vtKid='';vtItems=new Map();clearTimeout(vtIdle)}
+  if(vtKey&&(!h||h.kid!==vtKid)){vtKey=null;vtKid='';vtRaw=null;vtItems=new Map();clearTimeout(vtIdle)}
   if(!h){
     b.innerHTML=`<div class="vt-lock">${vtIcBox()}<h4>建立主密碼</h4><p>備忘錄的內容會先在手機上加密，才儲存及同步到雲端。只有輸入主密碼才可以讀取。</p>
-      <div class="field"><label for="vtNew">主密碼（最少 6 個字元）</label><input id="vtNew" type="password" autocomplete="new-password"></div>
-      <div class="field"><label for="vtNew2">再輸入一次</label><input id="vtNew2" type="password" autocomplete="new-password"></div>
-      <div class="field"><label for="vtHint">提示（可留空，切勿填寫密碼本身）</label><input id="vtHint" autocomplete="off"></div>
-      <label class="vt-warn"><input type="checkbox" id="vtAgree"><span>我明白如果忘記主密碼，內容將無法讀取，亦無人可以替我復原。</span></label>
+      ${vtField('vtNew','主密碼（最少 6 個字元）','password','autocomplete="new-password"')}
+      ${vtField('vtNew2','再輸入一次','password','autocomplete="new-password"')}
+      ${vtField('vtHint','提示（可留空，切勿填寫密碼本身）','text','autocomplete="off"')}
+      <label class="vt-warn"><input type="checkbox" id="vtAgree"><span>我明白主密碼不會儲存在任何地方。建立後會產生一組「救援碼」，忘記主密碼時只可以用救援碼重設。</span></label>
       <div class="vt-err" id="vtErr"></div><button class="btn primary" style="width:100%" id="vtCreate">建立並解鎖</button></div>`;
+    return;
+  }
+  if(!vtKey&&vtView==='rec'){
+    b.innerHTML=`<div class="vt-lock">${vtIcBox()}<h4>用救援碼重設主密碼</h4><p>輸入建立備忘錄時保存的 24 位救援碼，然後設定新的主密碼。內容會保留。</p>
+      ${vtField('vtRcIn','救援碼','text','autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX"')}
+      ${vtField('vtNew','新主密碼（最少 6 個字元）','password','autocomplete="new-password"')}
+      ${vtField('vtNew2','再輸入一次','password','autocomplete="new-password"')}
+      <div class="vt-err" id="vtErr"></div><div class="actions" style="width:100%"><button class="btn ghost" data-vtview="">取消</button><button class="btn primary" id="vtRecGo">重設並解鎖</button></div></div>`;
     return;
   }
   if(!vtKey){
     const n=vtRecs().length;
     b.innerHTML=`<div class="vt-lock">${vtIcBox()}<h4>已鎖上</h4><p>${n?`共 ${n} 項已加密的內容。`:'請輸入主密碼。'}${h.hint?`<br>提示：${esc(h.hint)}`:''}</p>
-      <div class="field"><label for="vtPw">主密碼</label><input id="vtPw" type="password" autocomplete="current-password" enterkeyhint="go"></div>
-      <div class="vt-err" id="vtErr"></div><button class="btn primary" style="width:100%" id="vtUnlock">解鎖</button></div>`;
+      <div id="vtBioSlot"></div>
+      ${vtField('vtPw','主密碼','password','autocomplete="current-password" enterkeyhint="go"')}
+      <div class="vt-err" id="vtErr"></div><button class="btn primary" style="width:100%" id="vtUnlock">解鎖</button>
+      ${h.rc?'<button class="vt-link" data-vtview="rec">忘記主密碼？用救援碼重設</button>':''}</div>`;
+    vtBioGet().then(x=>{const sl=$('#vtBioSlot');if(sl&&x&&x.kid===h.kid&&!vtKey)sl.innerHTML=`<button class="btn ghost vt-bio" style="width:100%;margin-bottom:14px" id="vtBioGo">${ICON_FACE}用 Face ID 解鎖</button>`});
+    return;
+  }
+  if(vtRcShow){
+    b.innerHTML=`<div class="vt-lock">${vtIcBox()}<h4>你的救援碼</h4><p>忘記主密碼時，只可以用這組救援碼重設。請抄寫在紙上，或儲存在 iPhone「密碼」App 的備註，切勿傳給他人。這組救援碼只會顯示一次。</p>
+      <div class="vt-rc" id="vtRcCode">${esc(vtRcShow)}</div>
+      <div class="actions" style="width:100%"><button class="btn ghost" data-vtrccp>複製</button><button class="btn primary" data-vtrcok>已妥善保存</button></div></div>`;
     return;
   }
   if(vtChg){
-    b.innerHTML=`<div class="vt-lock">${vtIcBox()}<h4>更改主密碼</h4><p>所有內容會以新主密碼重新加密。</p>
-      <div class="field"><label for="vtOld">目前的主密碼</label><input id="vtOld" type="password" autocomplete="current-password"></div>
-      <div class="field"><label for="vtNew">新主密碼（最少 6 個字元）</label><input id="vtNew" type="password" autocomplete="new-password"></div>
-      <div class="field"><label for="vtNew2">再輸入一次</label><input id="vtNew2" type="password" autocomplete="new-password"></div>
+    b.innerHTML=`<div class="vt-lock">${vtIcBox()}<h4>更改主密碼</h4><p>內容毋須重新加密。其他裝置之後要用新主密碼解鎖，Face ID 及救援碼繼續有效。</p>
+      ${vtField('vtOld','目前的主密碼','password','autocomplete="current-password"')}
+      ${vtField('vtNew','新主密碼（最少 6 個字元）','password','autocomplete="new-password"')}
+      ${vtField('vtNew2','再輸入一次','password','autocomplete="new-password"')}
       <div class="field"><label for="vtHint">提示（可留空）</label><input id="vtHint" autocomplete="off" value="${esc(h.hint||'')}"></div>
       <div class="vt-err" id="vtErr"></div><div class="actions" style="width:100%"><button class="btn ghost" data-vtchgx>取消</button><button class="btn primary" id="vtChgGo">確定更改</button></div></div>`;
     return;
   }
+  if(vtView==='sec'){
+    b.innerHTML=`<button class="bk-back" data-vtview="">‹ 備忘錄</button><div class="vt-sec">
+      <div class="vt-opt"><div><b>Face ID 解鎖</b><span id="vtBioSt">只在這部裝置使用，主密碼仍然有效。</span></div><button class="btn ghost" id="vtBioBtn" ${vtBioCan()?'':'disabled'}>開啟</button></div>
+      <div class="vt-opt"><div><b>救援碼</b><span>${h.rc?'已建立。如果遺失了，可以重新產生，舊的救援碼會即時失效。':'未建立。忘記主密碼時，只可以用救援碼重設。'}</span></div><button class="btn ${h.rc?'ghost':'primary'}" data-vtrcnew>${h.rc?'重新產生':'建立'}</button></div>
+      <div class="vt-opt"><div><b>主密碼</b><span>更改後，其他裝置要用新主密碼解鎖。</span></div><button class="btn ghost" data-vtchg>更改</button></div>
+      <div class="vt-opt"><div><b>加密備份</b><span>下載已加密的內容。需要主密碼或救援碼才可以讀取，可經「設定 → 匯入」還原。</span></div><button class="btn ghost" data-vtexp>下載</button></div>
+    </div>`;
+    vtBioGet().then(x=>{const on=x&&x.kid===h.kid,bt=$('#vtBioBtn'),st=$('#vtBioSt');if(!bt)return;bt.textContent=on?'關閉':'開啟';bt.dataset.on=on?1:'';if(on)st.textContent='已開啟。只在這部裝置使用，主密碼仍然有效。';else if(!vtBioCan())st.textContent='這個瀏覽器不支援。'});
+    return;
+  }
   b.innerHTML=`<div class="vt-bar"><span class="st"><i></i>已解鎖</span><span>閒置 3 分鐘會自動鎖上</span><button data-vtlock>鎖上</button></div>
+    ${h.rc?'':'<button class="vt-nudge" data-vtrcnew><b>建立救援碼</b><span>忘記主密碼時，用救援碼可以重設，內容不會遺失。</span></button>'}
     <div class="vt-top"><input id="vtQ" type="search" placeholder="搜尋" autocomplete="off" value="${esc(vtQ)}"><button class="btn primary" data-vtnew="acct">＋ 密碼</button><button class="btn ghost" data-vtnew="note">＋ 備忘</button></div>
     <div class="vt-list" id="vtList">${vtListHTML()}</div>
-    <div class="vt-foot"><button data-vtchg>更改主密碼</button></div>`;
+    <div class="vt-foot"><button data-vtview="sec">安全設定</button></div>`;
 }
 function vtErr(m){const e=$('#vtErr');if(e)e.textContent=m||''}
 function vtBtn(id,busy,label){const b=$(id);if(b){b.disabled=busy;b.textContent=label}}
@@ -4331,11 +4972,11 @@ async function vtCreate(){
   try{
     if(syncReady()){try{await sync()}catch(e){}}
     if(vtHead()){vtBusy=false;renderVault();toast('雲端已有備忘錄，請輸入原有的主密碼');return}
-    const salt=crypto.getRandomValues(new Uint8Array(16)),kid=uid().slice(-8),key=await vtDerive(p1,salt,VT_ITER);
-    const chk=await vtEnc(key,VT_CHK);
-    events.push({id:'cfg-vault',cfg:'vaultkey',v:1,salt:b64(salt),iter:VT_ITER,kid,chk,hint,updatedAt:Date.now()});
-    persist();scheduleSync();
-    vtKey=key;vtKid=kid;vtItems=new Map();vtTouch();renderVault();lfRerender();toast('已建立備忘錄');
+    const dek=await vtImport(vtRand(32)),kid=uid().slice(-8);
+    const h={id:'cfg-vault',cfg:'vaultkey',v:2,kid,chk:await vtEnc(dek,VT_CHK),hint};
+    await vtRewrap(h,p1,dek);const code=await vtMakeRc(h,dek);
+    events.push(h);persist();scheduleSync();
+    vtSetKey(dek,kid);vtItems=new Map();vtRcShow=code;vtTouch();renderVault();lfRerender();toast('已建立備忘錄');
   }catch(e){vtErr('未能建立：'+(e.message||e))}
   vtBusy=false;vtBtn('#vtCreate',false,'建立並解鎖');
 }
@@ -4345,11 +4986,17 @@ async function vtUnlock(){
   if(!pw)return vtErr('請輸入主密碼');
   vtBusy=true;vtBtn('#vtUnlock',true,'解鎖中…');
   try{
-    const key=await vtDerive(pw,unb64(h.salt),h.iter||VT_ITER);
-    let ok=false;try{ok=(await vtDec(key,h.chk))===VT_CHK}catch(e){}
-    if(!ok){vtBusy=false;vtBtn('#vtUnlock',false,'解鎖');vtErr('主密碼不正確');$('#vtPw').select();return}
-    vtKey=key;vtKid=h.kid;await vtDecryptAll();vtTouch();vtBusy=false;renderVault();
+    const dek=await vtOpen(h,pw);
+    if(!dek){vtBusy=false;vtBtn('#vtUnlock',false,'解鎖');vtErr('主密碼不正確');$('#vtPw').select();return}
+    if(h.v!==2){await vtRewrap(h,pw,dek);persist();scheduleSync()}
+    vtSetKey(dek,h.kid);await vtDecryptAll();vtTouch();vtBusy=false;renderVault();
   }catch(e){vtBusy=false;vtBtn('#vtUnlock',false,'解鎖');vtErr('未能解鎖：'+(e.message||e))}
+}
+async function vtBioGo(){
+  if(vtBusy)return;vtBusy=true;
+  try{const h=vtHead(),dek=await vtBioUnlock();vtSetKey(dek,h.kid);await vtDecryptAll();vtTouch();renderVault()}
+  catch(e){if(e&&e.name!=='NotAllowedError')vtErr(e.message||String(e))}
+  vtBusy=false;
 }
 async function vtChange(){
   if(vtBusy)return;
@@ -4359,18 +5006,54 @@ async function vtChange(){
   if(hint&&hint===p1)return vtErr('提示不可以與主密碼相同');
   vtBusy=true;vtBtn('#vtChgGo',true,'處理中…');
   try{
-    const ok0=await vtDerive(old,unb64(h.salt),h.iter||VT_ITER);let ok=false;try{ok=(await vtDec(ok0,h.chk))===VT_CHK}catch(e){}
-    if(!ok){vtBusy=false;vtBtn('#vtChgGo',false,'確定更改');return vtErr('目前的主密碼不正確')}
-    const salt=crypto.getRandomValues(new Uint8Array(16)),kid=uid().slice(-8),key=await vtDerive(p1,salt,VT_ITER),now=Date.now();
-    for(const [id,x] of vtItems){if(!x.d)continue;const r=events.find(e=>e.id===id);if(!r)continue;Object.assign(r,await vtEnc(key,x.d),{kid,updatedAt:now})}
-    Object.assign(h,{salt:b64(salt),iter:VT_ITER,kid,chk:await vtEnc(key,VT_CHK),hint,updatedAt:now});
-    persist();scheduleSync();vtKey=key;vtKid=kid;await vtDecryptAll();vtChg=false;vtBusy=false;vtTouch();renderVault();toast('已更改主密碼');
+    const dek=await vtOpen(h,old);
+    if(!dek){vtBusy=false;vtBtn('#vtChgGo',false,'確定更改');return vtErr('目前的主密碼不正確')}
+    await vtRewrap(h,p1,dek,hint);persist();scheduleSync();
+    vtSetKey(dek,h.kid);vtChg=false;vtView='';vtBusy=false;vtTouch();renderVault();toast('已更改主密碼');
   }catch(e){vtBusy=false;vtBtn('#vtChgGo',false,'確定更改');vtErr('未能更改：'+(e.message||e))}
 }
+async function vtRecover(){
+  if(vtBusy)return;
+  const h=vtHead(),code=$('#vtRcIn').value,p1=$('#vtNew').value,p2=$('#vtNew2').value;
+  if(rcNorm(code).length!==24)return vtErr('救援碼應有 24 個字元');
+  if(p1.length<6)return vtErr('新主密碼最少 6 個字元');
+  if(p1!==p2)return vtErr('兩次輸入的新主密碼不相同');
+  vtBusy=true;vtBtn('#vtRecGo',true,'處理中…');
+  try{
+    const dek=await vtOpenRc(h,code);
+    if(!dek){vtBusy=false;vtBtn('#vtRecGo',false,'重設並解鎖');return vtErr('救援碼不正確')}
+    await vtRewrap(h,p1,dek,'');persist();scheduleSync();
+    vtSetKey(dek,h.kid);vtView='';await vtDecryptAll();vtBusy=false;vtTouch();renderVault();toast('已重設主密碼');
+  }catch(e){vtBusy=false;vtBtn('#vtRecGo',false,'重設並解鎖');vtErr('未能重設：'+(e.message||e))}
+}
+async function vtRcNew(){
+  const h=vtHead();if(!vtKey||!h)return;
+  if(h.rc&&!confirm('重新產生救援碼？舊的救援碼會即時失效。'))return;
+  try{vtRcShow=await vtMakeRc(h,vtKey);persist();scheduleSync();renderVault()}catch(e){toast('未能產生：'+(e.message||e))}
+}
+async function vtBioToggle(){
+  const bt=$('#vtBioBtn');if(!bt)return;
+  if(bt.dataset.on){await idbDel('kv','vtbio').catch(()=>{});toast('已關閉 Face ID 解鎖');renderVault();return}
+  bt.disabled=true;
+  try{await vtBioEnable();toast('已開啟 Face ID 解鎖')}
+  catch(e){if(!e||e.name!=='NotAllowedError')toast(e.message||String(e),4500)}
+  renderVault();
+}
+function vtExport(){
+  const h=vtHead();if(!h)return;
+  download(`vault-backup-${todayStr()}.json`,JSON.stringify({app:'my-calendar',kind:'vault',events:[h,...vtRecs()]},null,1),'application/json');
+  toast('已下載加密備份');
+}
+function vtClipClear(){
+  if(!vtClipAt||!navigator.clipboard)return;
+  navigator.clipboard.writeText('').then(()=>{vtClipAt=0}).catch(()=>{});
+}
+/* iPhone 只容許在用戶操作時改寫剪貼簿：30 秒後的第一次觸碰會清除（10 分鐘後不再處理，以免清走其他內容） */
+document.addEventListener('pointerdown',()=>{if(vtClipAt&&Date.now()-vtClipAt>30000){if(Date.now()-vtClipAt<600000)vtClipClear();else vtClipAt=0}},true);
 function vtGen(n=16){const cs='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?-_';const a=crypto.getRandomValues(new Uint32Array(n));let s='';for(const x of a)s+=cs[x%cs.length];return s}
 async function vtCopy(v){
   vtTouch();if(!v){toast('沒有內容可以複製');return}
-  try{await navigator.clipboard.writeText(v);toast('已複製')}
+  try{await navigator.clipboard.writeText(v);vtClipAt=Date.now();setTimeout(vtClipClear,30500);toast('已複製，30 秒後清除剪貼簿')}
   catch(e){const t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('已複製')}catch(_){toast('未能複製')}t.remove()}
 }
 function vtSetType(k){vtType=k;$('#ovVi').classList.toggle('note',k==='note');document.querySelectorAll('#viKind button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('#viNoteL').textContent=k==='note'?'內容':'備註'}
@@ -4411,6 +5094,7 @@ $('#vtBody').addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.isComposing)return;
   if(e.target.id==='vtPw'){e.preventDefault();vtUnlock()}
   else if(e.target.id==='vtNew2'&&$('#vtCreate')){e.preventDefault();vtCreate()}
+  else if(e.target.id==='vtNew2'&&$('#vtRecGo')){e.preventDefault();vtRecover()}
 });
 document.addEventListener('visibilitychange',()=>{
   if(!vtKey)return;
@@ -4434,11 +5118,19 @@ document.addEventListener('click',e=>{
   const gs=t.closest('[data-glstep]');if(gs){const x=lfSteps[+gs.dataset.glstep];if(x){x.done=gs.checked;x.doneAt=x.done?Date.now():0;glRenderSteps()}return}
   const gd=t.closest('[data-gldel]');if(gd){lfSteps.splice(+gd.dataset.gldel,1);glRenderSteps();return}
   if(t.closest('#vtCreate')){vtCreate();return}
+  if(t.closest('#vtRecGo')){vtRecover();return}
+  if(t.closest('#vtBioGo')){vtBioGo();return}
+  if(t.closest('#vtBioBtn')){vtBioToggle();return}
+  const vv=t.closest('[data-vtview]');if(vv){vtView=vv.dataset.vtview;vtChg=false;renderVault();return}
+  if(t.closest('[data-vtrcnew]')){vtRcNew();return}
+  if(t.closest('[data-vtrcok]')){vtRcShow='';renderVault();return}
+  if(t.closest('[data-vtrccp]')){vtCopy(vtRcShow);return}
+  if(t.closest('[data-vtexp]')){vtExport();return}
   if(t.closest('#vtUnlock')){vtUnlock();return}
   if(t.closest('#vtChgGo')){vtChange();return}
   if(t.closest('[data-vtlock]')){vtLock(false);return}
   if(t.closest('[data-vtchg]')){vtChg=true;renderVault();return}
-  if(t.closest('[data-vtchgx]')){vtChg=false;renderVault();return}
+  if(t.closest('[data-vtchgx]')){vtChg=false;vtView='sec';renderVault();return}
   const vn=t.closest('[data-vtnew]');if(vn){openVi(null,vn.dataset.vtnew);return}
   const vc=t.closest('[data-vtcp]');if(vc){const x=vtItems.get(vc.dataset.vtcp);vtCopy(x&&x.d&&x.d.pw);return}
   const vb=t.closest('[data-vtbad]');if(vb){if(confirm('這個項目以舊主密碼加密，無法讀取。要刪除嗎？')){vtDelete(vb.dataset.vtbad);renderVault();lfRerender()}return}
@@ -4446,8 +5138,535 @@ document.addEventListener('click',e=>{
   const vp=t.closest('[data-vicp]');if(vp){vtCopy($('#'+vp.dataset.vicp).value);return}
 });
 
+/* ---------- 資料安全網：純邏輯（無 DOM，可於 Node 單元測試） ----------
+   快照 = 某一刻的 events 陣列。還原 = 以「新修改」形式寫回（updatedAt 設為現在），
+   所以會經正常同步傳到雲端及其他裝置；還原前會先另存快照，可以再還原返。
+   備忘錄（cfg:'vault'／'vaultkey'）及 Google 日曆連接設定永遠不受還原影響，以免主密碼與內容錯配或觸發大量日曆改動；
+   假期設定只會在快照有記錄時還原，不會因快照沒有而刪除。 */
+const SF_KEEP_DAILY=14,SF_KEEP_OP=10,SF_MASS_DELETE=10,AI_DEL_CONFIRM=3;
+const SF_SKIP=e=>e&&['vault','vaultkey','gcal','prefs'].includes(e.cfg);
+const SF_BOOK=['updatedAt','gcId','gcKey','gcAt','gcPushed','gcRec'];
+function sfKind(e){
+  if(!e||!e.cfg)return '行程';
+  return ({list:'清單',li:'清單',note:'記事',goal:'人生規劃',ach:'人生規劃',review:'人生規劃',holidays:'設定',gcal:'設定',prefs:'設定',vault:'備忘錄',vaultkey:'備忘錄'})[e.cfg]||'其他';
+}
+function sfTitle(e){
+  if(!e)return '';
+  const t=e.title||e.text||e.name||'';
+  return String(t||sfKind(e)).slice(0,40);
+}
+function sfSummary(list){
+  const c={};let n=0;
+  for(const e of list||[]){if(!e||e.deleted||SF_SKIP(e)||sfKind(e)==='設定')continue;const k=sfKind(e);c[k]=(c[k]||0)+1;n++}
+  return {total:n,byKind:c,text:Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k} ${v}`).join('　')||'沒有內容'};
+}
+const sfFresh=(s,now)=>{const n={...s,updatedAt:now};delete n.deleted;for(const k of SF_BOOK.slice(1))delete n[k];return n};
+function sfSame(a,b){
+  const strip=o=>{const x={...o};for(const k of SF_BOOK)delete x[k];return JSON.stringify(Object.keys(x).sort().map(k=>[k,x[k]]))};
+  return strip(a)===strip(b);
+}
+/* 計劃還原：回傳新 events 及統計；不改動傳入的陣列 */
+function planRestore(cur,snap,now){
+  now=now||Date.now();
+  const cm=new Map((cur||[]).map(e=>[e.id,e])),sm=new Map((snap||[]).filter(e=>e&&e.id).map(e=>[e.id,e]));
+  const out=[],added=[],removed=[],changed=[];
+  for(const c of cur||[]){
+    if(!c||!c.id)continue;
+    if(SF_SKIP(c)){out.push(c);continue}
+    const s=sm.get(c.id);
+    if(!s){
+      if(c.deleted||sfKind(c)==='設定'){out.push(c);continue}
+      out.push({...c,deleted:true,updatedAt:now});removed.push(c);continue;
+    }
+    if(s.deleted){
+      if(c.deleted){out.push(c);continue}
+      out.push({...c,deleted:true,updatedAt:now});removed.push(c);continue;
+    }
+    if(c.deleted){out.push(sfFresh(s,now));added.push(s);continue}
+    if(sfSame(c,s)){out.push(c);continue}
+    const n={...s,updatedAt:now};
+    for(const k of SF_BOOK.slice(1))if(k in c)n[k]=c[k];else delete n[k];
+    out.push(n);changed.push(s);
+  }
+  for(const s of sm.values()){
+    if(cm.has(s.id)||s.deleted||SF_SKIP(s))continue;
+    out.push(sfFresh(s,now));added.push(s);
+  }
+  return {events:out,added,removed,changed,count:added.length+removed.length+changed.length};
+}
+/* 合併後新增了多少個刪除（用於偵測大量刪除） */
+function countNewDeletes(before,after){
+  const live=new Set((before||[]).filter(e=>e&&!e.deleted&&!SF_SKIP(e)).map(e=>e.id));
+  let n=0;for(const e of after||[])if(e&&e.deleted&&live.has(e.id))n++;
+  return n;
+}
+/* AI 動作：分開需要確認的大量刪除 */
+function aiSplitDeletes(acts,list){
+  const all=Array.isArray(acts)?acts:[];
+  const dels=all.filter(a=>a&&a.type==='delete'&&(list||[]).some(x=>x.id===a.id&&!x.deleted&&!x.cfg));
+  if(dels.length<AI_DEL_CONFIRM)return {now:all,hold:[]};
+  return {now:all.filter(a=>!(a&&a.type==='delete')),hold:[...new Set(dels.map(a=>a.id))]};
+}
+/* 決定要保留哪些快照 */
+function sfPrune(snaps){
+  const d=snaps.filter(s=>s.kind==='daily').sort((a,b)=>b.at-a.at),o=snaps.filter(s=>s.kind!=='daily').sort((a,b)=>b.at-a.at);
+  const keep=new Set([...d.slice(0,SF_KEEP_DAILY),...o.slice(0,SF_KEEP_OP)].map(s=>s.id));
+  return snaps.filter(s=>!keep.has(s.id)).map(s=>s.id);
+}
+/* ---------- 資料安全網：本機快照（IndexedDB）、雲端每日快照、一鍵還原 ---------- */
+const IDB_NAME=DEMO?'mycal-demo':'mycal';
+let idbP=null;
+function idb(){
+  if(!window.indexedDB)return Promise.reject(new Error('此瀏覽器不支援 IndexedDB'));
+  return idbP||(idbP=new Promise((res,rej)=>{
+    const r=indexedDB.open(IDB_NAME,1);
+    r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('snaps'))d.createObjectStore('snaps',{keyPath:'id'});if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv')};
+    r.onsuccess=()=>res(r.result);r.onerror=()=>{idbP=null;rej(r.error)};
+  }));
+}
+function idbReq(store,mode,fn){
+  return idb().then(d=>new Promise((res,rej)=>{
+    const tx=d.transaction(store,mode),q=fn(tx.objectStore(store));let v;
+    if(q)q.onsuccess=()=>{v=q.result};
+    tx.oncomplete=()=>res(v);tx.onerror=tx.onabort=()=>rej(tx.error);
+  }));
+}
+const idbAll=s=>idbReq(s,'readonly',o=>o.getAll());
+const idbGet=(s,k)=>idbReq(s,'readonly',o=>o.get(k));
+const idbPut=(s,v,k)=>idbReq(s,'readwrite',o=>k===undefined?o.put(v):o.put(v,k));
+const idbDel=(s,k)=>idbReq(s,'readwrite',o=>o.delete(k));
+
+const SF_REASON={daily:'每日自動',manual:'手動備份'};
+async function snapTake(reason,list,kind){
+  try{
+    const at=Date.now(),src=JSON.parse(JSON.stringify(list||events));
+    const s={id:(kind==='daily'?'d-'+todayStr():'o-'+at),kind:kind||'op',at,reason,count:sfSummary(src).total,events:src};
+    await idbPut('snaps',s);
+    const all=await idbAll('snaps');for(const id of sfPrune(all.map(({id,kind,at})=>({id,kind,at}))))await idbDel('snaps',id);
+    return s;
+  }catch(e){return null}
+}
+async function snapDaily(){
+  if(!sfSummary(events).total)return;
+  const copy=JSON.parse(JSON.stringify(events)),day=todayStr();
+  try{const x=await idbGet('snaps','d-'+day);if(x&&x.count)return}catch(e){return}
+  await snapTake(SF_REASON.daily,copy,'daily');
+}
+/* 匯入、同步等操作的保護 */
+function safetyAfterMerge(before,after,source){
+  const n=countNewDeletes(before,after);
+  if(n<SF_MASS_DELETE)return;
+  snapTake(`${source}前（其後刪除了 ${n} 項）`,before);
+  setTimeout(()=>toast(`${source}刪除了 ${n} 項。如非你本人操作，可到「設定 → 備份與還原」還原。`,6000),400);
+}
+
+/* ---------- 雲端（Google Drive 伺服器第 4 版或以上） ---------- */
+const gdCan=v=>settings.syncMode==='gdrive'&&!!settings.gdUrl&&(settings.gdServer||0)>=v;
+async function gdGet(params){
+  const q=new URLSearchParams({key:settings.gdKey,...params});
+  const r=await fetch(settings.gdUrl+'?'+q,{cache:'no-store'});
+  if(!r.ok)throw new Error('Google Drive 回應 '+r.status);
+  const j=await r.json();if(!j.ok)throw new Error(j.error==='unauthorized'?'同步密碼不正確':(j.error||'未知錯誤'));
+  return j;
+}
+async function gdPost(body){
+  const r=await fetch(settings.gdUrl,{method:'POST',body:JSON.stringify({key:settings.gdKey,...body}),cache:'no-store'});
+  if(!r.ok)throw new Error('Google Drive 回應 '+r.status);
+  const j=await r.json();if(!j.ok)throw new Error(j.error==='unauthorized'?'同步密碼不正確':(j.error||'未知錯誤'));
+  return j;
+}
+
+/* ---------- 介面 ---------- */
+let bkTab='local',bkSel=null,bkCloud=null,bkBusy=false;
+const bkWhen=t=>{const d=new Date(t);return {d:`${d.getMonth()+1}月${d.getDate()}日 星期${WK[d.getDay()]}`,t:`${pad(d.getHours())}:${pad(d.getMinutes())}`}};
+function bkRow(s){
+  const w=bkWhen(s.at);
+  return `<button class="bk-row" data-bk="${esc(s.id)}"><span class="bk-d"><b>${w.d}</b><span>${w.t}・${esc(s.reason||'')}</span></span><span class="bk-n">${s.count??''}<small>項</small></span></button>`;
+}
+async function bkList(){
+  if(bkTab==='local'){
+    const all=(await idbAll('snaps').catch(()=>[])).sort((a,b)=>b.at-a.at);
+    return all;
+  }
+  if(!bkCloud){
+    const j=await gdGet({act:'snaps'});
+    bkCloud=(j.snaps||[]).map(x=>({id:'c:'+x.name,name:x.name,at:x.at,reason:'Google Drive 每日備份',count:x.count,cloud:true}));
+  }
+  return bkCloud;
+}
+async function bkGetSnap(id){
+  if(id.startsWith('c:')){
+    const meta=(bkCloud||[]).find(x=>x.id===id);
+    const j=await gdGet({act:'snap',name:id.slice(2)});
+    return {...meta,events:Array.isArray(j.events)?j.events:[]};
+  }
+  return idbGet('snaps',id);
+}
+async function renderBackup(){
+  const b=$('#bkBody');
+  if(bkSel){
+    b.innerHTML='<div class="bk-wait"><span class="spin"></span>正在比較…</div>';
+    let s;try{s=await bkGetSnap(bkSel)}catch(e){b.innerHTML=`<div class="vt-empty">未能讀取這份備份：${esc(netErr(e.message))}</div><div class="actions"><button class="btn ghost" data-bkback>返回</button></div>`;return}
+    if(!s){bkSel=null;return renderBackup()}
+    const p=planRestore(events,s.events,Date.now()),w=bkWhen(s.at),sum=sfSummary(s.events);
+    const sample=(arr,cls,lab)=>arr.length?`<div class="bk-grp ${cls}"><h5>${lab}<em>${arr.length}</em></h5><ul>${arr.slice(0,6).map(e=>`<li><span>${esc(sfKind(e))}</span>${esc(sfTitle(e))}</li>`).join('')}${arr.length>6?`<li class="more">另外 ${arr.length-6} 項</li>`:''}</ul></div>`:'';
+    b.innerHTML=`<button class="bk-back" data-bkback>‹ 所有備份</button>
+      <div class="bk-hero"><b>${w.d}　${w.t}</b><span>${esc(s.reason||'')}・${esc(sum.text)}</span></div>
+      ${p.count?`<p class="hint" style="margin:0 0 12px">與目前內容比較，還原後會：</p>${sample(p.added,'add','恢復')}${sample(p.removed,'del','移除')}${sample(p.changed,'chg','改回舊版')}
+        <p class="hint">還原前會先自動備份目前內容，如有需要可以再還原返。備忘錄不受影響。</p>
+        <div class="actions"><button class="btn ghost" data-bkdl>下載</button><button class="btn danger" data-bkgo>還原到此版本</button></div>`
+      :`<div class="vt-empty">這份備份與目前內容相同，毋須還原。</div><div class="actions"><button class="btn ghost" data-bkdl>下載</button></div>`}`;
+    return;
+  }
+  const cloudOk=gdCan(4);
+  let h=`<p class="hint" style="margin:0 0 14px">App 每日首次開啟時自動備份，並會在還原、匯入、AI 大量刪除及同步大量刪除之前另存一份。${cloudOk?'Google Drive 亦會每日保存一份，保留 14 日。':''}</p>
+    <div class="ntseg"><button data-bktab="local" class="${bkTab==='local'?'on':''}">這部裝置</button><button data-bktab="cloud" class="${bkTab==='cloud'?'on':''}">Google Drive</button></div><div id="bkList">`;
+  if(bkTab==='cloud'&&!cloudOk){
+    h+=settings.syncMode!=='gdrive'||!settings.gdUrl?`<div class="vt-empty">未連接 Google Drive 同步。</div>`
+      :`<div class="vt-empty">雲端每日備份需要先更新同步伺服器至第 4 版。<br><button class="btn ghost" style="margin-top:12px" data-srvupd>查看更新步驟</button></div>`;
+    b.innerHTML=h+'</div>';return;
+  }
+  b.innerHTML=h+'<div class="bk-wait"><span class="spin"></span>載入中…</div></div>';
+  try{
+    const list=await bkList();
+    $('#bkList').innerHTML=list.length?list.map(bkRow).join(''):`<div class="vt-empty">${bkTab==='local'?'未有備份。':'雲端未有備份。首次同步後會自動建立。'}</div>`;
+  }catch(e){$('#bkList').innerHTML=`<div class="vt-empty">未能載入：${esc(netErr(e.message))}</div>`}
+  if(bkTab==='local')$('#bkList').insertAdjacentHTML('beforeend','<button class="btn ghost" style="width:100%;margin-top:12px" data-bknow>立即備份</button>');
+}
+function openBackup(){bkSel=null;bkCloud=null;renderBackup();openOv('#ovBackup')}
+async function bkRestore(){
+  if(bkBusy||!bkSel)return;
+  if(!confirm('確定還原到這個版本？目前的內容會先另存備份。'))return;
+  bkBusy=true;
+  try{
+    const s=await bkGetSnap(bkSel);if(!s)throw new Error('找不到備份');
+    await snapTake('還原前',events);
+    const p=planRestore(events,s.events,Date.now());
+    events=p.events;persist();scheduleSync();render();
+    bkSel=null;closeOv($('#ovBackup'));
+    toast(`已還原（恢復 ${p.added.length}、移除 ${p.removed.length}、改回 ${p.changed.length}）`,4000);
+  }catch(e){toast('未能還原：'+netErr(e.message),4000)}
+  bkBusy=false;
+}
+async function bkDownload(){
+  const s=await bkGetSnap(bkSel).catch(()=>null);if(!s)return;
+  const d=new Date(s.at);download(`calendar-backup-${ymd(d)}-${pad(d.getHours())}${pad(d.getMinutes())}.json`,JSON.stringify({events:s.events},null,1),'application/json');
+}
+$('#bkOpen').onclick=openBackup;
+$('#ovBackup').addEventListener('click',e=>{
+  const t=e.target;
+  const tb=t.closest('[data-bktab]');if(tb){bkTab=tb.dataset.bktab;renderBackup();return}
+  const r=t.closest('[data-bk]');if(r){bkSel=r.dataset.bk;renderBackup();return}
+  if(t.closest('[data-bkback]')){bkSel=null;renderBackup();return}
+  if(t.closest('[data-bkgo]')){bkRestore();return}
+  if(t.closest('[data-bkdl]')){bkDownload();return}
+  if(t.closest('[data-bknow]')){snapTake(SF_REASON.manual,events).then(s=>{toast(s?'已備份':'未能備份');renderBackup()});return}
+  if(t.closest('[data-srvupd]')){closeOv($('#ovBackup'));openServerUpdate();return}
+});
+
+/* ---------- AI 大量刪除確認 ---------- */
+function aiDelBlock(m,i){
+  if(!m.hold||!m.hold.length)return '';
+  if(m.holdDone)return `<div class="aiconfirm done">${m.holdDone==='ok'?`已刪除 ${m.hold.length} 個行程（刪除前已備份）`:'已保留，沒有刪除任何行程'}</div>`;
+  const items=m.hold.map(id=>events.find(e=>e.id===id)).filter(Boolean);
+  return `<div class="aiconfirm"><b>要刪除以下 ${items.length} 個行程嗎？</b><ul>${items.map(e=>`<li><span>${esc(e.date||'')}</span>${esc(e.title||'')}</li>`).join('')}</ul>
+    <div class="actions"><button class="btn ghost" data-delno="${i}">保留</button><button class="btn danger" data-delok="${i}">確認刪除</button></div></div>`;
+}
+document.addEventListener('click',async e=>{
+  const ok=e.target.closest('[data-delok]'),no=e.target.closest('[data-delno]');if(!ok&&!no)return;
+  const i=+(ok||no).dataset[ok?'delok':'delno'],m=chat[i];if(!m||!m.hold||m.holdDone)return;
+  if(ok){
+    await snapTake('AI 刪除前',events);
+    const r=applyActions(m.hold.map(id=>({type:'delete',id})));
+    m.results=[...(m.results||[]),...r];m.holdDone='ok';toast(`已刪除 ${r.length} 個行程`);
+  }else m.holdDone='no';
+  saveChat();renderChat();
+});
+/* ---------- 同步伺服器版本及更新提示 ---------- */
+const SERVER_LATEST=4;
+function renderSrvBox(){
+  const b=$('#srvBox');if(!b)return;
+  const v=settings.gdServer||0;
+  if(settings.syncMode!=='gdrive'||!settings.gdUrl||!v||v>=SERVER_LATEST){b.innerHTML='';return}
+  b.innerHTML=`<div class="srvnote"><b>同步伺服器有新版本</b><span>第 ${SERVER_LATEST} 版加入 Google Drive 每日備份及推送通知（你現時用第 ${v} 版）。約需 3 分鐘，須在電腦完成。</span><button class="btn ghost" data-srvupd>查看更新步驟</button></div>`;
+}
+function openServerUpdate(){
+  const v=settings.gdServer||0;
+  $('#srvBody').innerHTML=v>=SERVER_LATEST?`<p class="srvok">已是最新版本（第 ${v} 版）。</p>`:`<p class="hint" style="margin:0 0 6px">現時第 ${v||'？'} 版，最新第 ${SERVER_LATEST} 版。建議在電腦完成。</p>`;
+  openOv('#ovSrv');
+}
+$('#srvCopy').onclick=()=>{readSettings();copyText(serverCode(),'伺服器程式碼')};
+document.addEventListener('click',e=>{if(e.target.closest('[data-srvupd]')&&!e.target.closest('#ovBackup'))openServerUpdate()});
+function settingsExtras(){renderSrvBox();renderPushBox()}
+/* ---------- 推送通知（Service Worker＋Web Push） ----------
+   iPhone 須 iOS 16.4 或以上，並由「主畫面」開啟的 App 才可以開啟。
+   通知由 Google Drive 同步伺服器（第 4 版）每 5 分鐘檢查一次後發出，內容經加密，只有這部裝置可以讀取。 */
+const PUSH_DEF={ev:true,dl:true,cp:true,brief:false,review:true};
+const PUSH_ITEMS=[['ev','行程開始前','按「iPhone 提醒事項 → 提早提醒」的時間'],['dl','截止及考試','前一晚 8 時；全日事項當日早上 8 時'],['cp','優惠券到期','到期前 3 日及當日早上 9 時'],['brief','早晨摘要','每日早上 7:30 列出今日行程'],['review','每週回顧','星期日晚上 8 時']];
+const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+const pushSupported=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const userTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Macau'}catch(e){return 'Asia/Macau'}};
+const b64uBytes=s=>{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a};
+let swReg=null,pushBusy=false,pushPrefT=0;
+async function swRegister(){
+  if(DEMO||!('serviceWorker' in navigator))return null;
+  if(!(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))return null;
+  try{swReg=await navigator.serviceWorker.register('sw.js');return swReg}catch(e){return null}
+}
+const pushPrefsOut=()=>({...PUSH_DEF,...(settings.pushPrefs||{}),lead:+settings.remLead||0});
+function renderPushBox(){
+  const b=$('#pushBox');if(!b)return;
+  let msg='',act='';
+  if(!pushSupported())msg=IS_IOS&&!isStandalone()?'請先在 Safari 點選「分享 → 加入主畫面」，再從主畫面開啟 App，便可以開啟通知（需要 iOS 16.4 或以上）。':'這個瀏覽器不支援推送通知。';
+  else if(settings.syncMode!=='gdrive'||!settings.gdUrl)msg='通知經 Google Drive 同步伺服器發出，請先完成下方的「跨裝置同步」設定。';
+  else if(!gdCan(4)){msg='需要先更新同步伺服器至第 4 版。';act='<button class="btn ghost" style="width:100%;margin-top:10px" data-srvupd>查看更新步驟</button>'}
+  if(msg){b.innerHTML=`<p class="hint" style="margin:0">${msg}</p>${act}`;return}
+  const perm=Notification.permission,on=!!settings.pushId&&perm==='granted',p=pushPrefsOut();
+  if(!on){
+    b.innerHTML=`<p class="hint" style="margin:0 0 12px">行程開始前、截止及考試前一晚、優惠券到期時，即使未開啟 App 都會收到提醒。</p>
+      <button class="btn primary" id="pushOn" style="width:100%" ${perm==='denied'?'disabled':''}>開啟通知</button>
+      ${perm==='denied'?'<p class="hint">你之前拒絕了通知權限。請到 iPhone「設定 → 通知」找到這個 App 並開啟「允許通知」。</p>':''}`;
+    return;
+  }
+  b.innerHTML=`<div class="pushst"><i></i>這部裝置已開啟通知</div>
+    ${PUSH_ITEMS.map(([k,n,d])=>`<div class="field"><label class="toggle"><span>${n}<small>${d}</small></span><input type="checkbox" data-pp="${k}" ${p[k]?'checked':''}></label></div>`).join('')}
+    <div class="actions"><button class="btn ghost" id="pushTest">傳送測試通知</button><button class="btn ghost" id="pushOff">關閉通知</button></div>`;
+}
+async function pushEnable(){
+  if(pushBusy)return;pushBusy=true;
+  const btn=$('#pushOn');if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span>設定中'}
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted')throw new Error(perm==='denied'?'未獲通知權限':'未有允許通知');
+    const reg=swReg||await swRegister();if(!reg)throw new Error('未能啟動背景服務');
+    await navigator.serviceWorker.ready;
+    const {pub}=await gdGet({act:'vapid'}),key=b64uBytes(pub);
+    let sub=await reg.pushManager.getSubscription();
+    if(sub){const k=sub.options&&sub.options.applicationServerKey&&new Uint8Array(sub.options.applicationServerKey);if(!k||k.length!==key.length||k.some((x,i)=>x!==key[i])){await sub.unsubscribe();sub=null}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+    const j=await gdPost({act:'sub',sub:sub.toJSON(),prefs:pushPrefsOut(),tz:userTz(),ua:IS_IOS?'iPhone':(navigator.platform||'瀏覽器')});
+    settings.pushId=j.id;saveSettings();
+    if(j.trigger===false)toast('已開啟，但伺服器未能建立排程：請在 Apps Script 執行一次「setup」',6000);
+    else{toast('已開啟通知，正在傳送測試通知…',3000);gdPost({act:'pushtest',id:j.id}).catch(()=>{})}
+  }catch(e){toast('未能開啟通知：'+netErr(e.message||String(e)),5000)}
+  pushBusy=false;renderPushBox();
+}
+async function pushDisable(){
+  if(pushBusy)return;pushBusy=true;
+  try{const reg=swReg||await navigator.serviceWorker.getRegistration();const sub=reg&&await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}
+  try{if(settings.pushId)await gdPost({act:'unsub',id:settings.pushId})}catch(e){}
+  settings.pushId='';saveSettings();pushBusy=false;renderPushBox();toast('已關閉這部裝置的通知');
+}
+async function pushTest(){
+  const b=$('#pushTest');if(b){b.disabled=true;b.textContent='傳送中…'}
+  try{const j=await gdPost({act:'pushtest',id:settings.pushId});toast(j.ok?'已傳送，數秒內應會收到':'傳送失敗（'+(j.error||j.code)+'）',4000)}
+  catch(e){toast(/no_subscription/.test(e.message)?'伺服器找不到這部裝置，請關閉後再開啟通知':'傳送失敗：'+netErr(e.message),4500);if(/no_subscription/.test(e.message)){settings.pushId='';saveSettings();renderPushBox()}}
+  if(b){b.disabled=false;b.textContent='傳送測試通知'}
+}
+$('#pushBox').addEventListener('click',e=>{
+  if(e.target.closest('#pushOn'))pushEnable();
+  else if(e.target.closest('#pushOff'))pushDisable();
+  else if(e.target.closest('#pushTest'))pushTest();
+});
+$('#pushBox').addEventListener('change',e=>{
+  const k=e.target.dataset&&e.target.dataset.pp;if(!k)return;
+  settings.pushPrefs={...(settings.pushPrefs||{}),[k]:e.target.checked};saveSettings();
+  clearTimeout(pushPrefT);pushPrefT=setTimeout(()=>gdPost({act:'subprefs',id:settings.pushId,prefs:pushPrefsOut(),tz:userTz()}).catch(e=>toast('未能更新通知設定：'+netErr(e.message),4000)),600);
+});
+/* 「提早提醒」改變時同步到伺服器 */
+$('#sRemLead').addEventListener('change',()=>{if(settings.pushId&&gdCan(4)){settings.remLead=+$('#sRemLead').value||0;saveSettings();gdPost({act:'subprefs',id:settings.pushId,prefs:pushPrefsOut(),tz:userTz()}).catch(()=>{})}});
+
+/* ---------- 由通知開啟：#d=日期 → 該日；#review → 每週回顧 ---------- */
+function openFromLink(h){
+  h=String(h||'');
+  const d=h.match(/^#d=(\d{4}-\d{2}-\d{2})$/);
+  if(d){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}selected=d[1];cursor=parseYmd(d[1]);setView('day');return true}
+  if(h==='#review'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>openReview(),300);return true}
+  return false;
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='open'){const u=new URL(e.data.url,location.href);openFromLink(u.hash)}});
+/* ---------- 每週回顧：純邏輯（無 DOM，可於 Node 單元測試） ---------- */
+const RV_STUCK_DAYS=14;
+const rvPad=n=>String(n).padStart(2,'0');
+const rvYmd=d=>`${d.getFullYear()}-${rvPad(d.getMonth()+1)}-${rvPad(d.getDate())}`;
+const rvParse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const rvAdd=(s,n)=>{const d=rvParse(s);d.setDate(d.getDate()+n);return rvYmd(d)};
+const rvMonday=s=>{const d=rvParse(s);return rvAdd(s,-((d.getDay()+6)%7))};
+const rvMin=t=>{const[h,m]=String(t||'0:0').split(':').map(Number);return h*60+(m||0)};
+const rvDay=ts=>ts?rvYmd(new Date(ts)):'';
+/* 本週一至日的統計；cats 為 [[名稱, 顏色], …] */
+function reviewStats(list,mon,now,cats){
+  now=now||Date.now();cats=cats||[];
+  const sun=rvAdd(mon,6),nMon=rvAdd(mon,7),nSun=rvAdd(mon,13),inW=d=>d>=mon&&d<=sun,inN=d=>d>=nMon&&d<=nSun;
+  const live=(list||[]).filter(e=>e&&!e.deleted);
+  const plain=live.filter(e=>!e.cfg&&e.date&&!e.nt);
+  const wk=plain.filter(e=>inW(e.date)),nx=plain.filter(e=>inN(e.date));
+  const hrs=e=>!e.allDay&&e.start&&e.end&&rvMin(e.end)>rvMin(e.start)?(rvMin(e.end)-rvMin(e.start))/60:0;
+  const byCat={};for(const e of wk){const c=(cats.find(x=>x[1]===e.color)||['其他'])[0],h=hrs(e);if(h)byCat[c]=(byCat[c]||0)+h}
+  const busiest=l=>{const m={};for(const e of l)m[e.date]=(m[e.date]||0)+1;const b=Object.entries(m).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];return b?{date:b[0],count:b[1]}:null};
+  const sportColor=(cats.find(x=>x[0]==='運動')||[])[1];
+  const goals=live.filter(e=>e.cfg==='goal');
+  const steps=[];for(const g of goals)for(const s of g.steps||[])if(s.done&&inW(rvDay(s.doneAt)))steps.push({goal:g.title,step:s.t,gid:g.id});
+  const today=rvDay(now);
+  const stuck=goals.filter(g=>g.status!=='done').map(g=>{
+    const ss=g.steps||[],last=Math.max(g.created||0,...ss.map(s=>s.doneAt||0)),next=ss.find(s=>!s.done);
+    return {id:g.id,title:g.title,days:Math.floor((now-last)/864e5),next:next?next.t:'',nextId:next?next.id:''};
+  }).filter(x=>x.days>=RV_STUCK_DAYS&&x.next).sort((a,b)=>b.days-a.days).slice(0,3);
+  const dueSoon=goals.filter(g=>g.status!=='done'&&g.due&&g.due>=today&&g.due<=rvAdd(today,30))
+    .map(g=>({id:g.id,title:g.title,due:g.due,left:Math.round((rvParse(g.due)-rvParse(today))/864e5)})).sort((a,b)=>a.left-b.left);
+  const isDl=e=>e.color===(cats.find(x=>x[0]==='截止')||[])[1]||/考試|測驗|考核|筆試|面試|截止|限期|deadline|exam/i.test(e.title||'');
+  const cps=live.filter(n=>n.cfg==='note'&&n.kind==='coupon');
+  return {
+    week:{start:mon,end:sun},
+    ev:{total:wk.length,done:wk.filter(e=>e.done).length,hours:Math.round(wk.reduce((a,e)=>a+hrs(e),0)*10)/10,
+      byCat:Object.entries(byCat).map(([k,v])=>[k,Math.round(v*10)/10]).sort((a,b)=>b[1]-a[1]),busiest:busiest(wk)},
+    sport:wk.filter(e=>(e.geo||e.color===sportColor)&&(e.done||e.geo||e.date<today)).length,
+    lists:live.filter(e=>e.cfg==='li'&&e.done&&inW(rvDay(e.doneAt))).length,
+    life:{achs:live.filter(a=>a.cfg==='ach'&&inW(a.date||'')).map(a=>a.title),steps,
+      goalsDone:goals.filter(g=>g.status==='done'&&inW(g.doneAt||'')).map(g=>g.title),stuck,dueSoon},
+    coupons:{used:cps.filter(n=>n.used&&inW(rvDay(n.usedAt))).length,expiring:cps.filter(n=>!n.used&&n.exp&&inN(n.exp)).map(n=>n.title||n.value)},
+    next:{total:nx.length,busiest:busiest(nx),deadlines:nx.filter(isDl).map(e=>({title:e.title,date:e.date})).slice(0,5)},
+  };
+}
+/* 選擇最適合排入目標步驟的日子：由明天起 7 日內，行程最少、而且不是最忙的一天 */
+function rvPickDay(list,from){
+  let best=null;
+  for(let i=1;i<=7;i++){
+    const d=rvAdd(from,i),n=(list||[]).filter(e=>e&&!e.deleted&&!e.cfg&&e.date===d).length;
+    if(!best||n<best.n)best={d,n};
+  }
+  return best.d;
+}
+/* 決定今日應否提示寫回顧：星期日 18 時後提示本週；星期一、二提示上週 */
+function rvDueWeek(now,hasReview){
+  const d=new Date(now),dow=d.getDay(),today=rvYmd(d);
+  let w=null;
+  if(dow===0&&d.getHours()>=18)w=rvMonday(today);
+  else if(dow===1||dow===2)w=rvAdd(rvMonday(today),-7);
+  return w&&!hasReview(w)?w:null;
+}
+/* ---------- 每週回顧及目標步驟排期 ---------- */
+let rvWeek='',rvBusy=false;
+const rvRec=w=>events.find(e=>e.cfg==='review'&&e.week===w&&!e.deleted);
+const rvRange=w=>{const a=parseYmd(w),b=addDays(a,6);return `${a.getMonth()+1}月${a.getDate()}日 – ${a.getMonth()===b.getMonth()?'':b.getMonth()+1+'月'}${b.getDate()}日`};
+const rvMd=ds=>{const d=parseYmd(ds);return `${d.getMonth()+1}月${d.getDate()}日（${WK[d.getDay()]}）`};
+const ICON_REVIEW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 5-6"/></svg>';
+function reviewBanner(){
+  const w=rvDueWeek(Date.now(),x=>!!rvRec(x));
+  if(!w||!events.some(e=>!e.cfg&&!e.deleted&&e.date>=w&&e.date<=ymd(addDays(parseYmd(w),6))))return '';
+  return `<button class="rv-banner" data-rvopen="${w}"><i>${ICON_REVIEW}</i><span><b>${w===startOfWeekStr()?'本週':'上週'}回顧</b><small>花 1 分鐘看看完成了甚麼，再計劃下星期</small></span></button>`;
+}
+const startOfWeekStr=()=>ymd(startOfWeek(new Date()));
+function rvStatTile(n,l){return `<div class="rv-t"><b>${n}</b><span>${l}</span></div>`}
+function rvList(title,items,cls){return items.length?`<div class="rv-sec ${cls||''}"><h5>${title}</h5><ul>${items.join('')}</ul></div>`:''}
+function renderReview(){
+  const w=rvWeek,s=reviewStats(events,w,Date.now(),CATS),rec=rvRec(w),cur=startOfWeekStr(),nxt=ymd(addDays(parseYmd(w),7));
+  let h=`<div class="rv-nav"><button data-rvweek="${ymd(addDays(parseYmd(w),-7))}" aria-label="上一週">‹</button><b>${rvRange(w)}${w===cur?'<em>本週</em>':''}</b><button data-rvweek="${nxt}" aria-label="下一週" ${nxt>cur?'disabled':''}>›</button></div>`;
+  h+=`<div class="rv-tiles">${rvStatTile(`${s.ev.done}<small>/${s.ev.total}</small>`,'完成行程')}${rvStatTile(fmtH(s.ev.hours)+'<small>小時</small>','已排時間')}${rvStatTile(s.sport+'<small>次</small>','運動')}${rvStatTile(s.lists+'<small>項</small>','完成清單')}</div>`;
+  if(s.ev.byCat.length)h+=`<div class="rv-cats">${s.ev.byCat.map(([k,v])=>`<span style="--c:${(CATS.find(c=>c[0]===k)||CATS[6])[1]}"><i></i>${k} ${fmtH(v)} 小時</span>`).join('')}</div>`;
+  const wins=[...s.life.goalsDone.map(t=>`<li><span class="tg ok">目標達成</span>${esc(t)}</li>`),...s.life.achs.map(t=>`<li><span class="tg">成就</span>${esc(t)}</li>`),...s.life.steps.map(x=>`<li><span class="tg">步驟</span>${esc(x.step)}<small>${esc(x.goal)}</small></li>`)];
+  if(s.coupons.used)wins.push(`<li><span class="tg">優惠券</span>用了 ${s.coupons.used} 張</li>`);
+  h+=rvList('本週成果',wins);
+  const warn=[...s.life.stuck.map(x=>`<li><span class="tg warn">${x.days} 日未有進展</span>${esc(x.title)}<small>下一步：${esc(x.next)}</small><button class="rv-go" data-rvsched="${x.id}|${x.nextId}">排入日曆</button></li>`),
+    ...s.life.dueSoon.slice(0,3).map(x=>`<li><span class="tg warn">${x.left?`尚餘 ${x.left} 日`:'今日到期'}</span>${esc(x.title)}</li>`)];
+  h+=rvList('需要留意',warn,'warn');
+  const nx=[`<li>下星期共 <b>${s.next.total}</b> 個行程${s.next.busiest&&s.next.busiest.count>1?`，最忙是 ${rvMd(s.next.busiest.date)}（${s.next.busiest.count} 個）`:''}</li>`,
+    ...s.next.deadlines.map(d=>`<li><span class="tg warn">截止</span>${esc(d.title)}<small>${rvMd(d.date)}</small></li>`),
+    ...s.coupons.expiring.map(t=>`<li><span class="tg">優惠券</span>${esc(t)} 下星期到期</li>`)];
+  h+=rvList('下星期',nx);
+  const ai=rec&&rec.ai;
+  if(ai){
+    h+=`<div class="rv-ai"><h5>${ICON_SPARK}AI 回顧</h5><p>${esc(ai.summary||'')}</p>`+
+      (ai.wins&&ai.wins.length?`<h6>做得好</h6><ul>${ai.wins.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'')+
+      (ai.stuck&&ai.stuck.length?`<h6>卡住了</h6><ul>${ai.stuck.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'')+
+      (ai.next&&ai.next.length?`<h6>下星期建議</h6><ul class="rv-next">${ai.next.map((x,i)=>`<li><span>${esc(x.title)}${okDate(x.date)?`<small>${rvMd(x.date)}</small>`:''}</span>${x.ev&&events.some(e=>e.id===x.ev&&!e.deleted)?'<em>已排入</em>':`<button class="rv-go" data-rvnext="${i}">排入日曆</button>`}</li>`).join('')}</ul>`:'')+
+      `<button class="rv-redo" data-rvai>重新撰寫</button></div>`;
+  }else{
+    h+=`<div class="rv-ai empty"><button class="btn primary" data-rvai style="width:100%">${ICON_SPARK}用 AI 撰寫回顧及下週建議</button><p class="hint">會傳送本週統計、目標及步驟名稱給 AI 服務，不會傳送備忘錄內容。</p></div>`;
+  }
+  h+=`<div class="field" style="margin-top:16px"><label for="rvNote">我的反思（可留空）</label><textarea id="rvNote" style="min-height:64px" placeholder="這星期最大的收穫是…">${esc(rec&&rec.note||'')}</textarea></div>`;
+  $('#rvBody').innerHTML=h;
+}
+function openReview(w){
+  rvWeek=w&&okDate(w)?ymd(startOfWeek(parseYmd(w))):rvDueWeek(Date.now(),x=>!!rvRec(x))||startOfWeekStr();
+  renderReview();openOv('#ovReview');
+}
+function rvSave(patch){
+  const w=rvWeek,id='rv-'+w;let r=events.find(e=>e.id===id);
+  if(!r){r={id,created:Date.now()};events.push(r)}
+  delete r.deleted;Object.assign(r,{cfg:'review',week:w},patch,{updatedAt:Date.now()});persist();scheduleSync();return r;
+}
+async function rvWrite(){
+  if(rvBusy)return;rvBusy=true;
+  const b=document.querySelector('[data-rvai]');if(b){b.disabled=true;b.innerHTML='<span class="spin"></span>撰寫中…'}
+  try{
+    const s=reviewStats(events,rvWeek,Date.now(),CATS);
+    const goals=lfGoals().filter(g=>g.status!=='done').slice(0,8).map(g=>({id:g.id,title:g.title,area:lfN(g.area),due:g.due||'',steps:(g.steps||[]).map(x=>({id:x.id,t:x.t,done:!!x.done}))}));
+    const wkEv=events.filter(e=>!e.cfg&&!e.deleted&&e.date>=s.week.start&&e.date<=s.week.end).slice(0,30).map(e=>({t:e.title,d:e.date,done:!!e.done}));
+    const nMon=ymd(addDays(parseYmd(rvWeek),7)),nSun=ymd(addDays(parseYmd(rvWeek),13));
+    const sys=`你是用戶的個人效率教練。用繁體中文書面語（香港用字）撰寫每週回顧，語氣溫暖而直接，不要說空話，不要捏造數據。
+只輸出 JSON：{"summary":"兩至三句總結：肯定一項成果，再指出下星期最重要的一件事","wins":["最多 3 項具體成果"],"stuck":["最多 2 項卡住的地方及可能原因"],"next":[{"title":"下星期具體行動（15 字內）","goalId":"相關目標 id，沒有則留空","stepId":"相關步驟 id，沒有則留空","date":"${nMon} 至 ${nSun} 之間的建議日子"}]}
+next 最多 3 項，優先推進「需要留意」的目標的下一步，並避開下星期最忙的日子。`;
+    const user=JSON.stringify({週:s.week,統計:s,本週行程:wkEv,進行中目標:goals});
+    const out=parseJSON(await askAI([{role:'system',content:sys},{role:'user',content:user}]));
+    const okG=id=>goals.find(g=>g.id===id);
+    const clean={summary:String(out.summary||'').slice(0,400),wins:(out.wins||[]).slice(0,3).map(x=>String(x).slice(0,80)),stuck:(out.stuck||[]).slice(0,2).map(x=>String(x).slice(0,80)),
+      next:(out.next||[]).slice(0,3).map(x=>{const g=okG(x.goalId),st=g&&g.steps.find(y=>y.id===x.stepId&&!y.done);return {title:String(x.title||'').slice(0,40),date:okDate(x.date)&&x.date>=nMon&&x.date<=nSun?x.date:'',goalId:g?g.id:'',stepId:st?st.id:''}}).filter(x=>x.title)};
+    rvSave({ai:clean,stats:{done:s.ev.done,total:s.ev.total,hours:s.ev.hours,sport:s.sport}});
+  }catch(e){toast(netErr(e.message||String(e)),4500)}
+  rvBusy=false;renderReview();
+}
+/* ---------- 目標步驟 ↔ 日曆行程 ---------- */
+const LF_CAT={事業:'工作',學習:'學習',健康:'健康',財務:'其他',家庭:'生活',人際:'生活',興趣:'生活',旅遊:'生活'};
+function goalSchedule(gid,sid,date,title){
+  const g=events.find(e=>e.id===gid&&e.cfg==='goal'&&!e.deleted),st=g&&(g.steps||[]).find(x=>x.id===sid);
+  const d=okDate(date)?date:rvPickDay(events,todayStr());
+  const color=(CATS.find(c=>c[0]===LF_CAT[lfN(g?g.area:0)])||CATS[6])[1];
+  const ev={id:uid(),title:String(title||(st&&st.t)||'目標步驟').slice(0,60),date:d,allDay:true,start:'',end:'',location:'',notes:g?`目標：${g.title}`:'',color,done:false,updatedAt:Date.now()};
+  if(st){ev.gl=g.id;ev.gs=st.id;st.ev=ev.id;g.updatedAt=Date.now()}
+  events.push(ev);persist();scheduleSync();
+  return ev;
+}
+/* 行程完成 → 步驟完成（反之亦然） */
+function goalLinkDone(ev){
+  if(!ev||!ev.gl)return;
+  const g=events.find(e=>e.id===ev.gl&&e.cfg==='goal'&&!e.deleted),st=g&&(g.steps||[]).find(x=>x.id===ev.gs);
+  if(!st||!!st.done===!!ev.done)return;
+  st.done=!!ev.done;st.doneAt=st.done?Date.now():0;g.updatedAt=Date.now();persist();
+  if(st.done&&(g.steps||[]).every(x=>x.done))setTimeout(()=>toast(`「${g.title}」所有步驟已完成，可以到人生規劃標記達成`,4500),600);
+}
+function goalStepsToEvents(g){
+  const now=Date.now();
+  for(const x of g.steps||[]){if(!x.ev)continue;const e=events.find(y=>y.id===x.ev&&!y.deleted);if(e&&!!e.done!==!!x.done){e.done=!!x.done;e.updatedAt=now}}
+}
+const stepEv=x=>x&&x.ev?events.find(e=>e.id===x.ev&&!e.deleted):null;
+function glCommit(){
+  if(!lfCur)return;
+  Object.assign(lfCur,{title:$('#glTitle').value.trim()||lfCur.title,area:lfArea,hz:lfHz,due:$('#glDue').value||'',why:$('#glWhy').value.trim(),steps:lfSteps,updatedAt:Date.now()});persist();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-glsch]');if(!b)return;
+  if(!lfCur){toast('請先儲存目標，再排入日曆');return}
+  const x=lfSteps[+b.dataset.glsch];if(!x)return;
+  const ex=stepEv(x);closeOv($('#ovGoal'));closeOv($('#ovLife'));
+  if(ex){openEditor(ex);return}
+  glCommit();const ev=goalSchedule(lfCur.id,x.id);lfRerender();toast(`已排入 ${rvMd(ev.date)}，可以再修改`);openEditor(ev);
+});
+$('#ovReview').addEventListener('click',e=>{
+  const t=e.target;
+  const wb=t.closest('[data-rvweek]');if(wb){rvWeek=wb.dataset.rvweek;renderReview();return}
+  if(t.closest('[data-rvai]')){rvWrite();return}
+  const sc=t.closest('[data-rvsched]');if(sc){const[g,s]=sc.dataset.rvsched.split('|');const ev=goalSchedule(g,s);closeOv($('#ovReview'));toast(`已排入 ${rvMd(ev.date)}，可以再修改`);openEditor(ev);return}
+  const nx=t.closest('[data-rvnext]');if(nx){const r=rvRec(rvWeek),x=r&&r.ai&&r.ai.next[+nx.dataset.rvnext];if(!x)return;const ev=goalSchedule(x.goalId,x.stepId,x.date,x.title);x.ev=ev.id;rvSave({ai:r.ai});renderReview();toast(`已排入 ${rvMd(ev.date)}`);return}
+});
+$('#ovReview').addEventListener('change',e=>{if(e.target.id==='rvNote')rvSave({note:e.target.value.trim().slice(0,1000)})});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-rvopen]');if(o){const ov=o.closest('.overlay');if(ov)closeOv(ov);openReview(o.dataset.rvopen||'')}});
 autosize();
 render();
+snapDaily();
+swRegister();
+openFromLink(location.hash);
 setTimeout(maybeBrief,700);
 if(view==='ai')scrollChat(false);
 if(syncReady())sync();
