@@ -5,7 +5,7 @@ document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{
 
 /* ---------- editor ---------- */
 let editing=null,editColor=COLORS[0];
-$('#fCats').innerHTML=CATS.map(([n,c])=>`<button data-c="${c}" style="--c:${c}"><i></i>${n}</button>`).join('');
+$('#fCats').innerHTML=CATS.map(([n,c])=>`<button data-c="${c}" style="--c:${cv(c)}"><i></i>${n}</button>`).join('');
 $('#fCats').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;editColor=b.dataset.c;catAuto=false;$('#fAuto').textContent='';paintCats()};
 function paintCats(){document.querySelectorAll('#fCats button').forEach(b=>b.classList.toggle('on',b.dataset.c===editColor))}
 $('#fAll').onchange=()=>$('#timeRow').style.display=$('#fAll').checked?'none':'flex';

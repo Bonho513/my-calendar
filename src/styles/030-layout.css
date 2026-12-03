@@ -5,7 +5,7 @@ body.ai main{padding-bottom:calc(230px + env(safe-area-inset-bottom))}
 .split{display:grid;gap:16px}
 @media (min-width:860px){.split{grid-template-columns:1.35fr 1fr;align-items:start}.split .agenda{position:sticky;top:16px}}
 .narrow{max-width:760px;margin:0 auto}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:24px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:24px}
 .ptitle{display:flex;justify-content:space-between;align-items:baseline;padding:16px 16px 0;font-size:15px;font-weight:700}
 .ptitle span{font-size:12px;color:var(--muted);font-weight:400}
 

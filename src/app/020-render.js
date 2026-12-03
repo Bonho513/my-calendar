@@ -83,14 +83,14 @@ function renderTimeline(ds){
   const y=m=>(m-sh*60)/60*H;
   let h='<section class="glass tlwrap">';
   const hsd=holOn(ds);
-  if(allday.length||hsd.length)h+=`<div class="allday" style="position:relative"><span class="lbl">全日</span>${hsd.map(x=>`<span class="holtag ${x.type==='own'?'leave':''}" data-holedit="${x.id}">${esc(x.name)}</span>`).join('')}${allday.map(e=>`<span class="adchip ${e.done?'done':''} ${e.nt?'tkt':''}" data-id="${e.id}" style="--c:${e.nt?'#FF9E5E':e.color||COLORS[0]}">${esc(e.title)}</span>`).join('')}</div>`;
+  if(allday.length||hsd.length)h+=`<div class="allday" style="position:relative"><span class="lbl">全日</span>${hsd.map(x=>`<span class="holtag ${x.type==='own'?'leave':''}" data-holedit="${x.id}">${esc(x.name)}</span>`).join('')}${allday.map(e=>`<span class="adchip ${e.done?'done':''} ${e.nt?'tkt':''}" data-id="${e.id}" style="--c:${cv(e.nt?'#FF9E5E':e.color||COLORS[0])}">${esc(e.title)}</span>`).join('')}</div>`;
   h+=`<div class="tl" style="height:${(eh-sh)*H+8}px">`;
   const nmk=ds===todayStr()?nowMin():-999;
   for(let k=sh;k<=eh;k++){h+=`<div class="hr" style="top:${y(k*60)}px"><span>${Math.abs(k*60-nmk)<18?'':pad(k)+':00'}</span></div>`;if(k<eh)h+=`<div class="hr half" style="top:${y(k*60+30)}px"></div>`}
   for(const[a,b]of freeSlots(ds)){h+=`<div class="free" data-free="${ds}|${fromMin(a)}|${fromMin(b)}" role="button" tabindex="0" style="top:${y(a)+3}px;height:${y(b)-y(a)-6}px">${ICON_PLUS}空檔 ${fmtH((b-a)/60)} 小時　${fromMin(a)}–${fromMin(b)}</div>`}
   for(const it of layoutCols(items)){
     const e=it.ev,top=y(it.s)+1,ht=Math.max(y(it.e)-y(it.s)-3,22),short=ht<44;
-    h+=`<div class="blk ${short?'short':''} ${e.done?'done':''}" data-id="${e.id}" tabindex="0" style="--c:${e.color||COLORS[0]};top:${top}px;height:${ht}px;left:calc(56px + (100% - 64px) * ${it.col/it.n});width:calc((100% - 64px) / ${it.n} - 4px)">
+    h+=`<div class="blk ${short?'short':''} ${e.done?'done':''}" data-id="${e.id}" tabindex="0" style="--c:${cv(e.color||COLORS[0])};top:${top}px;height:${ht}px;left:calc(56px + (100% - 64px) * ${it.col/it.n});width:calc((100% - 64px) / ${it.n} - 4px)">
       <button class="bchk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button>
       <div class="bt">${esc(e.title)}</div><div class="bm">${fmtTime(e)}${e.location?'　'+esc(e.location):''}</div></div>`;
   }
@@ -108,11 +108,11 @@ function renderMonth(){
     const d=addDays(start,i),ds=ymd(d),evs=eventsOn(ds),lv=heatLevel(loadOf(ds));
     const hs=holOn(ds),cls=['cell',dayCls(ds),d.getMonth()!==cursor.getMonth()?'out':'',ds===today?'today':'',ds===selected?'sel':''].join(' ');
     h+=`<div class="${cls}" data-day="${ds}" role="button" tabindex="0" style="--heat:${HEAT[lv]}" aria-label="${d.getMonth()+1}月${d.getDate()}日${hs.length?'，'+hs.map(x=>x.name).join('、'):''}，${evs.length} 個行程"><div class="n">${d.getDate()}</div>${hs.length?`<div class="hn ${hs.every(x=>x.type==='own')?'leave':''}">${esc(hs[0].name)}</div>`:''}`;
-    evs.slice(0,2).forEach(e=>{const n=e.nt&&ntById(e.nt);h+=`<div class="chip ${e.done?'done':''} ${n?'tkt':''}" style="--c:${n?'#FF9E5E':e.color||COLORS[0]}">${esc(n?(n.title||n.value):e.title)}</div>`});
-    if(evs.length>2)h+=`<div class="more">另有 ${evs.length-2} 項</div>`;
+    /* 月曆格只顯示圓點（最多 4 個），詳情看下方當日清單 */
+    if(evs.length)h+=`<div class="dots">${evs.slice(0,4).map(e=>{const n=e.nt&&ntById(e.nt);return `<i class="${e.done?'done':''}" style="--c:${cv(n?'#FF9E5E':e.color||COLORS[0])}"></i>`}).join('')}${evs.length>4?'<em>+</em>':''}</div>`;
     h+='</div>';
   }
-  h+='</div><div class="heatleg">清閒'+HEAT.map(a=>`<i style="background:rgba(61,107,255,${a})"></i>`).join('')+'忙碌</div>';
+  h+='</div>';
   return h;
 }
 function timeCol(e){
@@ -124,7 +124,7 @@ function evRow(e){
   const parts=[];
   if(e.location)parts.push(`<span>${ICON_PIN}${esc(e.location)}</span>`);
   if(e.notes)parts.push(esc(e.notes));
-  return `<div class="ev ${e.done?'done':''}" data-id="${e.id}" style="--c:${e.color||COLORS[0]}" tabindex="0">${timeCol(e)}<div class="bar"></div><div class="b"><div class="ti">${esc(e.title)}</div>${parts.length?`<div class="sub">${parts.join('\n')}</div>`:''}${ntChip(ntMatches(e))}</div><button class="chk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button></div>`;
+  return `<div class="ev ${e.done?'done':''}" data-id="${e.id}" style="--c:${cv(e.color||COLORS[0])}" tabindex="0">${timeCol(e)}<div class="bar"></div><div class="b"><div class="ti">${esc(e.title)}</div>${parts.length?`<div class="sub">${parts.join('\n')}</div>`:''}${ntChip(ntMatches(e))}</div><button class="chk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button></div>`;
 }
 function relLabel(ds){
   const diff=Math.round((parseYmd(ds)-parseYmd(todayStr()))/864e5);
@@ -168,9 +168,9 @@ function renderStats(s){
   const hrs=evs.reduce((a,e)=>a+hoursOf(e),0),phrs=prev.reduce((a,e)=>a+hoursOf(e),0),delta=hrs-phrs;
   let busiest=null,bh=0;for(let i=0;i<7;i++){const ds=ymd(addDays(s,i)),h=eventsOn(ds).reduce((a,e)=>a+hoursOf(e),0);if(h>bh){bh=h;busiest=ds}}
   const C=2*Math.PI*48,dash=pct/100*C;
-  const ring=`<section class="glass ringcard"><div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D6BFF"/><stop offset="1" stop-color="#4FE3FF"/></linearGradient></defs>
-    <circle cx="60" cy="60" r="48" fill="none" stroke="rgba(130,160,255,.12)" stroke-width="11"/>
-    <circle cx="60" cy="60" r="48" fill="none" stroke="url(#rg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="${dash} ${C}" style="filter:drop-shadow(0 0 6px rgba(79,227,255,.6))"/></svg>
+  const ring=`<section class="glass ringcard"><div class="ring"><svg viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="11" style="stroke:var(--surface-2)"/>
+    <circle cx="60" cy="60" r="48" fill="none" stroke-width="11" stroke-linecap="round" stroke-dasharray="${dash} ${C}" style="stroke:var(--accent)"/></svg>
     <div class="rv"><b>${due?pct:'—'}<small>${due?'%':''}</small></b><span>截至今日完成率</span></div></div>
     <div class="kv"><div><span>已完成</span><b>${done} / ${due}</b></div><div><span>本週行程</span><b>${total} 個</b></div>
     <div><span>已排時間</span><b>${fmtH(hrs)} 小時${phrs||hrs?`<em class="${delta>=0?'up':'down'}">${delta>=0?'+':''}${fmtH(delta)}</em>`:''}</b></div>
@@ -178,17 +178,17 @@ function renderStats(s){
   const byCat=Array(CATS.length).fill(0);evs.forEach(e=>byCat[catIdx(e.color)]+=hoursOf(e));
   const order=byCat.map((h,i)=>[h,i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
   const cats=`<section class="glass"><div class="ptitle">時間分配<span>共 ${fmtH(hrs)} 小時</span></div>`+
-    (order.length?`<div class="catbar">${order.map(([h,i])=>`<i style="width:${h/hrs*100}%;background:${COLORS[i]}"></i>`).join('')}</div><div class="catlist">${order.map(([h,i])=>`<div class="catrow" style="--c:${COLORS[i]}"><span class="dot"></span><span class="nm">${CATS[i][0]}</span><span class="hv">${fmtH(h)} 小時</span><span class="pc">${Math.round(h/hrs*100)}%</span></div>`).join('')}</div>`:'<div class="none">本週暫無已排定時間的行程。</div>')+'</section>';
+    (order.length?`<div class="catbar">${order.map(([h,i])=>`<i style="width:${h/hrs*100}%;background:${COLORS[i]}"></i>`).join('')}</div><div class="catlist">${order.map(([h,i])=>`<div class="catrow" style="--c:${cv(COLORS[i])}"><span class="dot"></span><span class="nm">${CATS[i][0]}</span><span class="hv">${fmtH(h)} 小時</span><span class="pc">${Math.round(h/hrs*100)}%</span></div>`).join('')}</div>`:'<div class="none">本週暫無已排定時間的行程。</div>')+'</section>';
   const bars=`<section class="glass"><div class="ptitle">每日負荷<span>點選查看時間軸</span></div>${renderBars(s,96)}</section>`;
   const today=todayStr(),lim=ymd(addDays(new Date(),30)),back=ymd(addDays(new Date(),-30));
   const dues=live().filter(e=>!e.done&&catIdx(e.color)===1&&e.date>=back&&e.date<=lim).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,8);
   const dl=`<section class="glass"><div class="ptitle">截止及考試<span>未來 30 日</span></div>`+(dues.length?dues.map(e=>{
     const diff=Math.round((parseYmd(e.date)-parseYmd(today))/864e5),over=diff<0;
-    return `<div class="dl ${over?'overdue':''}" data-goto="${e.date}" style="--c:${e.color}" role="button" tabindex="0"><div class="cd"><b>${over?-diff:diff}</b><span>${over?'天前':diff===0?'今天':'天後'}</span></div><div class="b"><div class="ti">${esc(e.title)}</div><div class="meta">${fmtDate(e.date)}　${fmtTime(e)}${over?'　已逾期':''}</div></div><button class="chk" data-done="${e.id}" style="--c:${e.color}" aria-label="標記完成"></button></div>`}).join(''):'<div class="none">未來 30 日沒有截止事項。把行程分類設為「截止」就會顯示在這裡。</div>')+'</section>';
+    return `<div class="dl ${over?'overdue':''}" data-goto="${e.date}" style="--c:${cv(e.color)}" role="button" tabindex="0"><div class="cd"><b>${over?-diff:diff}</b><span>${over?'天前':diff===0?'今天':'天後'}</span></div><div class="b"><div class="ti">${esc(e.title)}</div><div class="meta">${fmtDate(e.date)}　${fmtTime(e)}${over?'　已逾期':''}</div></div><button class="chk" data-done="${e.id}" style="--c:${cv(e.color)}" aria-label="標記完成"></button></div>`}).join(''):'<div class="none">未來 30 日沒有截止事項。把行程分類設為「截止」就會顯示在這裡。</div>')+'</section>';
   return `<div class="stats">${ring}${habitCard(s)}${trainCard(s)}${ntStatsCard()}${bars}${cats}${dl}</div>`;
 }
 function renderSyncStatus(){
-  const el=$('#syncStatus');el.classList.toggle('err',!!syncError);
+  const el=$('#syncStatus');el.classList.toggle('err',!!syncError);el.classList.toggle('busy',!!syncing);document.body.classList.toggle('syncerr',!!syncError&&syncReady());
   if(!syncReady()){el.textContent='';return}
   if(syncing){el.textContent='同步中…';return}
   if(syncError){el.textContent='同步失敗';el.title=syncError;return}

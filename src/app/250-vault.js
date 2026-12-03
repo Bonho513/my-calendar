@@ -105,7 +105,7 @@ function vtIcBox(){return `<div class="vt-ic">${ICON_LOCK}</div>`}
 function vtRow(id,x){
   if(!x.d)return `<div class="vt-row bad" data-vtbad="${id}" role="button" tabindex="0"><span class="ic">${ICON_LOCK}</span><span class="tx"><b>無法解鎖的項目</b><span>以舊主密碼加密，點選可刪除</span></span></div>`;
   const d=x.d,isN=d.type==='note',sub=isN?(d.note||'').split('\n')[0]:(d.user||d.url||'');
-  return `<div class="vt-row" data-vtitem="${id}" role="button" tabindex="0"><span class="ic" style="--c:${vtCol(d.title)}">${isN?ICON_NOTE:esc([...(d.title||'？')][0].toUpperCase())}</span><span class="tx"><b>${esc(d.title||'未命名')}</b><span>${esc(sub)||'&nbsp;'}</span></span>${!isN&&d.pw?`<button class="vt-cp" data-vtcp="${id}">${ICON_COPY}複製密碼</button>`:''}</div>`;
+  return `<div class="vt-row" data-vtitem="${id}" role="button" tabindex="0"><span class="ic" style="--c:${cv(vtCol(d.title))}">${isN?ICON_NOTE:esc([...(d.title||'？')][0].toUpperCase())}</span><span class="tx"><b>${esc(d.title||'未命名')}</b><span>${esc(sub)||'&nbsp;'}</span></span>${!isN&&d.pw?`<button class="vt-cp" data-vtcp="${id}">${ICON_COPY}複製密碼</button>`:''}</div>`;
 }
 function vtListHTML(){
   const q=vtQ.trim().toLowerCase();

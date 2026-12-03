@@ -121,9 +121,14 @@
 ## 介面與文字慣例
 
 - 正式書面繁體中文；App 介面不用 emoji。
-- 深藍主題，常用 CSS 變數：`--ink`、`--muted`、`--faint`、`--line`、`--cyan`、`--ok`、`--danger`、`--num`；週末 `--sat`、`--sun`。
-- 區塊樣式：`.glass.sect` 卡片、`.sh` 標題列（`b`、`.cnt`、`.sd`、`.r` 按鈕）、`.chk` 圓形勾選（顏色用 `--c`）、`.sempty` 空白提示、`.donefold` 已完成摺疊、`.more-btn`。
-- 類別顏色（`CATS`）：工作 #4F7BFF、截止 #FFC94D、生活 #FF6F9C、運動 #3FE0A5、學習 #A98BFF、健康 #3FD3F0、其他 #8C97B8。
+- 簡潔版設計（2026-12-03 起）：一個主色（澳門葡式瓷磚藍），分組靠底色及間距；不用磨砂玻璃、光暈、漸層、背景花紋；大字只用於日期（`--round`，即 SF Pro Rounded）；其餘用系統字體 `--sans`（PingFang TC）。
+- 外觀：預設深色（`settings.theme` 為 `dark`／`light`／`auto`，只存本機，`src/app/325-theme.js`）。顏色 token 在 `src/styles/010-base.css`：`--bg`、`--surface`、`--surface-2`、`--ink`、`--muted`、`--faint`、`--line`、`--line-hi`、`--accent`、`--on-color`、`--ok`、`--warn`、`--danger`、`--tkt`、`--violet`、分類色 `--k0`…`--k6`。舊名 `--cyan`、`--cobalt`、`--ai`、`--glass` 指向新 token。新樣式一律用 token，不寫死色碼；半透明用 `color-mix(in srgb,var(--x) N%,transparent)`。
+- 主畫面 App 狀態列是 `black-translucent`（白字），改 meta 不會影響已加入主畫面的 App，所以預設保持深色；淺色在主畫面 App 頂部加深色窄條。
+- `src/styles/900-clean.css` 最後載入，集中覆蓋舊樣式；改介面先看這個檔。
+- 今日頁次序（`renderTodo`）：大日期標題 → 快速新增 → 進度條及下一項 → 逾期 → 今日 → 健身卡 → 清單（前 4 項）→ 明日 → 之後 → 記事（只顯示 7 日內到期優惠券及置頂）→「更多」（記事、人生規劃、備忘錄）。分組用 `grp(title,{cnt,act,cls,body})`：標題在外、內容在 `.gl` 圓角組。
+- 區塊樣式：`.chk` 圓形勾選（顏色用 `--c`）、`.sempty` 空白提示、`.donefold` 已完成摺疊、`.more-btn`、`.mrow` 設定式列。
+- 類別顏色（`CATS`）資料仍存原色碼：工作 #4F7BFF、截止 #FFC94D、生活 #FF6F9C、運動 #3FE0A5、學習 #A98BFF、健康 #3FD3F0、其他 #8C97B8；畫面一律經 `cv(色碼)` 轉成主題變數（例如 `--c:${cv(e.color)}`）。
+- 頂部只有「＋」及設定；`#syncBtn` 平時隱藏，同步失敗（`body.syncerr`）才顯示。月曆格用彩色圓點，不顯示文字。
 
 ## 本機預覽
 

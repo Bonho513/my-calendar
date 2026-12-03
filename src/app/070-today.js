@@ -15,53 +15,49 @@ function tdRow(e,o={}){
   const tm=o.showDate?`<div class="tm">${parseYmd(e.date).getDate()}日<small>${relLabel(e.date)}</small></div>`
     :e.allDay?`<div class="tm"><span class="ad">全日</span></div>`:`<div class="tm">${e.start||''}<small>${e.end||''}</small></div>`;
   const meta=[o.showDate?fmtTime(e):'',e.location,wkSummary(e)||e.notes].filter(Boolean).join('　');
-  return `<div class="td ${e.done?'done':''} ${o.now?'now':''}" data-id="${e.id}" style="--c:${e.color||COLORS[0]}" tabindex="0"><button class="chk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button>${tm}<div class="bar"></div><div class="b"><div class="ti">${esc(e.title)}</div>${meta?`<div class="meta">${esc(meta)}</div>`:''}${ntChip(ntMatches(e))}</div>${o.act||''}</div>`;
+  return `<div class="td ${e.done?'done':''} ${o.now?'now':''}" data-id="${e.id}" style="--c:${cv(e.color||COLORS[0])}" tabindex="0"><button class="chk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button>${tm}<div class="bar"></div><div class="b"><div class="ti">${esc(e.title)}</div>${meta?`<div class="meta">${esc(meta)}</div>`:''}${ntChip(ntMatches(e))}</div>${o.act||''}</div>`;
 }
 function greetHTML(){
-  const t=todayStr(),todo=eventsOn(t).filter(e=>!e.done),od=overdueList(),all=eventsOn(t);
-  const line=todo.length?`今日共有 ${todo.length} 項待辦`:all.length?'今日待辦已全部完成':'今日暫無安排';
-  const wd=parseYmd(t).getDay(),hs=holOn(t),nx=holNext(t,90);
-  let tags=hs.map(x=>`<span class="daytag ${x.type==='own'?'leave':'hol'}">${HOL_T[x.type]||'公眾假期'}：${esc(x.name)}</span>`).join('');
-  if(!hs.length&&(wd===0||wd===6))tags+=`<span class="daytag ${wd===6?'sat':'sun'}">週末</span>`;
-  if(nx)tags+=`<span class="daytag">下個假期：${md(nx.ds).replace(/ 星期.$/,'')} ${esc(nx.hs.map(x=>x.name).join('、'))}（${Math.round((parseYmd(nx.ds)-parseYmd(t))/864e5)} 天後）</span>`;
-  return `<div class="greet"><b>${greetWord()}，${line}</b><span>${md(t)}${od.length?`　另有 ${od.length} 項逾期事項`:''}</span>${tags?`<div class="tags">${tags}</div>`:''}</div>`;
+  const t=todayStr(),d=parseYmd(t),hs=holOn(t);
+  const tag=hs.length?esc(hs.map(x=>x.name).join('、')):'';
+  return `<div class="tdh"><span class="mnum">${d.getDate()}</span><span class="tdh-b"><b>星期${WK[d.getDay()]}</b><span>${d.getMonth()+1}月${tag?`　<em>${tag}</em>`:''}</span></span></div>`;
 }
+/* 今日頁分組：標題在外、內容在一個圓角組內 */
+const grp=(title,{cnt='',act='',cls='',body=''}={})=>`<section class="grp ${cls}"><div class="gh"><b>${title}</b>${cnt!==''?`<span class="cnt">${cnt}</span>`:''}${act}</div><div class="gl">${body}</div></section>`;
 function renderTodo(){
   const t=todayStr(),tm=ymd(addDays(new Date(),1)),evening=new Date().getHours()>=18;
   const today=eventsOn(t).filter(e=>!e.nt),todo=today.filter(e=>!e.done),done=today.filter(e=>e.done);
   const tmr=eventsOn(tm).filter(e=>!e.done&&!e.nt),od=overdueList(),{cur,next}=nowNext();
-  const pct=today.length?Math.round(done.length/today.length*100):0,C=2*Math.PI*48;
-  let nx;
-  if(cur)nx=`<div class="nextup"><small>進行中<span class="tag">剩餘 ${durTxt(spanOf(cur)[1]-nowMin())}</span></small><b>${esc(cur.title)}</b>　${cur.start}${cur.end?'–'+cur.end:''}</div>`;
-  else if(next)nx=`<div class="nextup"><small>下一項<span class="tag">${durTxt(toMin(next.start)-nowMin())}後開始</span></small><b>${esc(next.title)}</b>　${next.start}${next.location?'　'+esc(next.location):''}</div>`;
-  else if(todo.length)nx=`<div class="nextup"><small>今日尚餘</small><b>${todo.length} 項待辦</b></div>`;
-  else if(today.length)nx=`<div class="nextup"><small>已完成</small><b>今日待辦已全部完成</b></div>`;
-  else nx=`<div class="nextup"><small>今日</small><b>暫無安排，可於上方新增</b></div>`;
-  let h=`<div class="narrow stack-v">`;
-  h+=`<div><div class="qadd"><input id="qIn" placeholder="新增待辦事項，例如：星期五前提交報告" enterkeyhint="send" autocomplete="off"><button class="send" id="qGo" aria-label="加入"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="qhint">${aiReady()?'AI 將自動辨識日期與時間，例如「明天下午三點開會」「下星期五提交報告」':'尚未設定 AI：事項將直接加入今日。於設定填入 DeepSeek API Key 後即可自動辨識日期'}</div></div>`;
+  const pct=today.length?Math.round(done.length/today.length*100):0;
+  const nxt=cur?`<span class="nx now">進行中　<b>${esc(cur.title)}</b>　尚餘 ${durTxt(spanOf(cur)[1]-nowMin())}</span>`
+    :next?`<span class="nx">下一項　<b>${esc(next.title)}</b>　${next.start}（${durTxt(toMin(next.start)-nowMin())}後）</span>`:'';
+  const hn=holNext(t,90),hol=!holOn(t).length&&hn?`<span class="hol">下個假期：${md(hn.ds).replace(/ 星期.$/,'')} ${esc(hn.hs.map(x=>x.name).join('、'))}（${Math.round((parseYmd(hn.ds)-parseYmd(t))/864e5)} 天後）</span>`:'';
+  let h=`<div class="narrow tdpage">`;
+  h+=`<div class="qadd"><input id="qIn" placeholder="${aiReady()?'新增事項，例如：星期五前交報告':'新增今日待辦'}" enterkeyhint="send" autocomplete="off" aria-label="新增事項"><button class="send" id="qGo" aria-label="加入"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
+  h+=`<div class="tdsum"><div class="tds-t"><b>${today.length?(todo.length?`今日 ${today.length} 項，已完成 ${done.length} 項`:`今日 ${today.length} 項已全部完成`):'今日暫無安排'}</b>${od.length?`<span class="od">${od.length} 項逾期</span>`:''}</div>`+
+    (today.length?`<div class="prog" role="img" aria-label="已完成 ${pct}%"><i style="width:${pct}%"></i></div>`:'')+nxt+hol+`</div>`;
   h+=cloudCard();
-  h+=gymCard();
-  h+=`<section class="glass todaycard"><div class="ring sm"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D6BFF"/><stop offset="1" stop-color="#4FE3FF"/></linearGradient></defs><circle cx="60" cy="60" r="48" fill="none" stroke="rgba(130,160,255,.12)" stroke-width="12"/><circle cx="60" cy="60" r="48" fill="none" stroke="url(#rg2)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${pct/100*C} ${C}" style="filter:drop-shadow(0 0 6px rgba(79,227,255,.6))"/></svg><div class="rv"><b>${today.length?pct:'—'}<small>${today.length?'%':''}</small></b></div></div><div class="tc-b"><div class="big">今日進度 <em>${done.length}</em> / ${today.length}</div>${nx}</div></section>`;
+  if(od.length)h+=grp('逾期',{cnt:od.length,cls:'warn',act:`<button class="r" data-moveall="${t}">全部改至今日</button>`,body:od.map(e=>tdRow(e,{showDate:true,act:`<button class="act" data-move="${e.id}|${t}">改至今日</button>`})).join('')});
+  h+=grp('今日',{cnt:todo.length||'',act:`<button class="r" data-add="${t}">新增</button>`,body:
+    (todo.length?todo.map(e=>tdRow(e,{now:cur&&e.id===cur.id})).join(''):`<div class="sempty">${today.length?'全部完成。':'今日暫無待辦。'}</div>`)+
+    (done.length?`<details class="donefold"><summary>已完成 ${done.length} 項</summary>${done.map(e=>tdRow(e)).join('')}</details>`:'')});
+  if(remCandidates(t).length)h+=`<button class="lnk" data-remday="${t}">將今日未開始的事項加入 iPhone 提醒事項</button>`;
+  h+=gymCard(); /* 健身放在今日事項之後，不佔頁頂 */
   h+=listCard();
-  h+=noteCard();
-  h+=spaceTiles();
-  if(od.length)h+=`<section class="glass sect warn"><div class="sh"><b>逾期事項</b><span class="cnt">${od.length}</span><button class="r" data-moveall="${t}">全部改至今日</button></div>${od.map(e=>tdRow(e,{showDate:true,act:`<button class="act" data-move="${e.id}|${t}">改至今日</button>`})).join('')}</section>`;
-  h+=`<section class="glass sect"><div class="sh"><b>今日待辦</b><span class="cnt">${todo.length}</span><span class="sd">${md(t)}</span><button class="r" data-add="${t}">＋ 新增</button></div>`+
-    (todo.length?todo.map(e=>tdRow(e,{now:cur&&e.id===cur.id})).join(''):`<div class="sempty">${today.length?'今日待辦已全部完成。':'今日暫無待辦事項。'}</div>`)+
-    (done.length?`<details class="donefold"><summary>已完成 ${done.length} 項（點選展開）</summary>${done.map(e=>tdRow(e)).join('')}</details>`:'')+
-    (remCandidates(t).length?`<button class="more-btn" data-remday="${t}">${BELL}將今日未開始的事項加入 iPhone 提醒事項</button>`:'')+`</section>`;
-  h+=`<section class="glass sect tmr"><div class="sh"><b>明日待辦</b><span class="cnt">${tmr.length}</span><span class="sd">${md(tm)}</span>${evening&&tmr.length?'<span class="badge">明日預告</span>':''}<button class="r" data-add="${tm}">＋ 新增</button></div>`+
-    (tmr.length?tmr.map(e=>tdRow(e)).join(''):`<div class="sempty">明日暫無安排。</div>`)+
-    (remCandidates(tm).length?`<button class="more-btn" data-remday="${tm}">${BELL}將明日事項加入 iPhone 提醒事項</button>`:'')+`</section>`;
+  h+=grp('明日',{cnt:tmr.length||'',cls:'tmr',act:`<button class="r" data-add="${tm}">新增</button>`,body:
+    tmr.length?tmr.map(e=>tdRow(e)).join(''):`<div class="sempty">明日暫無安排。</div>`});
+  if(remCandidates(tm).length&&evening)h+=`<button class="lnk" data-remday="${tm}">將明日事項加入 iPhone 提醒事項</button>`;
   const from=ymd(addDays(new Date(),2)),to=ymd(addDays(new Date(),60));
   const fut=live().filter(e=>!e.done&&!e.nt&&e.date>=from&&e.date<=to).sort((a,b)=>(a.date+sortKey(a)).localeCompare(b.date+sortKey(b)));
-  const shown=futExpanded?fut:fut.slice(0,12);
-  h+=`<section class="glass sect"><div class="sh"><b>後續待辦</b><span class="cnt">${fut.length}</span><span class="sd">未來 60 日</span></div>`;
-  if(!fut.length)h+=`<div class="sempty">暫無後續安排。事項將於前一日自動移至「明日待辦」。</div>`;
-  let lastD='';
-  for(const e of shown){if(e.date!==lastD){lastD=e.date;const hs=holOn(e.date);h+=`<div class="dgroup ${dayCls(e.date)}"><b>${relLabel(e.date)}</b>${md(e.date)}${hs.length?`<span class="dh">${esc(hs.map(x=>x.name).join('、'))}</span>`:''}</div>`}h+=tdRow(e)}
-  if(fut.length>shown.length)h+=`<button class="more-btn" data-futmore>顯示全部 ${fut.length} 項</button>`;
-  h+=`</section></div>`;
+  if(fut.length){
+    const shown=futExpanded?fut:fut.slice(0,6);let body='',lastD='';
+    for(const e of shown){if(e.date!==lastD){lastD=e.date;const hs=holOn(e.date);body+=`<div class="dgroup ${dayCls(e.date)}"><b>${relLabel(e.date)}</b>${md(e.date)}${hs.length?`<span class="dh">${esc(hs.map(x=>x.name).join('、'))}</span>`:''}</div>`}body+=tdRow(e)}
+    if(fut.length>shown.length)body+=`<button class="more-btn" data-futmore>顯示全部 ${fut.length} 項</button>`;
+    h+=grp('之後',{cnt:fut.length,body});
+  }
+  h+=noteCard();
+  h+=spaceTiles();
+  h+=`</div>`;
   return h;
 }
 function moveTo(ids,ds){
@@ -78,7 +74,7 @@ async function quickAdd(){
     events.push({id:uid(),title:text.slice(0,60),date:todayStr(),allDay:true,start:'',end:'',location:'',notes:'',color:colorFor('',text),done:false,updatedAt:Date.now()});
     persist();scheduleSync();render();toast('已加入今日');return;
   }
-  const btn=$('#qGo');btn.disabled=true;btn.innerHTML='<span class="spin" style="margin:0;color:#061032"></span>';inp.disabled=true;
+  const btn=$('#qGo');btn.disabled=true;btn.innerHTML='<span class="spin" style="margin:0;color:var(--on-color)"></span>';inp.disabled=true;
   ctxDate=null;
   const last=await send(text);
   const y=window.scrollY;render();window.scrollTo(0,y);

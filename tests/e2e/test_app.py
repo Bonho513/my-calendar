@@ -48,7 +48,7 @@ def test_mass_remote_delete_then_restore(app, gas):
     a.page.wait_for_timeout(400)
     assert any(s['id'].startswith('d-') and s['count'] == 12 for s in a.snaps()), '應有每日自動備份'
     g.set_events([{**e, 'deleted': True, 'updatedAt': NOW_MS()} for e in seed])
-    a.page.click('#syncBtn')
+    a.page.evaluate("document.getElementById('syncBtn').click()")  # 同步掣平時隱藏（開 App 及每 2 分鐘自動同步）
     a.page.wait_for_timeout(1500)
     assert len(live(a.events())) == 0
     assert '刪除了 12 項' in a.toast()
@@ -342,4 +342,28 @@ def test_gym_manual_checkin_without_location(app, gas):
     a.page.dispatch_event('#sGymName', 'change')
     assert a.settings()['gymName'] == '公司健身室' and a.settings()['geoAuto'] is False
     assert a.page.evaluate('window.__geo') == 0, '不應讀取位置'
+    assert a.errors == []
+
+
+def test_clean_ui_today_order_and_theme(app, gas):
+    """簡潔版：今日頁先顯示今日事項，再顯示清單、明日及「更多」；外觀可切換並記住。"""
+    t = dt.date.today().isoformat()
+    gas([{'id': 'e1', 'title': '開會', 'date': t, 'allDay': True, 'start': '', 'end': '', 'color': '#4F7BFF', 'done': False, 'updatedAt': NOW_MS()}])
+    a = app()
+    a.page.click('.dock [data-v="todo"]')
+    heads = a.page.eval_on_selector_all('.tdpage .grp .gh b', 'els=>els.map(e=>e.firstChild.textContent.trim())')
+    assert heads[0] == '今日' and heads[-1] == '更多', heads
+    assert '開會' in a.page.inner_text('.tdpage .grp >> nth=0')
+    assert a.page.evaluate("(()=>{const g=document.querySelector('.tdpage .gycard'),t=document.querySelector('.tdpage .grp');return !!(t.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING)})()"), '健身卡應在今日事項之後'
+    assert a.page.is_visible('[data-lfopen]') and a.page.is_visible('[data-vtopen]')
+    assert not a.page.is_visible('#syncBtn'), '同步正常時不顯示同步掣'
+    assert a.page.evaluate('document.documentElement.dataset.theme') == 'dark'
+    a.settings_open()
+    a.page.click('[data-theme-set="light"]')
+    assert a.page.evaluate('document.documentElement.dataset.look') == 'light'
+    assert a.page.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(242, 243, 245)'
+    assert a.settings()['theme'] == 'light'
+    a.page.reload()
+    a.page.wait_for_timeout(800)
+    assert a.page.evaluate('document.documentElement.dataset.theme') == 'light'
     assert a.errors == []

@@ -4,6 +4,7 @@ const LF_HZ=[['y1','今年'],['y3','三年內'],['y5','五年內'],['life','人�
 const LF_EX=['考取專業證書','存夠一筆儲蓄','完成半馬拉松','學一種新語言','同家人去旅行'];
 const ICON_MTN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 4 6.5 2.5-4L21 20z"/><path d="M14 4v5M14 4l4 1.5L14 7"/></svg>';
 const ICON_LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>';
+const NT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>';
 const ICON_STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 const lfLeft=g=>g.due?Math.round((parseYmd(g.due)-parseYmd(todayStr()))/864e5):null;
 const ICON_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>';
@@ -21,11 +22,15 @@ function lfFeed(){
 }
 function lfRerender(){if($('#ovLife').classList.contains('show'))renderLife();if(view==='todo'){const y=window.scrollY;render();window.scrollTo(0,y)}}
 function spaceTiles(){
-  const act=lfGoals().filter(g=>g.status!=='done'),feed=lfFeed(),h=vtHead();
+  const act=lfGoals().filter(g=>g.status!=='done'),feed=lfFeed(),h=vtHead(),all=ntAll();
   const near=act.filter(g=>g.due&&g.due>=todayStr()).sort((a,b)=>a.due.localeCompare(b.due))[0],nl=near?lfLeft(near):null;
-  const ls=near&&nl<=60?(nl===0?`「${near.title}」今日到期`:`「${near.title}」尚餘 ${nl} 日`):act.length?`${act.length} 個目標進行中`:feed.length?`已記錄 ${feed.length} 項足跡`:'規劃未來，記錄成就';
-  const vs=h?`已加密　${vtRecs().length} 項`:'加密保存密碼';
-  return reviewBanner()+`<div class="tiles2"><button class="tile" data-lfopen style="--c:#A98BFF"><i>${ICON_MTN}</i><b>人生規劃</b><span>${esc(ls)}</span></button><button class="tile" data-vtopen style="--c:#4FE3FF"><i>${ICON_LOCK}</i><b>備忘錄</b><span>${esc(vs)}</span></button></div>`;
+  const ls=near&&nl<=60?(nl===0?`「${near.title}」今日到期`:`「${near.title}」尚餘 ${nl} 日`):act.length?`${act.length} 個目標進行中`:feed.length?`${feed.length} 項足跡`:'目標及足跡';
+  const cps=all.filter(n=>n.kind==='coupon'&&!n.used&&!(ntDays(n)<0)).length;
+  const row=(attr,ic,t,sub)=>`<button class="mrow" ${attr}><i>${ic}</i><b>${t}</b><span>${esc(sub)}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`;
+  return reviewBanner()+`<section class="grp more"><div class="gh"><b>更多</b></div><div class="gl">`+
+    row('data-ntopen',NT_ICON,'記事',all.length?(cps?`${cps} 張優惠券未使用`:`${all.length} 項`):'優惠券、會員號碼')+
+    row('data-lfopen',ICON_MTN,'人生規劃',ls)+
+    row('data-vtopen',ICON_LOCK,'備忘錄',h?`已加密　${vtRecs().length} 項`:'加密保存密碼')+`</div></section>`;
 }
 function lfDue(g){
   if(!g.due)return '';const d=parseYmd(g.due),act=g.status!=='done',late=act&&g.due<todayStr(),n=lfLeft(g);
@@ -34,7 +39,7 @@ function lfDue(g){
 }
 function lfGoalCard(g){
   const s=g.steps||[],dn=s.filter(x=>x.done).length,nx=s.find(x=>!x.done),p=Math.round(lfProg(g)*100);
-  return `<button class="lf-goal" data-lfgoal="${g.id}" style="--c:${lfC(g.area)}"><div class="lf-gt"><span class="lf-area"><i></i>${lfN(g.area)}</span>${lfDue(g)}</div><b>${esc(g.title)}</b>`+
+  return `<button class="lf-goal" data-lfgoal="${g.id}" style="--c:${cv(lfC(g.area))}"><div class="lf-gt"><span class="lf-area"><i></i>${lfN(g.area)}</span>${lfDue(g)}</div><b>${esc(g.title)}</b>`+
     `<div class="lf-prog"><i style="width:${p}%"></i></div><div class="lf-gs"><span>${s.length?`${dn} / ${s.length} 步`:'未加步驟'}</span>${nx?`<span class="nx">下一步：${esc(nx.t)}</span>`:''}</div></button>`;
 }
 function renderLife(){
@@ -58,7 +63,7 @@ function renderLife(){
       const fy=f.date.slice(0,4)||'未有日期';
       if(fy!==yr){if(yr)h+='</div>';yr=fy;h+=`<div class="lf-yr"><b>${fy}</b><span>${feed.filter(x=>(x.date.slice(0,4)||'未有日期')===fy).length} 項</span></div><div class="lf-yg">`}
       const d=f.date?parseYmd(f.date):null;
-      h+=`<button class="lf-ach" ${f.k==='g'?`data-lfgoal="${f.id}"`:`data-lfach="${f.id}"`} style="--c:${lfC(f.area)}"><div class="lf-dt">${d?`<b>${d.getDate()}</b><span>${d.getMonth()+1}月</span>`:'<b>—</b>'}</div>`+
+      h+=`<button class="lf-ach" ${f.k==='g'?`data-lfgoal="${f.id}"`:`data-lfach="${f.id}"`} style="--c:${cv(lfC(f.area))}"><div class="lf-dt">${d?`<b>${d.getDate()}</b><span>${d.getMonth()+1}月</span>`:'<b>—</b>'}</div>`+
         `<div class="lf-ab"><b>${esc(f.title)}</b><div class="tags"><span class="lf-area"><i></i>${lfN(f.area)}</span>${f.k==='g'?'<span class="lf-tag">目標達成</span>':''}</div>${f.note?`<p>${esc(f.note)}</p>`:''}</div></button>`;
     }
     if(yr)h+='</div>';
@@ -66,7 +71,7 @@ function renderLife(){
   $('#lfBody').innerHTML=h;
 }
 function openLife(tab){if(tab)lfTab=tab;renderLife();openOv('#ovLife')}
-function lfAreaBtns(sel,cur){$(sel).innerHTML=LF_AREAS.map(([n,c],i)=>`<button data-${sel==='#glArea'?'glarea':'acarea'}="${i}" class="${i===cur?'on':''}" style="--c:${c}"><i></i>${n}</button>`).join('')}
+function lfAreaBtns(sel,cur){$(sel).innerHTML=LF_AREAS.map(([n,c],i)=>`<button data-${sel==='#glArea'?'glarea':'acarea'}="${i}" class="${i===cur?'on':''}" style="--c:${cv(c)}"><i></i>${n}</button>`).join('')}
 function glRenderSteps(){
   $('#glSteps').innerHTML=lfSteps.map((x,i)=>{const e=stepEv(x),d=e?parseYmd(e.date):null;
     const sch=x.done?'':e?`<button class="lf-sch on" data-glsch="${i}">${d.getMonth()+1}月${d.getDate()}日</button>`:`<button class="lf-sch" data-glsch="${i}">排期</button>`;

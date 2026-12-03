@@ -15,6 +15,9 @@ const WK=['日','一','二','三','四','五','六'];
 /* 分類（澳門夜色）：工作=鈷藍、截止=議事亭金、生活=玫瑰粉、運動=青瓷綠、學習=主教山紫、健康=海港青、其他=石板灰 */
 const CATS=[['工作','#4F7BFF'],['截止','#FFC94D'],['生活','#FF6F9C'],['運動','#3FE0A5'],['學習','#A98BFF'],['健康','#3FD3F0'],['其他','#8C97B8']];
 const COLORS=CATS.map(c=>c[1]);
+/* 畫面顯示用：資料仍儲存原色碼，顯示時轉成跟隨淺色／深色主題的 CSS 變數 */
+const CV={'#FF9E5E':'var(--tkt)','#4FE3FF':'var(--accent)','#8FB4FF':'var(--accent)','#A98BFF':'var(--violet)'};COLORS.forEach((c,i)=>CV[c]=`var(--k${i})`);
+const cv=c=>CV[String(c||'').toUpperCase()]||c||'var(--k0)';
 const catIdx=color=>{const i=COLORS.indexOf(color);return i<0?6:i};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);

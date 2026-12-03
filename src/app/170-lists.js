@@ -5,7 +5,7 @@ const lsById=id=>events.find(e=>e.id===id&&!e.deleted);
 let lsCur=null,liEditing=null,liDelArmed=false,lsDelArmed=false,lsFilt=-1,liCat=-1;
 function autoCatOf(t){const k=classify(t);return k<0?6:k}
 function itCat(it){return Number.isInteger(it.cat)&&it.cat>=0&&it.cat<CATS.length?it.cat:autoCatOf(it.text)}
-const catTag=k=>`<i class="cat" style="--c:${COLORS[k]}">${CATS[k][0]}</i>`;
+const catTag=k=>`<i class="cat" style="--c:${cv(COLORS[k])}">${CATS[k][0]}</i>`;
 const lsActive=()=>{const L=lsLists();return L.find(l=>l.id===settings.activeList)||L[0]||null};
 const lsRerender=()=>{const y=window.scrollY;render();window.scrollTo(0,y);if($('#ovList').classList.contains('show'))renderListSheet()};
 function lsCtx(){return lsLists().map(l=>({list:l.name,items:lsItems(l.id).filter(x=>!x.done).slice(0,40).map(x=>({id:x.id,text:x.text}))})).filter(x=>x.items.length)}
@@ -67,31 +67,23 @@ function listReconcile(){
 }
 function lsRow(x,manage){
   const k=itCat(x);
-  return `<div class="lsrow ${x.done?'done':''}" style="--c:${COLORS[k]}"><button class="chk ${x.done?'on':''}" data-lsdone="${x.id}" aria-label="${x.done?'標記未完成':'標記完成'}"></button><div class="lb" data-lsitem="${x.id}"><span>${esc(x.text)}</span>${catTag(k)}${x.done?'':ntChip(ntMatchText(x.text))}${x.due?`<em class="due ${!x.done&&x.due<todayStr()?'late':''}">${relLabel(x.due)}</em>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</div>`+
+  return `<div class="lsrow ${x.done?'done':''}" style="--c:${cv(COLORS[k])}"><button class="chk ${x.done?'on':''}" data-lsdone="${x.id}" aria-label="${x.done?'標記未完成':'標記完成'}"></button><div class="lb" data-lsitem="${x.id}"><span>${esc(x.text)}</span>${catTag(k)}${x.done?'':ntChip(ntMatchText(x.text))}${x.due?`<em class="due ${!x.done&&x.due<todayStr()?'late':''}">${relLabel(x.due)}</em>`:''}${x.note?`<small>${esc(x.note)}</small>`:''}</div>`+
     (manage&&!x.done&&lsFilt<0?`<div class="ls-mv"><button data-lsmv="${x.id}|-1" aria-label="上移"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><button data-lsmv="${x.id}|1" aria-label="下移"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>`:'')+`</div>`;
 }
 function catCounts(list){const c=CATS.map(()=>0);for(const x of list)c[itCat(x)]++;return c}
 function listCard(){
   const l=lsActive();
-  if(!l)return `<section class="glass sect lscard"><div class="sh"><b>清單</b><button class="r" data-lsnew>＋ 建立清單</button></div><div class="sempty">把未做的事列成清單，逐項完成。可以一次貼上多行，並會自動分類。</div></section>`;
+  if(!l)return grp('清單',{act:'<button class="r" data-lsnew>建立清單</button>',cls:'lscard',body:'<div class="sempty">把未做的事列成清單，逐項完成。</div>'});
   const its=lsItems(l.id),todo=its.filter(x=>!x.done),dn=its.length-todo.length,L=lsLists();
-  let h=`<section class="glass sect lscard"><div class="sh"><b>清單</b><span class="cnt">${todo.length}</span><span class="sd">${esc(l.name)}</span><button class="r" data-lsopen="${l.id}">管理</button></div>`;
-  if(L.length>1)h+=`<div class="ls-chips">${L.map(x=>`<button class="${x.id===l.id?'on':''}" data-lssw="${x.id}">${esc(x.name)}<em>${lsItems(x.id).filter(i=>!i.done).length}</em></button>`).join('')}</div>`;
-  if(its.length){
-    const dc=catCounts(its.filter(x=>x.done));
-    h+=`<div class="ls-prog" role="img" aria-label="已完成 ${dn} / ${its.length} 項">${dc.map((n,k)=>n?`<i style="width:${(n/its.length*100).toFixed(2)}%;--c:${COLORS[k]}"></i>`:'').join('')}</div><div class="ls-pt">已完成 ${dn} / ${its.length} 項</div>`;
-    const cc=catCounts(todo);
-    if(cc.filter(Boolean).length>1)h+=`<div class="ls-cats">${cc.map((n,k)=>n?`<button data-lscat="${k}" data-lsl="${l.id}" style="--c:${COLORS[k]}"><i></i>${CATS[k][0]}<em>${n}</em></button>`:'').join('')}</div>`;
-  }
-  if(!its.length)h+=`<div class="sempty">清單暫無事項。點選「管理」加入。</div>`;
-  else if(!todo.length)h+=`<div class="ls-alldone">清單已全部完成。</div>`;
+  let body='';
+  if(!its.length)body=`<div class="sempty">清單暫無事項。</div>`;
+  else if(!todo.length)body=`<div class="sempty">清單已全部完成。</div>`;
   else{
-    const[f,...rest]=todo,k=itCat(f);
-    h+=`<div class="ls-next" style="--c:${COLORS[k]}"><button class="chk" data-lsdone="${f.id}" aria-label="完成「${esc(f.text)}」"></button><div class="lb" data-lsitem="${f.id}"><small>下一項</small><b>${esc(f.text)}</b><div class="nm">${catTag(k)}${ntChip(ntMatchText(f.text))}${f.due?`<span class="due ${f.due<todayStr()?'late':''}">${relLabel(f.due)}</span>`:''}</div></div>${rest.length?`<button class="ls-skip" data-lsskip="${f.id}">稍後</button>`:''}</div>`;
-    h+=rest.slice(0,3).map(x=>lsRow(x)).join('');
-    if(rest.length>3)h+=`<button class="more-btn" data-lsopen="${l.id}">查看其餘 ${rest.length-3} 項</button>`;
+    body=todo.slice(0,4).map(x=>lsRow(x)).join('');
+    if(todo.length>4)body+=`<button class="more-btn" data-lsopen="${l.id}">其餘 ${todo.length-4} 項</button>`;
   }
-  return h+`</section>`;
+  const sw=L.length>1?`<div class="ls-chips">${L.map(x=>`<button class="${x.id===l.id?'on':''}" data-lssw="${x.id}">${esc(x.name)}</button>`).join('')}</div>`:'';
+  return grp(`清單<span class="gsub">${esc(l.name)}${its.length?`　${dn}／${its.length}`:''}</span>`,{cls:'lscard',act:`<button class="r" data-lsopen="${l.id}">管理</button>`,body:sw+body});
 }
 function openList(id,filt=-1){lsCur=id||(lsActive()&&lsActive().id);lsFilt=filt;lsDelArmed=false;$('#lsDel').textContent='刪除清單';$('#lsBulk').value='';renderListSheet();openOv('#ovList')}
 function renderListSheet(){
@@ -101,7 +93,7 @@ function renderListSheet(){
   if(document.activeElement!==$('#lsName'))$('#lsName').value=l.name;
   const its=lsItems(l.id),todo=its.filter(x=>!x.done),dn=its.filter(x=>x.done),cc=catCounts(todo);
   if(lsFilt>=0&&!cc[lsFilt])lsFilt=-1;
-  $('#lsFilter').innerHTML=cc.filter(Boolean).length>1?`<button class="${lsFilt<0?'on':''}" data-lsf="-1" style="--c:#4FE3FF"><i></i>全部<em>${todo.length}</em></button>`+cc.map((n,k)=>n?`<button class="${lsFilt===k?'on':''}" data-lsf="${k}" style="--c:${COLORS[k]}"><i></i>${CATS[k][0]}<em>${n}</em></button>`:'').join(''):'';
+  $('#lsFilter').innerHTML=cc.filter(Boolean).length>1?`<button class="${lsFilt<0?'on':''}" data-lsf="-1" style="--c:${cv('#4FE3FF')}"><i></i>全部<em>${todo.length}</em></button>`+cc.map((n,k)=>n?`<button class="${lsFilt===k?'on':''}" data-lsf="${k}" style="--c:${cv(COLORS[k])}"><i></i>${CATS[k][0]}<em>${n}</em></button>`:'').join(''):'';
   const shown=lsFilt<0?todo:todo.filter(x=>itCat(x)===lsFilt);
   $('#lsItems').innerHTML=(shown.length?shown.map(x=>lsRow(x,true)).join(''):'<div class="sempty">暫無未完成事項。</div>')+
     (dn.length&&lsFilt<0?`<details class="donefold"><summary>已完成 ${dn.length} 項</summary>${dn.map(x=>lsRow(x,true)).join('')}<button class="more-btn" data-lsclear="${l.id}">清除已完成事項</button></details>`:'');
@@ -123,7 +115,7 @@ $('#lsDel').onclick=()=>{
   const now=Date.now();l.deleted=true;l.updatedAt=now;for(const x of events.filter(e=>e.cfg==='li'&&e.list===l.id&&!e.deleted)){x.deleted=true;x.updatedAt=now}
   persist();scheduleSync();lsCur=null;settings.activeList='';saveSettings();closeOv($('#ovList'));lsRerender();toast('已刪除清單');
 };
-$('#liCats').innerHTML=`<button data-lc="-1" style="--c:#4FE3FF"><i></i>自動</button>`+CATS.map(([n,c],i)=>`<button data-lc="${i}" style="--c:${c}"><i></i>${n}</button>`).join('');
+$('#liCats').innerHTML=`<button data-lc="-1" style="--c:${cv('#4FE3FF')}"><i></i>自動</button>`+CATS.map(([n,c],i)=>`<button data-lc="${i}" style="--c:${cv(c)}"><i></i>${n}</button>`).join('');
 function paintLiCats(){
   const it=liEditing,txt=$('#liText').value.trim();
   const k=liCat>=0?liCat:(it&&it.catSrc==='ai'&&txt===it.text?itCat(it):autoCatOf(txt));

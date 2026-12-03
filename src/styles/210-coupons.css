@@ -1,26 +1,26 @@
 /* ---------- 優惠券全 App ---------- */
-.chip.tkt{border-left:2px dashed #FF9E5E;background:rgba(255,158,94,.16);color:#FFD9BF}
-.adchip.tkt{border:1px dashed rgba(255,158,94,.6);background:rgba(255,158,94,.12)}
-.ev.ntev{background:linear-gradient(90deg,rgba(255,158,94,.09),transparent 70%)}
-.ev.ntev .bar,.td.ntev .bar{background:repeating-linear-gradient(180deg,#FF9E5E 0 5px,transparent 5px 9px)}
-.ad.tkt{color:#FF9E5E;border-color:rgba(255,158,94,.45);background:rgba(255,158,94,.1)}
-.ntv{font-style:normal;font-size:12px;font-weight:700;margin-left:8px;padding:1px 8px;border-radius:999px;color:#3A1600;background:linear-gradient(150deg,#FFC94D,#FF8A5B);vertical-align:2px;white-space:nowrap}
+.chip.tkt{border-left:2px dashed var(--tkt);background:color-mix(in srgb,var(--tkt) 16%,transparent);color:var(--tkt)}
+.adchip.tkt{border:1px dashed color-mix(in srgb,var(--tkt) 60%,transparent);background:color-mix(in srgb,var(--tkt) 12%,transparent)}
+.ev.ntev{background:linear-gradient(90deg,color-mix(in srgb,var(--tkt) 9%,transparent),transparent 70%)}
+.ev.ntev .bar,.td.ntev .bar{background:repeating-linear-gradient(180deg,var(--tkt) 0 5px,transparent 5px 9px)}
+.ad.tkt{color:var(--tkt);border-color:color-mix(in srgb,var(--tkt) 45%,transparent);background:color-mix(in srgb,var(--tkt) 10%,transparent)}
+.ntv{font-style:normal;font-size:12px;font-weight:700;margin-left:8px;padding:1px 8px;border-radius:999px;color:var(--on-color);background:linear-gradient(150deg,var(--warn),var(--tkt));vertical-align:2px;white-space:nowrap}
 .ntsub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
-.ntcode{display:inline-flex;align-items:center;gap:5px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:2px 8px;border-radius:8px;border:1px dashed rgba(255,201,77,.55);color:#FFE3A3}
+.ntcode{display:inline-flex;align-items:center;gap:5px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:2px 8px;border-radius:8px;border:1px dashed color-mix(in srgb,var(--warn) 55%,transparent);color:var(--warn)}
 .ntcode svg{width:12px;height:12px}
-.ntchip{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:11.5px;font-weight:600;padding:2px 9px 2px 7px;border-radius:999px;color:#FFB78A;background:rgba(255,158,94,.12);border:1px dashed rgba(255,158,94,.5);white-space:nowrap}
+.ntchip{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:11.5px;font-weight:600;padding:2px 9px 2px 7px;border-radius:999px;color:var(--tkt);background:color-mix(in srgb,var(--tkt) 12%,transparent);border:1px dashed color-mix(in srgb,var(--tkt) 50%,transparent);white-space:nowrap}
 .ntchip svg{width:13px;height:13px}
 .lsrow .lb .ntchip,.ls-next .nm .ntchip{margin-top:0}
 .fcoup:empty{display:none}
 .fcoup{display:flex;flex-direction:column;gap:8px;margin:-4px 0 14px}
-.fcoup-h{display:flex;align-items:center;gap:6px;font-size:13px;color:#FF9E5E}
+.fcoup-h{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--tkt)}
 .fcoup-h svg{width:15px;height:15px}
 .ntstat{cursor:pointer}
 .nts-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
-.nts-g div{padding:10px 4px;border-radius:14px;background:rgba(255,158,94,.07);border:1px solid rgba(255,158,94,.18);text-align:center}
+.nts-g div{padding:10px 4px;border-radius:14px;background:color-mix(in srgb,var(--tkt) 7%,transparent);border:1px solid color-mix(in srgb,var(--tkt) 18%,transparent);text-align:center}
 .nts-g b{display:block;font-family:var(--num);font-size:19px;line-height:1.3}
 .nts-g span{font-size:11px;color:var(--muted)}
-.nts-g .hot b{color:#FF9E5E}
+.nts-g .hot b{color:var(--tkt)}
 .nts-s{margin:10px 2px 0;font-size:13px;color:var(--muted);line-height:1.6}
 .nts-s:empty{display:none}
 

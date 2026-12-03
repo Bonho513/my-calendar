@@ -52,15 +52,11 @@ function ntCard(n){
   return `<div class="ntn" data-ntitem="${n.id}"><div class="ntn-t">${n.pin?NT_PIN:''}${esc(n.title||'記事')}</div>${n.body?`<div class="ntn-d">${esc(n.body)}</div>`:''}<div class="ntn-m">更新於 ${mdShort(ymd(new Date(n.updatedAt>1e6?n.updatedAt:Date.now())))}</div></div>`;
 }
 function noteCard(){
+  /* 今日頁只顯示 7 日內到期的優惠券及置頂記事；其餘在「更多」 */
   const all=ntAll(),cps=all.filter(n=>n.kind==='coupon'&&!n.used&&!(ntDays(n)<0)),soon=cps.filter(n=>n.exp&&ntDays(n)<=7).sort(ntByExp),pins=all.filter(n=>n.kind==='note'&&n.pin);
-  const quick='<div class="nt-quick"><button data-ntnew="coupon">＋ 優惠券</button><button data-ntnew="note">＋ 記事</button></div>';
-  const head=`<div class="sh"><b>記事</b>${all.length?`<span class="cnt">${all.length}</span>`:''}${cps.length?`<span class="sd">優惠券 ${cps.length} 張未使用</span>`:''}${all.length?'<button class="r" data-ntopen>全部</button>':''}</div>`;
-  if(!all.length)return `<section class="glass sect ntcard">${head}<div class="sempty">記下優惠券、會員號碼或任何想保存的資料。優惠券的到期日會顯示在今日頁及日曆。</div>${quick}</section>`;
   const show=[...soon.slice(0,3),...pins.slice(0,2)];
-  let h=`<section class="glass sect ntcard">${head}`;
-  if(show.length)h+=`<div class="nt-items">${show.map(ntCard).join('')}</div>`;
-  else{const nx=cps.filter(n=>n.exp).sort(ntByExp)[0];h+=`<div class="nt-line">${cps.length?`共 ${cps.length} 張優惠券未使用${nx?`，最近一張於 ${mdShort(nx.exp)} 到期`:''}。`:`共 ${all.length} 項記事。`}</div>`}
-  return h+quick+'</section>';
+  if(!show.length)return '';
+  return `<section class="grp ntcard"><div class="gh"><b>記事</b><span class="cnt">${show.length}</span><button class="r" data-ntopen>全部</button></div><div class="nt-items">${show.map(ntCard).join('')}</div></section>`;
 }
 function ntBriefLine(a=0,b=3){
   const s=ntAll().filter(n=>n.kind==='coupon'&&!n.used&&n.exp).map(n=>[n,ntDays(n)]).filter(([,d])=>d>=a&&d<=b).sort((a,b)=>a[1]-b[1]);
@@ -74,7 +70,7 @@ function renderNotes(){
   const arch=n=>n.kind==='coupon'&&(n.used||ntDays(n)<0);
   const act=all.filter(n=>!arch(n)),cp=act.filter(n=>n.kind==='coupon').sort(ntByExp),nt=act.filter(n=>n.kind==='note').sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.updatedAt||0)-(a.updatedAt||0)),ar=all.filter(arch).sort((a,b)=>(b.usedAt||0)-(a.usedAt||0)||ntByExp(b,a));
   const F=[['all','全部',act.length,'#4FE3FF'],['coupon','優惠券',cp.length,'#FF9E5E'],['note','記事',nt.length,'#A98BFF'],['arch','已使用及過期',ar.length,'#8C97B8']];
-  $('#ntFilter').innerHTML=F.map(([k,l,n,c])=>`<button class="${ntFilt===k?'on':''}" data-ntf="${k}" style="--c:${c}"><i></i>${l}<em>${n}</em></button>`).join('');
+  $('#ntFilter').innerHTML=F.map(([k,l,n,c])=>`<button class="${ntFilt===k?'on':''}" data-ntf="${k}" style="--c:${cv(c)}"><i></i>${l}<em>${n}</em></button>`).join('');
   let h='';
   if(ntFilt==='all'){if(cp.length)h+='<div class="nt-sec">優惠券</div>'+cp.map(ntCard).join('');if(nt.length)h+='<div class="nt-sec">記事</div>'+nt.map(ntCard).join('')}
   else h=(ntFilt==='coupon'?cp:ntFilt==='note'?nt:ar).map(ntCard).join('');

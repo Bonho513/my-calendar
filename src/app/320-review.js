@@ -16,7 +16,7 @@ function renderReview(){
   const w=rvWeek,s=reviewStats(events,w,Date.now(),CATS),rec=rvRec(w),cur=startOfWeekStr(),nxt=ymd(addDays(parseYmd(w),7));
   let h=`<div class="rv-nav"><button data-rvweek="${ymd(addDays(parseYmd(w),-7))}" aria-label="上一週">‹</button><b>${rvRange(w)}${w===cur?'<em>本週</em>':''}</b><button data-rvweek="${nxt}" aria-label="下一週" ${nxt>cur?'disabled':''}>›</button></div>`;
   h+=`<div class="rv-tiles">${rvStatTile(`${s.ev.done}<small>/${s.ev.total}</small>`,'完成行程')}${rvStatTile(fmtH(s.ev.hours)+'<small>小時</small>','已排時間')}${rvStatTile(s.sport+'<small>次</small>','運動')}${rvStatTile(s.lists+'<small>項</small>','完成清單')}</div>`;
-  if(s.ev.byCat.length)h+=`<div class="rv-cats">${s.ev.byCat.map(([k,v])=>`<span style="--c:${(CATS.find(c=>c[0]===k)||CATS[6])[1]}"><i></i>${k} ${fmtH(v)} 小時</span>`).join('')}</div>`;
+  if(s.ev.byCat.length)h+=`<div class="rv-cats">${s.ev.byCat.map(([k,v])=>`<span style="--c:${cv((CATS.find(c=>c[0]===k)||CATS[6])[1])}"><i></i>${k} ${fmtH(v)} 小時</span>`).join('')}</div>`;
   const wins=[...s.life.goalsDone.map(t=>`<li><span class="tg ok">目標達成</span>${esc(t)}</li>`),...s.life.achs.map(t=>`<li><span class="tg">成就</span>${esc(t)}</li>`),...s.life.steps.map(x=>`<li><span class="tg">步驟</span>${esc(x.step)}<small>${esc(x.goal)}</small></li>`)];
   if(s.coupons.used)wins.push(`<li><span class="tg">優惠券</span>用了 ${s.coupons.used} 張</li>`);
   h+=rvList('本週成果',wins);

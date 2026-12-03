@@ -1,22 +1,42 @@
+/* 介面配色：預設深色（主畫面 App 狀態列為白字）；設定頁可轉淺色或跟隨 iPhone。主色取自澳門葡式瓷磚藍。 */
 :root{
-  --void:#060A1C; --deep:#0A1130; --glass:rgba(20,30,70,.52); --glass-hi:rgba(34,48,104,.6);
-  --line:rgba(130,160,255,.14); --line-hi:rgba(130,170,255,.3);
-  --ink:#EAF0FF; --muted:#8B96C2; --faint:#56628F;
-  --cobalt:#3D6BFF; --cyan:#4FE3FF; --violet:#A98BFF; --danger:#FF5C7A; --ok:#3FE0A5;
-  --ai:linear-gradient(125deg,#3D6BFF 0%,#4FE3FF 100%);
-  --num:"Sora","Noto Sans TC",system-ui,sans-serif;
-  --sans:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;
-  --tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%234FE3FF' stroke-width='1'%3E%3Ccircle cx='0' cy='0' r='18'/%3E%3Ccircle cx='72' cy='0' r='18'/%3E%3Ccircle cx='0' cy='72' r='18'/%3E%3Ccircle cx='72' cy='72' r='18'/%3E%3Ccircle cx='0' cy='0' r='11'/%3E%3Ccircle cx='72' cy='0' r='11'/%3E%3Ccircle cx='0' cy='72' r='11'/%3E%3Ccircle cx='72' cy='72' r='11'/%3E%3Cpath d='M36 16C44 26 44 46 36 56C28 46 28 26 36 16Z'/%3E%3Cpath d='M16 36C26 28 46 28 56 36C46 44 26 44 16 36Z'/%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3Cpath d='M36 0V7M36 65V72M0 36H7M65 36H72'/%3E%3C/g%3E%3C/svg%3E");
+  --bg:#000000; --surface:#141518; --surface-2:#1F2125; --ink:#F2F3F5; --muted:#9299A4; --faint:#5C626C;
+  --line:#25272B; --line-hi:#363940; --accent:#82A7FF; --on-color:#0A0C10; --bar:rgba(20,21,24,.82);
+  --ok:#47CF90; --warn:#EFBD4B; --danger:#FF6B7E; --tkt:#FF9A5C; --violet:#B29CFF;
+  --k0:#82A7FF; --k1:#EFBD4B; --k2:#F58BB5; --k3:#47CF90; --k4:#B29CFF; --k5:#58CCE6; --k6:#9AA1AC;
+  --shadow:none; color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#F2F3F5; --surface:#FFFFFF; --surface-2:#E9EBEF; --ink:#15181D; --muted:#5D646F; --faint:#98A0AA;
+  --line:#E2E5EA; --line-hi:#CBD0D8; --accent:#1F4FA8; --on-color:#FFFFFF; --bar:rgba(255,255,255,.86);
+  --ok:#13804F; --warn:#A06700; --danger:#C62F43; --tkt:#BF5418; --violet:#6A4FC6;
+  --k0:#2B5BD0; --k1:#A06700; --k2:#C2386F; --k3:#13804F; --k4:#6A4FC6; --k5:#0B7E98; --k6:#69717E;
+  --shadow:0 1px 2px rgba(16,24,40,.05); color-scheme:light;
+}
+@media (prefers-color-scheme:light){:root[data-theme=auto]{
+  --bg:#F2F3F5; --surface:#FFFFFF; --surface-2:#E9EBEF; --ink:#15181D; --muted:#5D646F; --faint:#98A0AA;
+  --line:#E2E5EA; --line-hi:#CBD0D8; --accent:#1F4FA8; --on-color:#FFFFFF; --bar:rgba(255,255,255,.86);
+  --ok:#13804F; --warn:#A06700; --danger:#C62F43; --tkt:#BF5418; --violet:#6A4FC6;
+  --k0:#2B5BD0; --k1:#A06700; --k2:#C2386F; --k3:#13804F; --k4:#6A4FC6; --k5:#0B7E98; --k6:#69717E;
+  --shadow:0 1px 2px rgba(16,24,40,.05); color-scheme:light;
+}}
+:root{
+  /* 舊名稱沿用，指向新配色 */
+  --void:var(--bg); --deep:var(--surface); --glass:var(--surface); --glass-hi:var(--surface-2);
+  --cobalt:var(--accent); --cyan:var(--accent); --ai:var(--accent);
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif;
+  --num:var(--sans); --round:ui-rounded,"SF Pro Rounded",var(--sans);
+  --tile:none;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;background:var(--void);color:var(--ink);font-family:var(--sans);font-size:15px;-webkit-font-smoothing:antialiased}
-body{overscroll-behavior-y:none;background-image:radial-gradient(rgba(130,160,255,.07) 1px,transparent 1.2px);background-size:22px 22px;background-attachment:fixed}
+html,body{margin:0;min-height:100%;background:var(--void);color:var(--ink);font-family:var(--sans);font-size:15px;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body{overscroll-behavior-y:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
-input:focus,textarea:focus,select:focus{border-color:rgba(79,227,255,.6);box-shadow:0 0 0 4px rgba(79,227,255,.1)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface-2);border:1px solid transparent;border-radius:12px;padding:12px 14px;width:100%;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);background:var(--surface)}
 input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
-select option{background:var(--deep)}
+select option{background:var(--surface)}
 ::placeholder{color:var(--faint)}
 textarea{resize:none}
 svg{display:block}

@@ -1,14 +1,14 @@
 /* ---------- 雲端及換機 ---------- */
-.cloudcard{padding:14px 16px;border-color:rgba(255,201,77,.35);background:linear-gradient(120deg,rgba(255,201,77,.1),rgba(20,30,70,.52) 60%)}
+.cloudcard{padding:14px 16px;border-color:color-mix(in srgb,var(--warn) 35%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--warn) 10%,transparent),color-mix(in srgb,var(--surface) 52%,transparent) 60%)}
 .cloudcard .cc-t{display:flex;align-items:center;gap:12px}
-.cloudcard .cc-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;color:#FFC94D;background:rgba(255,201,77,.12);border:1px solid rgba(255,201,77,.3)}
+.cloudcard .cc-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
 .cloudcard .cc-ic svg{width:22px;height:22px}
 .cloudcard b{display:block;font-size:15.5px}
 .cloudcard span{display:block;font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5}
 .cloudcard .cc-a{display:flex;gap:8px;margin-top:12px}
-.cloudcard .cc-a button{flex:1;padding:10px;border-radius:12px;font-size:13.5px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
-.cloudcard .cc-a button.pri{background:#FFC94D;color:#2A1A00;border-color:transparent;font-weight:700}
-.swbox{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(255,201,77,.4)}
+.cloudcard .cc-a button{flex:1;padding:10px;border-radius:12px;font-size:13.5px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.cloudcard .cc-a button.pri{background:var(--warn);color:var(--on-color);border-color:transparent;font-weight:700}
+.swbox{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--warn) 40%,transparent)}
 .swbox h5{margin:0 0 8px;font-size:14px}
 .swbox .actions{margin:0}
 .swbox .hint{margin:8px 0 0}
