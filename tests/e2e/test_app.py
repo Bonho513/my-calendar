@@ -357,6 +357,8 @@ def test_clean_ui_today_order_and_theme(app, gas):
     assert a.page.evaluate("(()=>{const g=document.querySelector('.tdpage .gycard'),t=document.querySelector('.tdpage .grp');return !!(t.compareDocumentPosition(g)&Node.DOCUMENT_POSITION_FOLLOWING)})()"), '健身卡應在今日事項之後'
     assert a.page.is_visible('[data-lfopen]') and a.page.is_visible('[data-vtopen]')
     assert not a.page.is_visible('#syncBtn'), '同步正常時不顯示同步掣'
+    assert a.page.evaluate("getComputedStyle(document.querySelector('.td')).touchAction") == 'manipulation', '雙擊不應放大，兩指仍可縮放'
+    assert 'user-scalable=no' not in a.page.get_attribute('meta[name=viewport]', 'content')
     assert a.page.evaluate('document.documentElement.dataset.theme') == 'dark'
     a.settings_open()
     a.page.click('[data-theme-set="light"]')

@@ -128,6 +128,8 @@
 - 今日頁次序（`renderTodo`）：大日期標題 → 快速新增 → 進度條及下一項 → 逾期 → 今日 → 健身卡 → 清單（前 4 項）→ 明日 → 之後 → 記事（只顯示 7 日內到期優惠券及置頂）→「更多」（記事、人生規劃、備忘錄）。分組用 `grp(title,{cnt,act,cls,body})`：標題在外、內容在 `.gl` 圓角組。
 - 區塊樣式：`.chk` 圓形勾選（顏色用 `--c`）、`.sempty` 空白提示、`.donefold` 已完成摺疊、`.more-btn`、`.mrow` 設定式列。
 - 類別顏色（`CATS`）資料仍存原色碼：工作 #4F7BFF、截止 #FFC94D、生活 #FF6F9C、運動 #3FE0A5、學習 #A98BFF、健康 #3FD3F0、其他 #8C97B8；畫面一律經 `cv(色碼)` 轉成主題變數（例如 `--c:${cv(e.color)}`）。
+- 密度（2026-12-03 用戶要求「唔好似老人家版本」）：內文 14px、列標題 15px、分組標題 15px、大日期 38px、列上下 padding 9px；輸入框保持 16px（低於 16px 時 iPhone 聚焦會自動放大）。
+- 縮放：`*{touch-action:manipulation}`——雙擊不放大，兩指拉闊仍可放大；viewport 不可加 `user-scalable=no` 或 `maximum-scale`。
 - 頂部只有「＋」及設定；`#syncBtn` 平時隱藏，同步失敗（`body.syncerr`）才顯示。月曆格用彩色圓點，不顯示文字。
 
 ## 本機預覽

@@ -2,7 +2,7 @@
   "name": "my-calendar",
   "private": true,
   "type": "module",
-  "appVersion": "2026.12.03-1",
+  "appVersion": "2026.12.03-2",
   "description": "我的日曆：iPhone 主畫面網頁 App（AI 輸入、Google Drive 同步、小工具）",
   "scripts": {
     "build": "node scripts/build.mjs",
