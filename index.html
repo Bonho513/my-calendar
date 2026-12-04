@@ -1033,6 +1033,71 @@ body.typing.ai .dock{display:none}
 .lf-step .lf-sch{flex:none;font-size:12px;padding:3px 9px;border-radius:9px;color:var(--cyan);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .lf-step .lf-sch.on{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent);background:color-mix(in srgb,var(--ok) 8%,transparent)}
 @media (max-width:360px){.rv-tiles{grid-template-columns:repeat(2,1fr)}}
+/* ---------- 重複事項、上課時間表、搜尋、Siri ---------- */
+.wdays{display:flex;gap:5px;flex-wrap:wrap}
+.wdays button{width:36px;height:34px;border-radius:9px;background:var(--surface-2);color:var(--muted);font-size:14px;font-weight:500}
+.wdays button.on{background:var(--accent);color:var(--on-color);font-weight:600}
+.rep-more{display:grid;gap:12px;margin-top:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.rep-more .field{margin:0}
+.rep-info{margin:8px 0 0;color:var(--accent)}
+.sr-ask-b{display:grid;gap:10px}
+.sr-ask-b .btn{width:100%}
+
+/* 上課：沒有勾選，以小方點標示 */
+.chk.ttmk{border:0;width:21px;height:21px;display:grid;place-items:center;background:none}
+.chk.ttmk::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+.ev.tt .chk,.blk.tt .bchk{display:none}
+.td.tt.past .ti,.td.tt.past .tm{color:var(--muted)}
+.td.tt.now{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tds-t .cls{font-size:12.5px;color:var(--muted)}
+.tdsum .nx.tt b{color:var(--ink)}
+.tdsum .nx.tt.now b{color:var(--accent)}
+.ttsum{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;text-align:left;font-size:14px;color:var(--muted);--c:var(--k0)}
+.ttsum+.td{border-top:1px solid var(--line)}
+
+/* 上課時間表 */
+.tt-term{margin-bottom:4px}
+.tt-termsave{display:block;margin:0 0 16px;padding:2px 0;font-size:13px;color:var(--accent)}
+.tt-list{display:grid;gap:14px;margin-bottom:14px}
+.tt-day>b{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:0 2px 6px}
+.tt-slot{display:flex;gap:12px;align-items:center;width:100%;padding:9px 12px;text-align:left;background:var(--surface-2);border-radius:10px}
+.tt-slot+.tt-slot{margin-top:4px}
+.tt-slot .tm{width:44px;flex:none;font-size:13px;font-weight:500;line-height:1.25}
+.tt-slot .tm small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.tt-slot .b{display:flex;flex-direction:column;min-width:0}
+.tt-slot .ti{font-size:15px}
+.tt-slot .meta{font-size:12px;color:var(--muted)}
+.tt-form{margin-top:6px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tt-form h4{margin-top:0}
+
+/* 搜尋 */
+#ovSearch .sheet{min-height:72vh}
+.sq-wrap{position:relative;margin-bottom:12px}
+.sq-wrap svg{position:absolute;left:12px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.sq-wrap input{padding-left:38px}
+.sres{display:grid;gap:18px}
+.sres-g>b{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:0 4px 6px}
+.sres-l{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:12px;overflow:hidden}
+.sr-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;text-align:left;border-top:1px solid var(--line)}
+.sres-l>.sr-item:first-child{border-top:0}
+.sr-item i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,var(--accent))}
+.sr-item .b{flex:1;min-width:0;display:flex;flex-direction:column}
+.sr-item .ti{font-size:15px;line-height:1.3;word-break:break-word}
+.sr-item .meta{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-item .when{flex:none;font-size:12px;color:var(--muted);text-align:right}
+.sr-item .when.past{color:var(--faint)}
+.sr-item mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.sres-empty{padding:28px 8px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6}
+.sr-more{display:block;width:100%;padding:9px;font-size:13px;color:var(--accent);border-top:1px solid var(--line)}
+
+/* Siri */
+.siri-steps{margin:0;padding-left:20px;display:grid;gap:10px;font-size:14px;line-height:1.55}
+.siri-steps b{font-weight:600}
+.siri-steps code{font-family:inherit;padding:1px 6px;border-radius:5px;background:var(--surface-2);font-size:13px}
+.siri-copy{display:flex;gap:8px;margin:12px 0 18px}
+.siri-copy .btn{flex:1}
+.siri-st{font-size:13px;color:var(--muted);margin:0 0 10px}
+.siri-st.ok{color:var(--ok)}
 /* ---------- 簡潔版介面（最後載入，覆蓋前面的樣式） ----------
    原則：一個主色（瓷磚藍）；分組靠底色及間距，不靠邊框、光暈或漸層；
    今日頁先看到今日要做的事；大字只用在日期。 */
@@ -1321,6 +1386,7 @@ body.ai main{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
     <div class="mtitle" id="mtitle"></div>
     <span class="sync" id="syncStatus" role="status"></span>
     <button class="hbtn" id="syncBtn" aria-label="同步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16M20 20v-4h-4"/></svg></button>
+    <button class="hbtn" id="searchBtn" aria-label="搜尋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
     <button class="hbtn add" id="addBtn" aria-label="新增行程"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="hbtn" id="openSettings" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   </div>
@@ -1368,6 +1434,14 @@ body.ai main{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
   <div class="row field" id="timeRow">
     <div><label for="fStart">開始</label><input id="fStart" type="time"></div>
     <div><label for="fEnd">結束</label><input id="fEnd" type="time"></div>
+  </div>
+  <div class="field" id="repRow"><label for="fRep">重複</label><select id="fRep"><option value="">不重複</option><option value="d">每日</option><option value="wd">逢星期一至五</option><option value="w">每週</option><option value="w2">每兩週</option><option value="m">每月</option></select>
+    <p class="hint rep-info" id="repInfo" hidden></p>
+    <div class="rep-more" id="repMore" hidden>
+      <div class="wdays" id="fDays" role="group" aria-label="星期"></div>
+      <div class="field"><label for="fUntil">直到（可留空）</label><input id="fUntil" type="date"></div>
+      <label class="toggle">遇到假期暫停<input type="checkbox" id="fSkipHol"></label>
+    </div>
   </div>
   <div class="field"><label for="fLoc">地點</label><input id="fLoc" placeholder="可留空"></div>
   <div class="field"><label for="fNotes">備註</label><textarea id="fNotes" placeholder="可留空" style="min-height:70px;resize:vertical"></textarea></div>
@@ -1417,6 +1491,10 @@ body.ai main{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
   <div class="sec">
     <h4>通知</h4>
     <div id="pushBox"></div>
+  </div>
+  <div class="sec">
+    <h4>Siri 加事項</h4>
+    <div id="siriBox"></div>
   </div>
   <div class="sec">
     <h4>跨裝置同步</h4>
@@ -1722,15 +1800,76 @@ body.ai main{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
   <h3><span>每週回顧</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
   <div id="rvBody"></div>
 </div></div>
+<!-- 重複事項：只此一次／這次及之後 -->
+<div class="overlay" id="ovSrAsk"><div class="sheet sr-ask" role="dialog" aria-labelledby="srAskT">
+  <h3><span id="srAskT">修改重複事項</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div class="sr-ask-b">
+    <button class="btn ghost" data-sra="one" id="srOne">只改這一次</button>
+    <button class="btn primary" data-sra="after" id="srAfter">改這次及之後</button>
+  </div>
+</div></div>
+
+<!-- 上課時間表 -->
+<div class="overlay" id="ovTT"><div class="sheet" role="dialog" aria-label="上課時間表">
+  <h3>上課時間表<button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <p class="hint">每週固定課堂。遇到假期自動暫停；不計入完成進度及逾期。今日頁會顯示下一節。</p>
+  <div class="row field tt-term">
+    <div><label for="ttFrom">學期開始</label><input id="ttFrom" type="date"></div>
+    <div><label for="ttUntil">學期結束</label><input id="ttUntil" type="date"></div>
+  </div>
+  <button class="lnk tt-termsave" id="ttTerm">套用學期日期</button>
+  <div id="ttList" class="tt-list"></div>
+  <button class="btn ghost" id="ttAdd" style="width:100%">新增一節</button>
+  <div class="tt-form" id="ttForm" hidden>
+    <h4 id="ttFormT">新增課堂</h4>
+    <div class="field"><label>星期</label><div class="wdays" id="ttDays" role="group" aria-label="星期"></div></div>
+    <div class="row field"><div><label for="ttStart">開始</label><input id="ttStart" type="time"></div><div><label for="ttEnd">結束</label><input id="ttEnd" type="time"></div></div>
+    <div class="field"><label for="ttTitle">班別或科目</label><input id="ttTitle" placeholder="例如：高一戊 物聯網" autocomplete="off"></div>
+    <div class="field"><label for="ttLoc">地點</label><input id="ttLoc" placeholder="例如：B201，可留空" autocomplete="off"></div>
+    <div class="actions">
+      <button class="btn danger" id="ttDel" hidden>刪除這一節</button>
+      <button class="btn ghost" id="ttCancel">取消</button>
+      <button class="btn primary" id="ttSave">儲存</button>
+    </div>
+  </div>
+</div></div>
+<!-- 全 App 搜尋 -->
+<div class="overlay" id="ovSearch"><div class="sheet" role="dialog" aria-label="搜尋">
+  <h3>搜尋<button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div class="sq-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="sq" type="search" placeholder="行程、清單、記事、優惠券、目標" autocomplete="off" enterkeyhint="search" aria-label="搜尋內容"></div>
+  <div class="sres" id="sres" aria-live="polite"></div>
+</div></div>
+<!-- Siri 加事項：捷徑設定步驟 -->
+<div class="overlay" id="ovSiri"><div class="sheet" role="dialog" aria-label="設定 Siri 加事項">
+  <h3>設定 Siri 加事項<button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <p class="hint" style="margin:0 0 14px">設定一次，之後講「嘿 Siri，加日曆」，再講要加的事，例如「星期五下晝三點開會」。Siri 會讀出加入了甚麼；即使未打開 App 亦會即時存入雲端。</p>
+  <p class="siri-st" id="siriAiSt"></p>
+  <h4>1. 複製捷徑網址</h4>
+  <p class="hint" style="margin:0">網址包含你的同步密碼，只可放在你自己 iPhone 的捷徑，不要傳給別人。</p>
+  <div class="siri-copy"><button class="btn primary" id="siriCopy">複製捷徑網址</button></div>
+  <h4>2. 在「捷徑」App 建立捷徑</h4>
+  <p class="hint" style="margin:0 0 8px">動作可在下方搜尋欄輸入名稱找到。</p>
+  <ol class="siri-steps">
+    <li>打開「捷徑」App，按右上角「＋」，把名稱改為 <b>加日曆</b>。</li>
+    <li>加入動作「<b>要求輸入</b>」，提示寫 <code>要加咩？</code>。</li>
+    <li>加入動作「<b>URL 編碼</b>」，輸入選「提供的輸入」。</li>
+    <li>加入動作「<b>文字</b>」，貼上剛才複製的網址，然後在最尾插入變數「<b>URL 編碼文字</b>」。</li>
+    <li>加入動作「<b>取得 URL 的內容</b>」，URL 選「文字」。</li>
+    <li>加入動作「<b>朗讀文字</b>」，內容選「URL 的內容」。按「完成」。</li>
+  </ol>
+  <h4 style="margin-top:18px">3. 試用</h4>
+  <p class="hint" style="margin:0">講「嘿 Siri，加日曆」，再講「聽日下晝三點睇牙醫」。完成後打開 App 便會見到。</p>
+</div></div>
 <script type="text/plain" id="tplServer">
-// 我的日曆：Google Drive 同步伺服器（Google Apps Script）第 4 版
+// 我的日曆：Google Drive 同步伺服器（Google Apps Script）第 5 版
 // 由日曆 App 自動產生，已包含你的同步密碼。
 // 首次部署：部署 → 新增部署作業 → 網頁應用程式 → 執行身分「我」→ 具有存取權的使用者「所有人」。
 // 更新：貼上新程式碼並儲存 → 函式選單選「setup」並按「執行」（授權）→ 部署 → 管理部署作業 → 編輯 → 版本選「新版本」→ 部署（網址不變）。
+// 第 5 版新增：Siri 加事項（捷徑以 ?act=siri&text= 呼叫；可選用 AI 理解日期，金鑰只存於此專案的指令碼屬性）。
 // 第 4 版新增：Google Drive 自動備份（最近 14 日每日一份、之前 12 週每週一份、12 個月每月一份）、推送通知（Web Push，VAPID 金鑰只儲存在此專案）。
 const KEY = "__KEY__";
 const FILE_NAME = "my-calendar-data.json";
-const SERVER_VERSION = 4;
+const SERVER_VERSION = 5;
 const CAL_PAST_DAYS = 30, CAL_FUTURE_DAYS = 365, CAL_PULL_EVERY = 90 * 1000, CAL_MAX_PUSH = 40;
 const TO_GCOLOR = { "#4F7BFF": "9", "#FFC94D": "5", "#FF6F9C": "4", "#3FE0A5": "10", "#A98BFF": "3", "#3FD3F0": "7", "#8C97B8": "8" };
 const FROM_GCOLOR = { "9": "#4F7BFF", "5": "#FFC94D", "6": "#FFC94D", "4": "#FF6F9C", "11": "#FF6F9C", "10": "#3FE0A5", "2": "#3FE0A5", "3": "#A98BFF", "1": "#A98BFF", "7": "#3FD3F0", "8": "#8C97B8" };
@@ -1985,6 +2124,7 @@ function doGet(e) {
   if (p.act === "snaps") return out_({ ok: true, snaps: snapList_() });
   if (p.act === "snap") return out_(snapGet_(p.name));
   if (p.act === "vapid") return out_({ ok: true, pub: vapid_().pub });
+  if (p.act === "siri") return text_(siri_(p.text));
   const f = getFile_();
   return out_({ ok: true, server: SERVER_VERSION, events: read_(f), updated: f.getLastUpdated().getTime() });
 }
@@ -1997,6 +2137,7 @@ function doPost(e) {
     return out_({ ok: false, error: "bad_request" });
   }
   if (!body || body.key !== KEY) return out_({ ok: false, error: "unauthorized" });
+  if (body.act === "aikey") return out_(aiKey_(body));
   if (body.act) return out_(pushApi_(body));
   const lock = LockService.getScriptLock();
   lock.waitLock(25000);
@@ -2426,6 +2567,93 @@ function pushSend_(sub, n) {
     muteHttpExceptions: true
   });
   return r.getResponseCode();
+}
+
+// ---------- Siri 加事項（第 5 版） ----------
+// 捷徑：「要求輸入」→「URL 編碼」→ 本網址 ?act=siri&key=同步密碼&text=句子 →「取得 URL 內容」→「朗讀文字」。
+// 有 AI 設定時用 AI 理解日期及時間；沒有時加入今日全日待辦。重複事項只寫入系列，App 開啟時產生每一次。
+const SIRI_CATS = [["工作", "#4F7BFF"], ["截止", "#FFC94D"], ["生活", "#FF6F9C"], ["運動", "#3FE0A5"], ["學習", "#A98BFF"], ["健康", "#3FD3F0"], ["其他", "#8C97B8"]];
+const SIRI_WD = "日一二三四五六";
+
+function aiKey_(b) {
+  const props = PropertiesService.getScriptProperties();
+  if (!b.ai || !b.ai.k) { props.deleteProperty("ai"); return { ok: true, on: false }; }
+  props.setProperty("ai", JSON.stringify({ k: String(b.ai.k), b: String(b.ai.b || "https://api.deepseek.com"), m: String(b.ai.m || "deepseek-chat"), tz: String(b.tz || "") }));
+  return { ok: true, on: true };
+}
+
+function aiCfg_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty("ai") || "null"); } catch (e) { return null; }
+}
+
+function siriWd_(ds, tz) {
+  return Number(Utilities.formatDate(Utilities.parseDate(ds + " 12:00", tz, "yyyy-MM-dd HH:mm"), tz, "u")) % 7;
+}
+
+function siriParse_(text, ai, tz) {
+  const now = new Date(), ds = Utilities.formatDate(now, tz, "yyyy-MM-dd"), hm = Utilities.formatDate(now, tz, "HH:mm");
+  const sys = "你是日曆助手。現在是 " + ds + " " + hm + "，星期" + SIRI_WD[siriWd_(ds, tz)] + "。一週由星期一開始。\n" +
+    "把使用者講的一句話變成一個行程，只輸出 JSON：{\"title\":\"15 字內\",\"date\":\"YYYY-MM-DD\",\"start\":\"HH:MM\" 或 null,\"end\":\"HH:MM\" 或 null,\"allDay\":true 或 false,\"location\":\"\",\"notes\":\"\",\"category\":\"工作|截止|生活|運動|學習|健康|其他\",\"repeat\":null 或 {\"freq\":\"daily|weekdays|weekly|biweekly|monthly\",\"days\":[\"一\"],\"until\":\"YYYY-MM-DD\" 或 null,\"class\":true 或 false}}\n" +
+    "規則：「聽日/明天、後日、下星期三、月尾、15號」換算成實際日期；只講日子時取最近的未來日期；「下星期X」= 下一個日曆週的星期X。沒有日期 → 今日。" +
+    "時間用 24 小時制（下午3點 = 15:00，晚上7點半 = 19:30，中午 = 12:00）；沒有時間 → allDay true。只有開始時間就按性質估計結束時間（例如會議 1 小時）。" +
+    "交功課、考試、報名、deadline → 截止；會議、工作 → 工作；上課、溫習 → 學習；食飯、聚會、生日 → 生活；運動 → 運動；睇醫生 → 健康；其他 → 其他。" +
+    "句子有「逢、每」才用 repeat；上課、班別（例如高一戊）→ class true。title 精簡，地點放 location，其他細節放 notes。";
+  const base = String(ai.b || "https://api.deepseek.com").replace(/\/+$/, "");
+  const url = /\/chat\/completions$/.test(base) ? base : base + "/chat/completions";
+  const body = { model: ai.m || "deepseek-chat", temperature: 0, response_format: { type: "json_object" }, messages: [{ role: "system", content: sys }, { role: "user", content: text }] };
+  const go = function (b) { return UrlFetchApp.fetch(url, { method: "post", contentType: "application/json", headers: { Authorization: "Bearer " + ai.k }, payload: JSON.stringify(b), muteHttpExceptions: true }); };
+  let r = go(body);
+  if (r.getResponseCode() === 400) { delete body.response_format; r = go(body); }
+  if (r.getResponseCode() !== 200) return null;
+  const c = String(JSON.parse(r.getContentText()).choices[0].message.content || "");
+  const m = c.match(/\{[\s\S]*\}/);
+  return m ? JSON.parse(m[0]) : null;
+}
+
+function siri_(text) {
+  text = String(text || "").replace(/\s+/g, " ").trim().slice(0, 200);
+  if (!text) return "未聽到內容，請再講一次。";
+  const ai = aiCfg_(), tz = (ai && ai.tz) || tz_(), now = Date.now(), today = Utilities.formatDate(new Date(), tz, "yyyy-MM-dd");
+  const okd = function (v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")); };
+  const okt = function (v) { return /^\d{2}:\d{2}$/.test(String(v || "")); };
+  const mdw = function (ds) { const p = ds.split("-"); return Number(p[1]) + "月" + Number(p[2]) + "日（星期" + SIRI_WD[siriWd_(ds, tz)] + "）"; };
+  let p = null;
+  if (ai) { try { p = siriParse_(text, ai, tz); } catch (e) { p = null; } }
+  let rec, say;
+  if (p && p.title) {
+    const ci = SIRI_CATS.map(function (c) { return c[0]; }).indexOf(String(p.category || ""));
+    const allDay = !!p.allDay || !okt(p.start);
+    const base = { title: String(p.title).slice(0, 60), allDay: allDay, start: allDay ? "" : p.start, end: allDay ? "" : (okt(p.end) ? p.end : ""), location: String(p.location || "").slice(0, 80), notes: String(p.notes || "").slice(0, 300), color: SIRI_CATS[ci < 0 ? 6 : ci][1] };
+    const date = okd(p.date) ? p.date : today;
+    const when = allDay ? "全日" : base.start + (base.end ? " 至 " + base.end : "");
+    if (p.repeat && p.repeat.freq) {
+      const fq = String(p.repeat.freq);
+      const days = (p.repeat.days || []).map(function (d) { return SIRI_WD.indexOf(String(d).replace(/星期|週|周/g, "").trim()); }).filter(function (x) { return x >= 0; });
+      const freq = fq === "daily" ? "d" : fq === "weekdays" ? "wd" : fq === "monthly" ? "m" : "w";
+      rec = Object.assign({ id: "sr-" + Utilities.getUuid().replace(/-/g, "").slice(0, 14), cfg: "sr" }, base, {
+        freq: freq, iv: fq === "biweekly" ? 2 : 1, days: freq === "w" ? (days.length ? days : [siriWd_(date, tz)]) : [], from: date,
+        until: okd(p.repeat.until) ? p.repeat.until : "", skipHol: !!p.repeat.class, ex: [], rv: now, updatedAt: now, via: "siri" });
+      if (p.repeat.class) rec.tt = 1;
+      const rule = freq === "d" ? "每日" : freq === "wd" ? "逢星期一至五" : freq === "m" ? "每月" : (rec.iv > 1 ? "每兩週" : "逢") + "星期" + rec.days.map(function (d) { return SIRI_WD[d]; }).join("、");
+      say = "已加入重複事項：" + rule + " " + when + "，" + base.title + "。打開 App 後會顯示每一次。";
+    } else {
+      rec = Object.assign({ id: "si-" + Utilities.getUuid().replace(/-/g, "").slice(0, 14), date: date }, base, { done: false, updatedAt: now, via: "siri" });
+      say = "已加入：" + mdw(date) + " " + when + "，" + base.title + (base.location ? "，地點 " + base.location : "") + "。";
+    }
+  } else {
+    rec = { id: "si-" + Utilities.getUuid().replace(/-/g, "").slice(0, 14), title: text.slice(0, 60), date: today, allDay: true, start: "", end: "", location: "", notes: "", color: "#8C97B8", done: false, updatedAt: now, via: "siri" };
+    say = (ai ? "未能理解日期，已加入今日待辦：" : "已加入今日待辦：") + rec.title + "。";
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const f = getFile_(), data = readAll_(f);
+    try { snapshot_(f, data.events); } catch (x) {}
+    write_(f, merge_(data.events, [rec]), data);
+  } finally {
+    lock.releaseLock();
+  }
+  return say;
 }
 </script>
 <script type="text/plain" id="tplWidget">
@@ -3016,7 +3244,7 @@ Script.complete();
 <script>
 (()=>{
 const DEMO=false;
-const APP_VERSION='2026.12.03-2';
+const APP_VERSION='2026.12.04-1';
 const $=s=>document.querySelector(s);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -3085,6 +3313,11 @@ function demoEvents(){
   const dw=i=>{const lv=Math.floor((18-i)/6)*2.5,g=(n,b,inc,k)=>({n,s:Array.from({length:k},(_,j)=>({w:b+lv*(b>50?4:1)+inc*Math.min(j,2),r:12-j,t:1}))});return i%2?[g('哈克',60,10,4),g('腿推',100,20,3)]:[g('飛鳥',15,2.5,4),g('臥推',40,5,4)]};
   [4,6,9,11,13,16,18,20,23,27,30,32,34,37,41,44,46,48,51].forEach((o,i)=>{const st=['18:20','18:45','19:05','07:30'][i%4],len=[62,75,55,80][i%3];out.push({id:'demogym'+i,title:'健身',date:d(-o),start:st,end:fromMin(toMin(st)+len),allDay:false,color:C(3),location:'健身室',notes:'到達地點時自動記錄',done:true,geo:'gym',geoOut:true,wk:dw(i),updatedAt:1})});
   const gs=Math.max(0,nowMin()-42);out.push({id:'demogymlive',title:'健身',date:d(0),start:fromMin(gs),end:fromMin(Math.min(1439,gs+40)),allDay:false,color:C(3),location:'健身室',notes:'到達地點時自動記錄',done:false,geo:'gym',geoSeen:Date.now(),wk:[{n:'飛鳥',s:[{w:20,r:12,t:Date.now()-900000},{w:22.5,r:10,t:Date.now()-500000}]},{n:'哈克',s:[]}],updatedAt:1});
+  /* 示範上課時間表：今日稍後有一節，方便看到「下一節」 */
+  const mon=ymd(addDays(t,-((t.getDay()+6)%7))),later=fromMin(Math.min(22*60,Math.ceil((nowMin()+50)/15)*15));
+  [[1,'08:00','08:45','高一戊 物聯網','B201'],[1,'10:00','10:45','初三己 資訊科技','電腦室一'],[2,'08:50','09:35','高一丙 物聯網','B201'],[3,'08:00','08:45','高一戊 物聯網','B201'],
+   [4,'14:00','14:45','高二丙 編程','電腦室二'],[5,'09:40','10:25','初三己 資訊科技','電腦室一'],[t.getDay(),later,fromMin(Math.min(1439,toMin(later)+45)),'高一戊 專題','B201']]
+   .forEach(([wd,st,en,ti,loc],i)=>out.push({id:'sr-demo'+i,cfg:'sr',title:ti,allDay:false,start:st,end:en,location:loc,notes:'',color:C(0),tt:1,freq:'w',iv:1,days:[wd],from:mon,until:'',skipHol:true,ex:[],rv:1,updatedAt:1}));
   out.push({id:'ls-demo',cfg:'list',name:'本週要做',created:1,order:1,updatedAt:1});
   const st=a=>a.map(([t,dn],i)=>({id:'s'+i,t,done:!!dn,doneAt:dn?1:0}));
   [['考取 IT 專業認證',1,'y1',d(30),'為轉職及升級打好基礎',st([['報名考試',1],['完成模擬試題 3 份',1],['溫習網絡安全章節',0],['正式應考',0]])],
@@ -3130,7 +3363,9 @@ function toast(msg,ms=2200){const t=$('#toast');t.textContent=msg;t.classList.ad
 /* ---------- render ---------- */
 let slideDir='';
 function render(){
-  if(listReconcile()|ntReconcile()|prefsReconcile()){persist();scheduleSync()}
+  if(view==='month')srEnsure(ymd(new Date(cursor.getFullYear(),cursor.getMonth()+1,7)));
+  else if(view!=='todo'&&view!=='ai')srEnsure(ymd(addDays(view==='day'?parseYmd(selected):startOfWeek(cursor),13)));
+  if(listReconcile()|ntReconcile()|prefsReconcile()|srReconcile()){persist();scheduleSync()}
   document.body.classList.toggle('ai',view==='ai');
   document.body.classList.toggle('todo',view==='todo');
   document.body.classList.toggle('cal',view==='day'||view==='week');
@@ -3189,10 +3424,10 @@ function freeSlots(ds){
 }
 function renderDayMetrics(ds){
   const evs=eventsOn(ds),timed=evs.filter(e=>!e.allDay);
-  const hrs=timed.reduce((a,e)=>a+hoursOf(e),0),done=evs.filter(e=>e.done).length;
+  const hrs=timed.reduce((a,e)=>a+hoursOf(e),0),tasks=evs.filter(isTask),done=tasks.filter(e=>e.done).length;
   const slots=freeSlots(ds),longest=slots.reduce((a,[x,y])=>Math.max(a,y-x),0)/60;
   return `<div class="metrics">
-    <div class="metric"><b>${done}<small>/ ${evs.length}</small></b><span>已完成</span></div>
+    <div class="metric"><b>${done}<small>/ ${tasks.length}</small></b><span>已完成</span></div>
     <div class="metric"><b>${fmtH(hrs)}<small>小時</small></b><span>已排時間</span></div>
     <div class="metric"><b>${slots.length?fmtH(longest):'0'}<small>小時</small></b><span>最長空檔</span></div></div>`;
 }
@@ -3219,7 +3454,7 @@ function renderTimeline(ds){
   for(const[a,b]of freeSlots(ds)){h+=`<div class="free" data-free="${ds}|${fromMin(a)}|${fromMin(b)}" role="button" tabindex="0" style="top:${y(a)+3}px;height:${y(b)-y(a)-6}px">${ICON_PLUS}空檔 ${fmtH((b-a)/60)} 小時　${fromMin(a)}–${fromMin(b)}</div>`}
   for(const it of layoutCols(items)){
     const e=it.ev,top=y(it.s)+1,ht=Math.max(y(it.e)-y(it.s)-3,22),short=ht<44;
-    h+=`<div class="blk ${short?'short':''} ${e.done?'done':''}" data-id="${e.id}" tabindex="0" style="--c:${cv(e.color||COLORS[0])};top:${top}px;height:${ht}px;left:calc(56px + (100% - 64px) * ${it.col/it.n});width:calc((100% - 64px) / ${it.n} - 4px)">
+    h+=`<div class="blk ${short?'short':''} ${e.done?'done':''} ${e.tt?'tt':''}" data-id="${e.id}" tabindex="0" style="--c:${cv(e.color||COLORS[0])};top:${top}px;height:${ht}px;left:calc(56px + (100% - 64px) * ${it.col/it.n});width:calc((100% - 64px) / ${it.n} - 4px)">
       <button class="bchk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button>
       <div class="bt">${esc(e.title)}</div><div class="bm">${fmtTime(e)}${e.location?'　'+esc(e.location):''}</div></div>`;
   }
@@ -3253,7 +3488,7 @@ function evRow(e){
   const parts=[];
   if(e.location)parts.push(`<span>${ICON_PIN}${esc(e.location)}</span>`);
   if(e.notes)parts.push(esc(e.notes));
-  return `<div class="ev ${e.done?'done':''}" data-id="${e.id}" style="--c:${cv(e.color||COLORS[0])}" tabindex="0">${timeCol(e)}<div class="bar"></div><div class="b"><div class="ti">${esc(e.title)}</div>${parts.length?`<div class="sub">${parts.join('\n')}</div>`:''}${ntChip(ntMatches(e))}</div><button class="chk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button></div>`;
+  return `<div class="ev ${e.done?'done':''} ${e.tt?'tt':''}" data-id="${e.id}" style="--c:${cv(e.color||COLORS[0])}" tabindex="0">${timeCol(e)}<div class="bar"></div><div class="b"><div class="ti">${esc(e.title)}</div>${parts.length?`<div class="sub">${parts.join('\n')}</div>`:''}${ntChip(ntMatches(e))}</div><button class="chk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button></div>`;
 }
 function relLabel(ds){
   const diff=Math.round((parseYmd(ds)-parseYmd(todayStr()))/864e5);
@@ -3293,7 +3528,7 @@ function renderWeek(s){
 function rangeEvents(s,n=7){const a=ymd(s),b=ymd(addDays(s,n-1));return live().filter(e=>e.date>=a&&e.date<=b)}
 function renderStats(s){
   const evs=rangeEvents(s),prev=rangeEvents(addDays(s,-7));
-  const today0=todayStr(),dueEvs=evs.filter(e=>e.date<=today0),total=evs.length,due=dueEvs.length,done=dueEvs.filter(e=>e.done).length,pct=due?Math.round(done/due*100):0;
+  const today0=todayStr(),dueEvs=evs.filter(e=>e.date<=today0&&isTask(e)),total=evs.filter(isTask).length,due=dueEvs.length,done=dueEvs.filter(e=>e.done).length,pct=due?Math.round(done/due*100):0;
   const hrs=evs.reduce((a,e)=>a+hoursOf(e),0),phrs=prev.reduce((a,e)=>a+hoursOf(e),0),delta=hrs-phrs;
   let busiest=null,bh=0;for(let i=0;i<7;i++){const ds=ymd(addDays(s,i)),h=eventsOn(ds).reduce((a,e)=>a+hoursOf(e),0);if(h>bh){bh=h;busiest=ds}}
   const C=2*Math.PI*48,dash=pct/100*C;
@@ -3419,25 +3654,46 @@ function openEditor(ev,date,preset){
   $('#remOne').style.display=ev?'flex':'none';$('#wkOpenEd').style.display=ev&&catIdx(src.color)===3?'flex':'none';
   const ro=!!(ev&&ev.gcRec);$('#gcNote').style.display=ro?'':'none';$('#gcNote').textContent=ro?'這是 Google 日曆的重複活動，請在 Google 日曆修改。':'';
   $('#saveBtn').style.display=ro?'none':'';if(ro)$('#delBtn').style.display='none';
+  /* 重複：清單、優惠券、目標、健身打卡及 Google 重複活動不適用 */
+  $('#repRow').style.display=ev&&(ev.li||ev.nt||ev.gl||ev.wkLive||ev.geo||ev.gcRec)?'none':'';srEdFill(ev);
   openOv('#ovEdit');
   if(!ev)setTimeout(()=>$('#fTitle').focus(),260);
 }
-$('#saveBtn').onclick=()=>{
+$('#saveBtn').onclick=async()=>{
   const title=$('#fTitle').value.trim();
   if(!title){toast('請填寫行程名稱');$('#fTitle').focus();return}
   if(!$('#fDate').value){toast('請選擇日期');return}
   const allDay=$('#fAll').checked||!$('#fStart').value;
   const data={title,date:$('#fDate').value,allDay,start:allDay?'':$('#fStart').value,end:allDay?'':$('#fEnd').value,
     location:$('#fLoc').value.trim(),notes:$('#fNotes').value.trim(),color:editColor,done:editing?$('#fDone').checked:false,updatedAt:Date.now()};
-  if(editing){Object.assign(editing,data);delete editing.cq;goalLinkDone(editing)}
+  const rule=$('#repRow').style.display==='none'?null:srEdRule(data.date),s0=editing&&srOf(editing);
+  const fields={title,allDay,start:data.start,end:data.end,location:data.location,notes:data.notes,color:editColor};
+  let msg='已儲存';
+  if(s0){
+    const ans=await srAsk('edit');if(!ans)return;
+    if(ans==='one'){Object.assign(editing,data,{srx:1});goalLinkDone(editing)}
+    else if(!rule){Object.assign(editing,data,{srx:1});srDeleteFrom(s0,ymd(addDays(parseYmd(editing.date),1)));msg='已儲存，之後不再重複'}
+    else{
+      const n=srEditFrom(s0,editing.date,{...fields,freq:rule.freq,iv:rule.iv,days:rule.days,until:rule.until,skipHol:rule.skipHol});
+      const occ=events.find(x=>x.id===srOccId(n,editing.date)&&!x.deleted),now=Date.now();
+      if(occ!==editing&&!editing.deleted){editing.deleted=true;editing.updatedAt=now}
+      if(occ){Object.assign(occ,fields,{srv:n.rv,updatedAt:now});if(!!occ.done!==data.done){occ.done=data.done;goalLinkDone(occ)}}
+      msg='已更新這次及之後';
+    }
+  }else if(rule){
+    if(editing){editing.deleted=true;editing.updatedAt=Date.now()}
+    const s=srCreate(fields,{...rule,from:data.date});msg=`已加入重複事項（${srRuleText(s)}）`;
+  }else if(editing){Object.assign(editing,data);delete editing.cq;goalLinkDone(editing)}
   else{events.push({id:uid(),...data,...(catAuto&&classify(data.title+' '+data.notes)<0?{cq:1}:{})});if(catAuto)aiClassifySoon(2500)}
   persist();selected=data.date;const d=parseYmd(data.date);
   cursor=view==='month'?new Date(d.getFullYear(),d.getMonth(),1):d;
-  closeOv($('#ovEdit'));const y=window.scrollY;render();window.scrollTo(0,y);toast('已儲存');scheduleSync();
+  closeOv($('#ovEdit'));const y=window.scrollY;render();window.scrollTo(0,y);toast(msg,msg.length>12?3200:2200);scheduleSync();
 };
 let delArmed=false;
-$('#delBtn').onclick=()=>{
+$('#delBtn').onclick=async()=>{
   if(!editing)return;
+  const s0=srOf(editing);
+  if(s0){const ans=await srAsk('del');if(!ans)return;if(ans==='one')srDeleteOne(editing);else srDeleteFrom(s0,editing.date);persist();closeOv($('#ovEdit'));render();toast(ans==='one'?'已刪除這一次':'已刪除這次及之後');scheduleSync();return}
   if(!delArmed){delArmed=true;$('#delBtn').textContent='再按一次確認刪除';setTimeout(()=>{delArmed=false;$('#delBtn').textContent='刪除'},2500);return}
   delArmed=false;$('#delBtn').textContent='刪除';
   editing.deleted=true;editing.updatedAt=Date.now();persist();closeOv($('#ovEdit'));render();toast('已刪除');scheduleSync();
@@ -3479,8 +3735,10 @@ $('#sendBtn').onclick=()=>send(chatIn.value);
 function chatPrompt(){
   const n=new Date(),def=ctxDate||todayStr();
   const from=ymd(addDays(n,-14)),to=ymd(addDays(n,120));
-  const list=live().filter(e=>e.date>=from&&e.date<=to).sort((a,b)=>(a.date+sortKey(a)).localeCompare(b.date+sortKey(b))).slice(0,220)
-    .map(e=>({id:e.id,title:e.title,date:e.date,start:e.allDay?null:e.start||null,end:e.allDay?null:e.end||null,allDay:!!e.allDay,location:e.location||'',category:CATS[catIdx(e.color)][0],done:!!e.done}));
+  /* 重複事項只放最近兩星期，避免課堂佔滿清單 */
+  const srTo=ymd(addDays(n,14)),srFrom=ymd(addDays(n,-2));
+  const list=live().filter(e=>e.date>=from&&e.date<=to&&(!e.sr||(e.date>=srFrom&&e.date<=srTo))).sort((a,b)=>(a.date+sortKey(a)).localeCompare(b.date+sortKey(b))).slice(0,220)
+    .map(e=>({id:e.id,title:e.title,date:e.date,start:e.allDay?null:e.start||null,end:e.allDay?null:e.end||null,allDay:!!e.allDay,location:e.location||'',category:CATS[catIdx(e.color)][0],done:!!e.done,...(e.sr?{repeat:srRuleText(srOf(e))||'重複'}:{}),...(e.tt?{class:true}:{})}));
   return `你是「我的日曆」App 內的 AI 助手，負責理解使用者的指示（繁體中文、廣東話、普通話或英文），並直接管理行事曆。
 現在：${ymd(n)} ${pad(n.getHours())}:${pad(n.getMinutes())}，星期${WK[n.getDay()]}。一週由星期一開始。
 預設日期：${def}（星期${WK[parseYmd(def).getDay()]}）。使用者沒有提到任何日期時，用這個日期。
@@ -3497,6 +3755,8 @@ ${JSON.stringify(ntCtx())}
 - 新增：{"type":"add","event":{"title":"","date":"YYYY-MM-DD","start":"HH:MM"|null,"end":"HH:MM"|null,"allDay":false,"location":"","notes":"","category":"工作"}}
 - 修改：{"type":"update","id":"現有 id","changes":{只放要改的欄位，欄位同上，另可用 "done":true/false}}
 - 刪除：{"type":"delete","id":"現有 id"}
+- 停止重複（這次及之後全部刪除）：{"type":"repeat_stop","id":"有 repeat 欄位的行程 id"}
+- 重複事項：{"type":"repeat","event":{同新增的 event，date 為第一次的日期},"freq":"daily|weekdays|weekly|biweekly|monthly","days":["一","三"],"until":"YYYY-MM-DD"|null,"skipHolidays":true|false,"class":true|false}
 - 加入清單：{"type":"todo","items":["事項一","事項二"],"list":"清單名稱（可省略，省略即加入目前清單）"}
 - 完成清單事項：{"type":"todo_done","id":"清單事項 id"}
 - 記低資料或優惠券：{"type":"note","kind":"coupon 或 note","title":"商戶或標題","value":"優惠內容，例如 滿$200減$30","code":"優惠碼，沒有則空","exp":"到期日 YYYY-MM-DD，沒有則空","body":"使用條件或內容"}
@@ -3507,7 +3767,7 @@ ${JSON.stringify(ntCtx())}
 - 「聽日/明天、後日/後天、下星期三、月尾、15號」等換算成實際日期；只講日子未講月份時取最近的未來日期。「下星期X」= 下一個日曆週的星期X；「今個星期X/這星期X」= 本週。
 - 時間用 24 小時制：「下午3點/3pm」=15:00，「晚上7點半」=19:30，「中午」=12:00。沒有具體時間 → allDay=true，start/end 為 null。只有開始時間時，按事情性質估計合理的結束時間（例如會議 1 小時、溫習 2 小時）。
 - category：交功課、考試、報名、deadline → 截止；會議、工作任務 → 工作；溫習、上課、讀書 → 學習；食飯、聚會、生日 → 生活；運動 → 運動；睇醫生 → 健康；其他 → 其他。
-- 重複事件（例如「逢星期一，下兩個星期」）展開成多個 add，最多 20 個。
+- 重複事件（例如「逢星期一」「每日」「每兩週」「每月 5 號」）用 repeat，不要展開成多個 add；有講結束日或次數就填 until（例如「下兩個星期」→ 第二週的最後一日）。上課、課堂、班別（例如高一戊、初三己）→ class:true。有 repeat 欄位的行程是重複事項：只改或刪一次用 update／delete；要取消之後全部用 repeat_stop。
 - 使用者說「做完、完成、搞掂」某件事 → 若是現有行程，update 該行程 "done":true；若是清單事項，用 todo_done。
 - 使用者要求「加入清單」「待辦」「要做」而沒有具體日期或時間 → 用 todo；有具體日期或時間 → 用 add。
 - 使用者要求記低資料（例如優惠券、會員號碼、地址、尺寸）→ 用 note；優惠券用 kind coupon 並盡量填 value、code、exp。查詢優惠券或記事時，直接在 reply 回答。
@@ -3588,8 +3848,15 @@ function applyActions(acts){
   const res=[],now=Date.now();
   for(const a of (Array.isArray(acts)?acts:[]).slice(0,25)){
     if(a.type==='add'){const e=normEvent(a.event);if(!e)continue;const ev={id:uid(),...e,updatedAt:now};events.push(ev);res.push({type:'add',id:ev.id,snap:{...ev}})}
-    else if(a.type==='update'){const ev=events.find(x=>x.id===a.id&&!x.deleted&&!x.cfg);if(!ev)continue;const before={...ev};Object.assign(ev,normChanges(a.changes),{updatedAt:now});res.push({type:'update',id:ev.id,before,snap:{...ev}})}
-    else if(a.type==='delete'){const ev=events.find(x=>x.id===a.id&&!x.deleted&&!x.cfg);if(!ev)continue;const before={...ev};ev.deleted=true;ev.updatedAt=now;res.push({type:'delete',id:ev.id,before,snap:before})}
+    else if(a.type==='update'){const ev=events.find(x=>x.id===a.id&&!x.deleted&&!x.cfg);if(!ev)continue;const before={...ev};Object.assign(ev,normChanges(a.changes),{updatedAt:now});if(ev.sr)ev.srx=1;res.push({type:'update',id:ev.id,before,snap:{...ev}})}
+    else if(a.type==='delete'){const ev=events.find(x=>x.id===a.id&&!x.deleted&&!x.cfg);if(!ev)continue;const before={...ev};if(ev.sr)srDeleteOne(ev);else{ev.deleted=true;ev.updatedAt=now}res.push({type:'delete',id:ev.id,before,snap:before})}
+    else if(a.type==='repeat_stop'){const ev=events.find(x=>x.id===a.id&&!x.deleted&&x.sr);const s=ev&&srOf(ev);if(!s)continue;const before={...ev},sstop={id:s.id,until:s.until||'',del:!!s.deleted};srDeleteFrom(s,ev.date);res.push({type:'delete',id:ev.id,before,sstop,snap:{...before,title:before.title+'（之後不再重複）'}})}
+    else if(a.type==='repeat'){
+      const e=normEvent(a.event);if(!e)continue;
+      const fq=String(a.freq||'weekly'),WD='日一二三四五六',days=(Array.isArray(a.days)?a.days:[]).map(x=>WD.indexOf(String(x).replace(/星期|週|周/g,'').trim())).filter(x=>x>=0);
+      const rule={freq:fq==='daily'?'d':fq==='weekdays'?'wd':fq==='monthly'?'m':'w',iv:fq==='biweekly'?2:1,days:/weekly/.test(fq)?(days.length?days:[parseYmd(e.date).getDay()]):[],from:e.date,until:/^\d{4}-\d{2}-\d{2}$/.test(String(a.until||''))?a.until:'',skipHol:a.skipHolidays!==false&&(a.skipHolidays===true||!!a.class)};
+      const s=srCreate({...e,tt:a.class?1:0},rule);res.push({type:'repeat',id:s.id,rule:srRuleText(s),snap:{...e,date:e.date}});
+    }
     else if(a.type==='todo'){
       const texts=(Array.isArray(a.items)?a.items:[a.text]).map(x=>String(x||'').replace(/\n/g,' ').trim()).filter(Boolean).slice(0,20);if(!texts.length)continue;
       const nm=String(a.list||'').trim();let l=(nm&&lsLists().find(x=>x.name===nm))||lsActive();if(!l)l=lsNew(nm?nm.slice(0,30):'我的清單');
@@ -3629,7 +3896,10 @@ function undo(key){
   else if(r.type==='todo'){for(const id of r.ids||[]){const x=events.find(e=>e.id===id);if(x){x.deleted=true;x.updatedAt=now}}}
   else if(r.type==='tdone'){const x=events.find(e=>e.id===r.id);if(x){x.done=r.was;if(!r.was)x.doneAt=0;x.updatedAt=now}}
   else{const ev=events.find(e=>e.id===r.id);
-    if(r.type==='add'){if(ev){ev.deleted=true;ev.updatedAt=now}}
+    if(r.type==='repeat'){const s=srById(r.id);if(s)srDeleteFrom(s,s.from)}
+    else if(r.type==='add'){if(ev){ev.deleted=true;ev.updatedAt=now}}
+    else if(r.sstop){const s=srById(r.sstop.id);if(s){s.until=r.sstop.until;s.deleted=r.sstop.del;s.rv=s.updatedAt=now;srKey=''}}
+    else if(r.type==='delete'&&ev&&ev.sr){const s=srOf(ev);if(s){s.ex=(s.ex||[]).filter(x=>x!==ev.date);s.updatedAt=now}Object.assign(ev,r.before,{deleted:false,updatedAt:now})}
     else if(ev){Object.assign(ev,r.before,{deleted:false,updatedAt:now})}}
   r.undone=true;persist();saveChat();scheduleSync();renderChat();toast('已撤銷');
 }
@@ -3687,10 +3957,10 @@ const md=ds=>{const d=parseYmd(ds);return `${d.getMonth()+1}月${d.getDate()}日
 const durTxt=m=>m<60?`${Math.max(1,m)} 分鐘`:`${Math.floor(m/60)} 小時${m%60?` ${m%60} 分`:''}`;
 const aiReady=()=>!!settings.apiKey||!!(window.claude&&typeof window.claude.use==='function');
 function greetWord(){const h=new Date().getHours();return h<5?'晚安':h<12?'早安':h<18?'午安':'晚安'}
-function overdueList(){const t=todayStr(),back=ymd(addDays(new Date(),-30));return live().filter(e=>!e.done&&e.src!=='gcal'&&!e.nt&&e.date<t&&e.date>=back&&(e.allDay||!e.start||catIdx(e.color)===1)).sort((a,b)=>(a.date+sortKey(a)).localeCompare(b.date+sortKey(b)))}
+function overdueList(){const t=todayStr(),back=ymd(addDays(new Date(),-30));return live().filter(e=>!e.done&&!e.tt&&e.src!=='gcal'&&!e.nt&&e.date<t&&e.date>=back&&(e.allDay||!e.start||catIdx(e.color)===1)).sort((a,b)=>(a.date+sortKey(a)).localeCompare(b.date+sortKey(b))).filter((e,i,arr)=>!e.sr||!arr.slice(i+1).some(x=>x.sr===e.sr))}
 function nowNext(){
   const nm=nowMin();let cur=null,next=null;
-  for(const e of eventsOn(todayStr())){if(e.done||e.allDay||!e.start||(e.geo&&!e.geoOut))continue;const[s,en]=spanOf(e);
+  for(const e of eventsOn(todayStr())){if(e.done||e.tt||e.allDay||!e.start||(e.geo&&!e.geoOut))continue;const[s,en]=spanOf(e);
     if(s<=nm&&nm<en){if(!cur)cur=e}else if(s>nm&&!next)next=e}
   return{cur,next};
 }
@@ -3699,7 +3969,8 @@ function tdRow(e,o={}){
   const tm=o.showDate?`<div class="tm">${parseYmd(e.date).getDate()}日<small>${relLabel(e.date)}</small></div>`
     :e.allDay?`<div class="tm"><span class="ad">全日</span></div>`:`<div class="tm">${e.start||''}<small>${e.end||''}</small></div>`;
   const meta=[o.showDate?fmtTime(e):'',e.location,wkSummary(e)||e.notes].filter(Boolean).join('　');
-  return `<div class="td ${e.done?'done':''} ${o.now?'now':''}" data-id="${e.id}" style="--c:${cv(e.color||COLORS[0])}" tabindex="0"><button class="chk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button>${tm}<div class="bar"></div><div class="b"><div class="ti">${esc(e.title)}</div>${meta?`<div class="meta">${esc(meta)}</div>`:''}${ntChip(ntMatches(e))}</div>${o.act||''}</div>`;
+  const ck=e.tt?`<span class="chk ttmk" aria-hidden="true"></span>`:`<button class="chk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button>`;
+  return `<div class="td ${e.done?'done':''} ${e.tt?'tt':''} ${o.past?'past':''} ${o.now?'now':''}" data-id="${e.id}" style="--c:${cv(e.color||COLORS[0])}" tabindex="0">${ck}${tm}<div class="bar"></div><div class="b"><div class="ti">${esc(e.title)}</div>${meta?`<div class="meta">${esc(meta)}</div>`:''}${ntChip(ntMatches(e))}</div>${o.act||''}</div>`;
 }
 function greetHTML(){
   const t=todayStr(),d=parseYmd(t),hs=holOn(t);
@@ -3710,29 +3981,35 @@ function greetHTML(){
 const grp=(title,{cnt='',act='',cls='',body=''}={})=>`<section class="grp ${cls}"><div class="gh"><b>${title}</b>${cnt!==''?`<span class="cnt">${cnt}</span>`:''}${act}</div><div class="gl">${body}</div></section>`;
 function renderTodo(){
   const t=todayStr(),tm=ymd(addDays(new Date(),1)),evening=new Date().getHours()>=18;
-  const today=eventsOn(t).filter(e=>!e.nt),todo=today.filter(e=>!e.done),done=today.filter(e=>e.done);
-  const tmr=eventsOn(tm).filter(e=>!e.done&&!e.nt),od=overdueList(),{cur,next}=nowNext();
-  const pct=today.length?Math.round(done.length/today.length*100):0;
+  /* 上課（tt）不算待辦：完結後收入摺疊，不計入進度 */
+  const nmNow=nowMin(),ended=e=>e.tt&&!e.allDay&&e.start&&spanOf(e)[1]<=nmNow;
+  const all=eventsOn(t).filter(e=>!e.nt),today=all.filter(isTask),classes=all.filter(e=>e.tt);
+  const todo=all.filter(e=>!e.done&&!ended(e)),done=all.filter(e=>e.done||ended(e)),tdone=today.filter(e=>e.done);
+  const tmrAll=eventsOn(tm).filter(e=>!e.done&&!e.nt),tmr=tmrAll.filter(isTask),tmrCls=tmrAll.filter(e=>e.tt),od=overdueList(),{cur,next}=nowNext();
+  const pct=today.length?Math.round(tdone.length/today.length*100):0;
   const nxt=cur?`<span class="nx now">進行中　<b>${esc(cur.title)}</b>　尚餘 ${durTxt(spanOf(cur)[1]-nowMin())}</span>`
     :next?`<span class="nx">下一項　<b>${esc(next.title)}</b>　${next.start}（${durTxt(toMin(next.start)-nowMin())}後）</span>`:'';
   const hn=holNext(t,90),hol=!holOn(t).length&&hn?`<span class="hol">下個假期：${md(hn.ds).replace(/ 星期.$/,'')} ${esc(hn.hs.map(x=>x.name).join('、'))}（${Math.round((parseYmd(hn.ds)-parseYmd(t))/864e5)} 天後）</span>`:'';
   let h=`<div class="narrow tdpage">`;
   h+=`<div class="qadd"><input id="qIn" placeholder="${aiReady()?'新增事項，例如：星期五前交報告':'新增今日待辦'}" enterkeyhint="send" autocomplete="off" aria-label="新增事項"><button class="send" id="qGo" aria-label="加入"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
-  h+=`<div class="tdsum"><div class="tds-t"><b>${today.length?(todo.length?`今日 ${today.length} 項，已完成 ${done.length} 項`:`今日 ${today.length} 項已全部完成`):'今日暫無安排'}</b>${od.length?`<span class="od">${od.length} 項逾期</span>`:''}</div>`+
-    (today.length?`<div class="prog" role="img" aria-label="已完成 ${pct}%"><i style="width:${pct}%"></i></div>`:'')+nxt+hol+`</div>`;
+  const left=today.length-tdone.length,sumT=today.length?(left?`今日 ${today.length} 項，已完成 ${tdone.length} 項`:`今日 ${today.length} 項已全部完成`):classes.length?'今日沒有待辦':'今日暫無安排';
+  h+=`<div class="tdsum"><div class="tds-t"><b>${sumT}</b>${classes.length?`<span class="cls">${classes.length} 節課</span>`:''}${od.length?`<span class="od">${od.length} 項逾期</span>`:''}</div>`+
+    (today.length?`<div class="prog" role="img" aria-label="已完成 ${pct}%"><i style="width:${pct}%"></i></div>`:'')+ttLine()+nxt+hol+`</div>`;
   h+=cloudCard();
   if(od.length)h+=grp('逾期',{cnt:od.length,cls:'warn',act:`<button class="r" data-moveall="${t}">全部改至今日</button>`,body:od.map(e=>tdRow(e,{showDate:true,act:`<button class="act" data-move="${e.id}|${t}">改至今日</button>`})).join('')});
   h+=grp('今日',{cnt:todo.length||'',act:`<button class="r" data-add="${t}">新增</button>`,body:
-    (todo.length?todo.map(e=>tdRow(e,{now:cur&&e.id===cur.id})).join(''):`<div class="sempty">${today.length?'全部完成。':'今日暫無待辦。'}</div>`)+
-    (done.length?`<details class="donefold"><summary>已完成 ${done.length} 項</summary>${done.map(e=>tdRow(e)).join('')}</details>`:'')});
+    (todo.length?todo.map(e=>tdRow(e,{now:(cur&&e.id===cur.id)||(e.tt&&!ended(e)&&e.start&&spanOf(e)[0]<=nmNow)})).join(''):`<div class="sempty">${all.length?'全部完成。':'今日暫無待辦。'}</div>`)+
+    (done.length?`<details class="donefold"><summary>${done.some(e=>e.done)?`已完成 ${done.length} 項`:`已上 ${done.length} 節`}</summary>${done.map(e=>tdRow(e,{past:!e.done})).join('')}</details>`:'')});
   if(remCandidates(t).length)h+=`<button class="lnk" data-remday="${t}">將今日未開始的事項加入 iPhone 提醒事項</button>`;
   h+=gymCard(); /* 健身放在今日事項之後，不佔頁頂 */
   h+=listCard();
+  const tmrTT=tmrCls.length?`<button class="ttsum" data-goto="${tm}"><span class="chk ttmk" aria-hidden="true"></span><span>${tmrCls.length} 節課　${tmrCls[0].start||''}${tmrCls.at(-1).end?'–'+tmrCls.at(-1).end:''}</span></button>`:'';
   h+=grp('明日',{cnt:tmr.length||'',cls:'tmr',act:`<button class="r" data-add="${tm}">新增</button>`,body:
-    tmr.length?tmr.map(e=>tdRow(e)).join(''):`<div class="sempty">明日暫無安排。</div>`});
+    tmrTT+(tmr.length?tmr.map(e=>tdRow(e)).join(''):tmrTT?'':`<div class="sempty">明日暫無安排。</div>`)});
   if(remCandidates(tm).length&&evening)h+=`<button class="lnk" data-remday="${tm}">將明日事項加入 iPhone 提醒事項</button>`;
   const from=ymd(addDays(new Date(),2)),to=ymd(addDays(new Date(),60));
-  const fut=live().filter(e=>!e.done&&!e.nt&&e.date>=from&&e.date<=to).sort((a,b)=>(a.date+sortKey(a)).localeCompare(b.date+sortKey(b)));
+  /* 重複事項只列下一次，上課不列 */
+  const seen=new Set(),fut=live().filter(e=>!e.done&&!e.nt&&!e.tt&&e.date>=from&&e.date<=to).sort((a,b)=>(a.date+sortKey(a)).localeCompare(b.date+sortKey(b))).filter(e=>!e.sr||(!seen.has(e.sr)&&seen.add(e.sr)));
   if(fut.length){
     const shown=futExpanded?fut:fut.slice(0,6);let body='',lastD='';
     for(const e of shown){if(e.date!==lastD){lastD=e.date;const hs=holOn(e.date);body+=`<div class="dgroup ${dayCls(e.date)}"><b>${relLabel(e.date)}</b>${md(e.date)}${hs.length?`<span class="dh">${esc(hs.map(x=>x.name).join('、'))}</span>`:''}</div>`}body+=tdRow(e)}
@@ -3880,7 +4157,7 @@ async function sync(manual){
       const remote=await syncDrive();const merged=merge(events,remote);
       for(const e of merged)if(!e.cfg&&!e.color&&e.title)e.color=colorFor('',e.title+' '+(e.notes||''));
       const dd=geoDedupe(merged);const changedLocal=dd||JSON.stringify(merged)!==JSON.stringify(events);
-      safetyAfterMerge(events,merged,'同步');events=merged;persist();settings.lastSync=Date.now();saveSettings();if(dd||evSig(merged)!==evSig(remote))syncAgain=true;snapDaily();
+      safetyAfterMerge(events,merged,'同步');events=merged;persist();siriNotice();settings.lastSync=Date.now();saveSettings();if(dd||evSig(merged)!==evSig(remote))syncAgain=true;snapDaily();
       if(changedLocal&&view!=='ai'){const y=window.scrollY;render();window.scrollTo(0,y)}
       if(manual)toast('已與 Google Drive 同步');
       if(gcErr&&(gcErr!==gcErrShown||manual)&&gcCfg()&&gcCfg().on){gcErrShown=gcErr;toast(gcErrMsg(gcErr),5000)}else if(!gcErr)gcErrShown='';
@@ -4637,8 +4914,9 @@ function resCard(r,i,j){
     return `<div class="tk ${r.type} ${r.undone?'undone':''}" style="--c:${cv('#FFC94D')}"><div class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${AIC.list[2]}</svg><span>${r.type==='todo'?(r.items||[]).length+' 項':'清單'}</span></div><div class="b"><div class="tg"><span class="st">${lab}</span>${r.list?`<span class="cn">${esc(r.list)}</span>`:''}</div><ul class="lis">${(r.items||[]).map(x=>`<li style="--c:${cv(COLORS[x.cat]||COLORS[6])}">${esc(x.text)}</li>`).join('')}</ul><div class="ta">${r.undone?'':`<button data-lsopen="${r.lid||''}">查看清單</button>`}${und}</div></div></div>`;
   }
   const e=r.snap,k=catIdx(e.color),d=parseYmd(e.date);
-  const lab=r.undone?'已撤銷':{add:'已新增',update:'已修改',delete:'已刪除'}[r.type];
+  const lab=r.undone?'已撤銷':{add:'已新增',update:'已修改',delete:'已刪除',repeat:'已新增重複事項'}[r.type];
   let was='';
+  if(r.type==='repeat'&&r.rule)was=`<div class="was">${esc(r.rule)}</div>`;
   if(r.type==='update'&&r.before&&!r.undone){
     const b=r.before,c=[];
     if(b.date!==e.date||fmtTime(b)!==fmtTime(e))c.push(`原定 ${md(b.date)} ${fmtTime(b)}`);
@@ -4960,6 +5238,7 @@ const LF_HZ=[['y1','今年'],['y3','三年內'],['y5','五年內'],['life','人�
 const LF_EX=['考取專業證書','存夠一筆儲蓄','完成半馬拉松','學一種新語言','同家人去旅行'];
 const ICON_MTN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 4 6.5 2.5-4L21 20z"/><path d="M14 4v5M14 4l4 1.5L14 7"/></svg>';
 const ICON_LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>';
+const TT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/></svg>';
 const NT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>';
 const ICON_STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 const lfLeft=g=>g.due?Math.round((parseYmd(g.due)-parseYmd(todayStr()))/864e5):null;
@@ -4984,6 +5263,7 @@ function spaceTiles(){
   const cps=all.filter(n=>n.kind==='coupon'&&!n.used&&!(ntDays(n)<0)).length;
   const row=(attr,ic,t,sub)=>`<button class="mrow" ${attr}><i>${ic}</i><b>${t}</b><span>${esc(sub)}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`;
   return reviewBanner()+`<section class="grp more"><div class="gh"><b>更多</b></div><div class="gl">`+
+    row('data-ttopen',TT_ICON,'上課時間表',ttSummary())+
     row('data-ntopen',NT_ICON,'記事',all.length?(cps?`${cps} 張優惠券未使用`:`${all.length} 項`):'優惠券、會員號碼')+
     row('data-lfopen',ICON_MTN,'人生規劃',ls)+
     row('data-vtopen',ICON_LOCK,'備忘錄',h?`已加密　${vtRecs().length} 項`:'加密保存密碼')+`</div></section>`;
@@ -5458,7 +5738,7 @@ const SF_SKIP=e=>e&&['vault','vaultkey','gcal','prefs'].includes(e.cfg);
 const SF_BOOK=['updatedAt','gcId','gcKey','gcAt','gcPushed','gcRec'];
 function sfKind(e){
   if(!e||!e.cfg)return '行程';
-  return ({list:'清單',li:'清單',note:'記事',goal:'人生規劃',ach:'人生規劃',review:'人生規劃',holidays:'設定',gcal:'設定',prefs:'設定',vault:'備忘錄',vaultkey:'備忘錄'})[e.cfg]||'其他';
+  return ({sr:'行程',list:'清單',li:'清單',note:'記事',goal:'人生規劃',ach:'人生規劃',review:'人生規劃',holidays:'設定',gcal:'設定',prefs:'設定',vault:'備忘錄',vaultkey:'備忘錄'})[e.cfg]||'其他';
 }
 function sfTitle(e){
   if(!e)return '';
@@ -5507,7 +5787,8 @@ function planRestore(cur,snap,now){
 /* 合併後新增了多少個刪除（用於偵測大量刪除） */
 function countNewDeletes(before,after){
   const live=new Set((before||[]).filter(e=>e&&!e.deleted&&!SF_SKIP(e)).map(e=>e.id));
-  let n=0;for(const e of after||[])if(e&&e.deleted&&live.has(e.id))n++;
+  /* 重複事項的每一次由系列產生及清理，不計入大量刪除 */
+  let n=0;for(const e of after||[])if(e&&e.deleted&&!e.sr&&live.has(e.id))n++;
   return n;
 }
 /* AI 動作：分開需要確認的大量刪除 */
@@ -5693,12 +5974,12 @@ document.addEventListener('click',async e=>{
   saveChat();renderChat();
 });
 /* ---------- 同步伺服器版本及更新提示 ---------- */
-const SERVER_LATEST=4;
+const SERVER_LATEST=5;
 function renderSrvBox(){
   const b=$('#srvBox');if(!b)return;
   const v=settings.gdServer||0;
   if(settings.syncMode!=='gdrive'||!settings.gdUrl||!v||v>=SERVER_LATEST){b.innerHTML='';return}
-  b.innerHTML=`<div class="srvnote"><b>同步伺服器有新版本</b><span>第 ${SERVER_LATEST} 版加入 Google Drive 每日備份及推送通知（你現時用第 ${v} 版）。約需 3 分鐘，須在電腦完成。</span><button class="btn ghost" data-srvupd>查看更新步驟</button></div>`;
+  b.innerHTML=`<div class="srvnote"><b>同步伺服器有新版本</b><span>第 ${SERVER_LATEST} 版加入 Siri 加事項${v<4?'、Google Drive 每日備份及推送通知':''}（你現時用第 ${v} 版）。約需 3 分鐘，須在電腦完成。</span><button class="btn ghost" data-srvupd>查看更新步驟</button></div>`;
 }
 function openServerUpdate(){
   const v=settings.gdServer||0;
@@ -5707,7 +5988,7 @@ function openServerUpdate(){
 }
 $('#srvCopy').onclick=()=>{readSettings();copyText(serverCode(),'伺服器程式碼')};
 document.addEventListener('click',e=>{if(e.target.closest('[data-srvupd]')&&!e.target.closest('#ovBackup'))openServerUpdate()});
-function settingsExtras(){renderSrvBox();renderPushBox();$('#sGymName').value=gymName()}
+function settingsExtras(){renderSrvBox();renderPushBox();renderSiriBox();$('#sGymName').value=gymName()}
 $('#sGymName').addEventListener('change',()=>{settings.gymName=$('#sGymName').value.trim()||GYM_DEFAULT;$('#sGymName').value=settings.gymName;saveSettings();if(prefsReconcile()){persist();scheduleSync()}if(view==='todo'){const y=window.scrollY;render();window.scrollTo(0,y)}});
 /* ---------- 推送通知（Service Worker＋Web Push） ----------
    iPhone 須 iOS 16.4 或以上，並由「主畫面」開啟的 App 才可以開啟。
@@ -5830,7 +6111,7 @@ function reviewStats(list,mon,now,cats){
   const cps=live.filter(n=>n.cfg==='note'&&n.kind==='coupon');
   return {
     week:{start:mon,end:sun},
-    ev:{total:wk.length,done:wk.filter(e=>e.done).length,hours:Math.round(wk.reduce((a,e)=>a+hrs(e),0)*10)/10,
+    ev:{total:wk.filter(e=>!e.tt).length,done:wk.filter(e=>e.done&&!e.tt).length,hours:Math.round(wk.reduce((a,e)=>a+hrs(e),0)*10)/10,
       byCat:Object.entries(byCat).map(([k,v])=>[k,Math.round(v*10)/10]).sort((a,b)=>b[1]-a[1]),busiest:busiest(wk)},
     sport:wk.filter(e=>(e.geo||e.color===sportColor)&&(e.done||e.geo||e.date<today)).length,
     lists:live.filter(e=>e.cfg==='li'&&e.done&&inW(rvDay(e.doneAt))).length,
@@ -5984,6 +6265,342 @@ function applyTheme(){
 if(themeMQ.addEventListener)themeMQ.addEventListener('change',applyTheme);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-set]');if(!b)return;settings.theme=b.dataset.themeSet;saveSettings();applyTheme()});
 applyTheme();
+/* ---------- 重複事項及上課時間表 ----------
+   系列記錄：{id:'sr-…', cfg:'sr', title, allDay, start, end, location, notes, color,
+             freq:'d'|'wd'|'w'|'m', iv:1|2, days:[0-6], from, until, skipHol, tt, ex:[日期], rv, updatedAt}
+   每一次：一般事項 {id:'sv-<系列>-<yyyymmdd>', sr, srv, …}，由 srReconcile() 按規則產生（今日起 SR_AHEAD 日）。
+   - 產生的事項 updatedAt = 系列 rv，各裝置產生的版本完全相同，使用者改動（較新）一定勝出。
+   - 「原樣」= 未完成、未單獨修改（srx）；只有原樣的會跟系列更新或刪除。
+   - 單次刪除記入 ex，墓碑過期後亦不會重新產生；因假期暫停的墓碑有 srh，假期取消後會恢復。
+   - 上課（tt）不計入完成進度及逾期，今日頁顯示「下一節」。 */
+const SR_AHEAD=56;
+let srViewTo='';
+const srAll=()=>events.filter(e=>e.cfg==='sr'&&!e.deleted);
+const srById=id=>events.find(e=>e.id===id&&e.cfg==='sr');
+const srOf=e=>e&&e.sr?srById(e.sr):null;
+const srOccId=(s,ds)=>'sv-'+s.id.slice(3)+'-'+ds.replace(/-/g,'');
+const srPristine=e=>!e.done&&!e.srx;
+const isTask=e=>!e.tt;
+const SR_FIELDS=['title','allDay','start','end','location','notes','color','tt'];
+const srFields=s=>{const o={};for(const k of SR_FIELDS)o[k]=k==='tt'?(s.tt?1:0):s[k]??(k==='allDay'?false:'');if(!o.tt)delete o.tt;return o};
+const srMonday=d=>addDays(d,-((d.getDay()+6)%7));
+function srMatch(s,ds,ignoreHol){
+  if(!s.from||ds<s.from||(s.until&&ds>s.until))return false;
+  if((s.ex||[]).includes(ds))return false;
+  const d=parseYmd(ds),f=parseYmd(s.from),dow=d.getDay();
+  let ok;
+  if(s.freq==='d')ok=true;
+  else if(s.freq==='wd')ok=dow>=1&&dow<=5;
+  else if(s.freq==='m')ok=d.getDate()===f.getDate();
+  else{
+    const days=s.days&&s.days.length?s.days:[f.getDay()];ok=days.includes(dow);
+    const iv=Math.max(1,+s.iv||1);
+    if(ok&&iv>1)ok=Math.round((srMonday(d)-srMonday(f))/864e5/7)%iv===0;
+  }
+  if(ok&&!ignoreHol&&s.skipHol&&holOn(ds).length)ok=false;
+  return ok;
+}
+/* 按系列整理 from..to 之間的每一次；回傳是否有改動 */
+function srSync(s,from,to,map){
+  map=map||new Map(events.map(e=>[e.id,e]));
+  const f=s.from>from?s.from:from,end=s.until&&s.until<to?s.until:to,fields=srFields(s),now=Date.now();
+  let ch=false;
+  for(let d=parseYmd(f),ds=ymd(d);ds<=to;d=addDays(d,1),ds=ymd(d)){
+    const id=srOccId(s,ds),ex=map.get(id),want=!s.deleted&&ds<=end&&srMatch(s,ds);
+    if(want){
+      if(!ex){const e={id,sr:s.id,srv:s.rv,date:ds,...fields,done:false,updatedAt:s.rv};events.push(e);map.set(id,e);ch=true}
+      else if(ex.deleted&&(ex.srh||(ex.updatedAt||0)<s.rv)){Object.assign(ex,fields,{deleted:false,done:false,srv:s.rv,updatedAt:now});delete ex.srh;delete ex.srx;ch=true}
+      else if(!ex.deleted&&srPristine(ex)&&ex.srv!==s.rv){Object.assign(ex,fields,{srv:s.rv,updatedAt:Math.max(s.rv,(ex.updatedAt||0)+1)});if(!fields.tt)delete ex.tt;ch=true}
+    }else if(ex&&!ex.deleted&&srPristine(ex)){
+      ex.deleted=true;ex.updatedAt=now;if(!s.deleted&&ds<=end&&srMatch(s,ds,true))ex.srh=1;ch=true;
+    }
+  }
+  return ch;
+}
+/* 系列已刪除：清走今日起仍是原樣的每一次 */
+function srClear(sid,from){
+  let ch=false;const now=Date.now();
+  for(const e of events)if(e.sr===sid&&!e.deleted&&e.date>=from&&srPristine(e)){e.deleted=true;e.updatedAt=now;ch=true}
+  return ch;
+}
+let srKey='';
+function srReconcile(){
+  const t=todayStr(),hc=holCfg(),all=events.filter(e=>e.cfg==='sr');
+  const to=[ymd(addDays(new Date(),SR_AHEAD)),srViewTo].sort().pop();
+  const key=t+'|'+to+'|'+(hc?(hc.updatedAt||0)+':'+JSON.stringify(hc.list||[]).length:0)+'|'+all.map(s=>s.id+(s.deleted?'x':'')+s.rv+':'+(s.ex||[]).length).join(',');
+  if(key===srKey)return false;
+  srKey=key;
+  const map=new Map(events.map(e=>[e.id,e]));let ch=false;
+  for(const s of all)ch=(s.deleted?srClear(s.id,t):srSync(s,t,to,map))||ch;
+  return ch;
+}
+/* 月曆或週曆看得較遠時，先產生到該日 */
+function srEnsure(to){if(to>srViewTo&&events.some(e=>e.cfg==='sr'&&!e.deleted))srViewTo=to}
+
+/* ---------- 建立、修改、刪除 ---------- */
+function srCreate(fields,rule){
+  const now=Date.now(),s={id:'sr-'+uid(),cfg:'sr',...srFields(fields),freq:rule.freq||'w',iv:rule.iv||1,days:rule.days||[],from:rule.from||todayStr(),until:rule.until||'',skipHol:!!rule.skipHol,ex:rule.ex||[],rv:now,updatedAt:now};
+  if(fields.tt)s.tt=1;else delete s.tt;
+  events.push(s);srKey='';
+  srSync(s,todayStr(),ymd(addDays(new Date(),SR_AHEAD)));
+  return s;
+}
+function srUpdate(s,changes,from){
+  const now=Date.now();Object.assign(s,changes,{rv:now,updatedAt:now});if(!s.tt)delete s.tt;srKey='';
+  srSync(s,from||todayStr(),ymd(addDays(new Date(),SR_AHEAD)));
+}
+/* 改「這次及之後」：之前的保持原樣（日期在今日之後就分拆成新系列） */
+function srEditFrom(s,ds,changes){
+  if(ds<=s.from||ds<=todayStr()){srUpdate(s,changes,todayStr());return s}
+  const now=Date.now(),old=s.until;
+  s.until=ymd(addDays(parseYmd(ds),-1));s.rv=now;s.updatedAt=now;srKey='';
+  srSync(s,ds,ymd(addDays(new Date(),SR_AHEAD)));
+  const rule={freq:s.freq,iv:s.iv,days:s.days,from:ds,until:old,skipHol:s.skipHol,...('freq' in changes?{freq:changes.freq}:{}),...('iv' in changes?{iv:changes.iv}:{}),...('days' in changes?{days:changes.days}:{}),...('until' in changes?{until:changes.until}:{}),...('skipHol' in changes?{skipHol:changes.skipHol}:{})};
+  return srCreate({...srFields(s),...changes},{...rule,ex:(s.ex||[]).filter(x=>x>=ds)});
+}
+function srDeleteOne(e){
+  const s=srOf(e),now=Date.now();
+  if(s){s.ex=[...new Set([...(s.ex||[]),e.date])].sort();s.updatedAt=now;srKey=''}
+  e.deleted=true;e.updatedAt=now;
+}
+function srDeleteFrom(s,ds){
+  const now=Date.now();
+  if(ds<=s.from)s.deleted=true;else s.until=ymd(addDays(parseYmd(ds),-1));
+  s.rv=now;s.updatedAt=now;srKey='';
+  srClear(s.id,ds);
+}
+/* 規則文字，例如「逢星期一、三」「每兩週星期五」「每月 5 號」 */
+function srRuleText(s){
+  if(!s)return '';
+  const dn=d=>'日一二三四五六'[d],days=(s.days&&s.days.length?s.days:[parseYmd(s.from).getDay()]).slice().sort((a,b)=>((a+6)%7)-((b+6)%7));
+  const base=s.freq==='d'?'每日':s.freq==='wd'?'逢星期一至五':s.freq==='m'?`每月 ${parseYmd(s.from).getDate()} 號`:`${(+s.iv||1)>1?'每兩週':'逢'}星期${days.map(dn).join('、')}`;
+  return base+(s.until?`，至 ${mdShort(s.until)}`:'')+(s.skipHol?'，假期暫停':'');
+}
+
+/* ---------- 編輯器：重複設定 ---------- */
+const SR_DAYS=[1,2,3,4,5,6,0];
+$('#fDays').innerHTML=SR_DAYS.map(d=>`<button type="button" data-wd="${d}">${'日一二三四五六'[d]}</button>`).join('');
+$('#fDays').onclick=e=>{const b=e.target.closest('[data-wd]');if(b)b.classList.toggle('on')};
+function srEdPaint(){
+  const v=$('#fRep').value;$('#repMore').hidden=!v;$('#fDays').hidden=!(v==='w'||v==='w2');
+}
+$('#fRep').onchange=()=>{
+  if(($('#fRep').value==='w'||$('#fRep').value==='w2')&&!document.querySelector('#fDays .on')){const d=parseYmd($('#fDate').value||todayStr()).getDay();const b=document.querySelector(`#fDays [data-wd="${d}"]`);if(b)b.classList.add('on')}
+  srEdPaint();
+};
+function srEdFill(ev){
+  const s=srOf(ev);
+  const v=!s?'':s.freq==='w'&&(+s.iv||1)>1?'w2':s.freq;
+  $('#fRep').value=v;$('#fUntil').value=s?s.until||'':'';$('#fSkipHol').checked=s?!!s.skipHol:false;
+  const days=s?(s.days&&s.days.length?s.days:[parseYmd(s.from).getDay()]):[];
+  document.querySelectorAll('#fDays [data-wd]').forEach(b=>b.classList.toggle('on',days.includes(+b.dataset.wd)));
+  $('#repInfo').textContent=s?srRuleText(s):'';$('#repInfo').hidden=!s;
+  srEdPaint();
+}
+function srEdRule(date){
+  const v=$('#fRep').value;if(!v)return null;
+  let days=[...document.querySelectorAll('#fDays .on')].map(b=>+b.dataset.wd);
+  if((v==='w'||v==='w2')&&!days.length)days=[parseYmd(date).getDay()];
+  return{freq:v==='w2'?'w':v,iv:v==='w2'?2:1,days:v==='w'||v==='w2'?days:[],until:$('#fUntil').value||'',skipHol:$('#fSkipHol').checked};
+}
+/* 「只此一次」或「這次及之後」 */
+function srAsk(kind){
+  return new Promise(res=>{
+    $('#srAskT').textContent=kind==='del'?'刪除重複事項':'修改重複事項';
+    $('#srOne').textContent=kind==='del'?'只刪除這一次':'只改這一次';
+    $('#srAfter').textContent=kind==='del'?'刪除這次及之後':'改這次及之後';
+    const ov=$('#ovSrAsk'),done=v=>{ov.onclick=null;closeOv(ov);res(v)};
+    ov.onclick=e=>{const b=e.target.closest('[data-sra]');if(b)done(b.dataset.sra||null);else if(e.target===ov||e.target.closest('[data-close]'))done(null)};
+    openOv('#ovSrAsk');
+  });
+}
+
+/* ---------- 今日頁：下一節 ---------- */
+function ttNowNext(){
+  const nm=nowMin();let cur=null,next=null;
+  for(const e of eventsOn(todayStr())){if(!e.tt||e.allDay||!e.start)continue;const[s,en]=spanOf(e);if(s<=nm&&nm<en){if(!cur)cur=e}else if(s>nm&&!next)next=e}
+  return{cur,next};
+}
+function ttLine(){
+  const{cur,next}=ttNowNext(),loc=e=>e.location?`　${esc(e.location)}`:'';
+  if(cur)return `<span class="nx tt now">上緊　<b>${esc(cur.title)}</b>${loc(cur)}　尚餘 ${durTxt(spanOf(cur)[1]-nowMin())}${next?`；下一節 ${next.start}`:''}</span>`;
+  if(next)return `<span class="nx tt">下一節　<b>${esc(next.title)}</b>　${next.start}${loc(next)}（${durTxt(toMin(next.start)-nowMin())}後）</span>`;
+  return '';
+}
+
+/* ---------- 上課時間表 ---------- */
+const ttAll=()=>srAll().filter(s=>s.tt).sort((a,b)=>(((a.days[0]??0)+6)%7-((b.days[0]??0)+6)%7)||String(a.start).localeCompare(String(b.start)));
+let ttEditing=null;
+function ttSummary(){
+  const n=ttAll().length;if(!n)return '每週固定課堂';
+  const ws=ymd(srMonday(new Date())),we=ymd(addDays(srMonday(new Date()),6));
+  const k=live().filter(e=>e.tt&&e.date>=ws&&e.date<=we).length;
+  return `本週 ${k} 節`;
+}
+function renderTT(){
+  const all=ttAll(),first=all[0];
+  $('#ttFrom').value=first?first.from:todayStr();$('#ttUntil').value=first?first.until||'':'';
+  let h='';
+  for(const d of SR_DAYS){
+    const ss=all.filter(s=>(s.days||[])[0]===d);if(!ss.length)continue;
+    h+=`<div class="tt-day"><b>星期${'日一二三四五六'[d]}</b>${ss.map(s=>`<button class="tt-slot" data-ttedit="${s.id}"><span class="tm">${s.start}<small>${s.end||''}</small></span><span class="b"><span class="ti">${esc(s.title)}</span>${s.location?`<span class="meta">${esc(s.location)}</span>`:''}</span></button>`).join('')}</div>`;
+  }
+  $('#ttList').innerHTML=h||`<div class="sempty">未有課堂。按「新增一節」，輸入星期、時間及班別。</div>`;
+  $('#ttForm').hidden=true;$('#ttAdd').hidden=false;
+}
+function openTT(){renderTT();openOv('#ovTT')}
+function ttFormOpen(s,preset){
+  ttEditing=s||null;const p=s||preset||{};
+  const days=s?s.days:(preset&&preset.days)||[];
+  $('#ttDays').innerHTML=SR_DAYS.map(d=>`<button type="button" data-wd="${d}" class="${days.includes(d)?'on':''}">${'日一二三四五六'[d]}</button>`).join('');
+  $('#ttStart').value=p.start||'';$('#ttEnd').value=p.end||'';$('#ttTitle').value=p.title||'';$('#ttLoc').value=p.location||'';
+  $('#ttDel').hidden=!s;$('#ttForm').hidden=false;$('#ttAdd').hidden=true;
+  $('#ttFormT').textContent=s?'修改課堂':'新增課堂';
+  setTimeout(()=>$('#ttForm').scrollIntoView({block:'nearest',behavior:'smooth'}),60);
+}
+$('#ttDays').onclick=e=>{const b=e.target.closest('[data-wd]');if(!b)return;if(ttEditing){$('#ttDays .on')?.classList.remove('on')}b.classList.toggle('on')};
+function ttSave(){
+  const title=$('#ttTitle').value.trim(),start=$('#ttStart').value,end=$('#ttEnd').value,days=[...document.querySelectorAll('#ttDays .on')].map(b=>+b.dataset.wd);
+  if(!title){toast('請輸入班別或科目');$('#ttTitle').focus();return}
+  if(!days.length){toast('請選擇星期');return}
+  if(!start){toast('請輸入開始時間');return}
+  const from=$('#ttFrom').value||todayStr(),until=$('#ttUntil').value||'';
+  const fields={title,allDay:false,start,end:end||fromMin(Math.min(toMin(start)+45,1439)),location:$('#ttLoc').value.trim(),notes:'',color:COLORS[0],tt:1};
+  if(ttEditing)srUpdate(ttEditing,{...fields,days:[days[0]]});
+  else for(const d of days)srCreate(fields,{freq:'w',iv:1,days:[d],from,until,skipHol:true});
+  persist();scheduleSync();
+  const last=fields.end;renderTT();render();
+  toast(ttEditing?'已修改':`已加入 ${days.length} 節`);
+  if(!ttEditing)ttFormOpen(null,{days,start:last});
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-ttopen]')){openTT();return}
+  const ed=e.target.closest('[data-ttedit]');if(ed){const s=srById(ed.dataset.ttedit);if(s)ttFormOpen(s);return}
+});
+$('#ttAdd').onclick=()=>ttFormOpen(null,{days:[]});
+$('#ttCancel').onclick=()=>{$('#ttForm').hidden=true;$('#ttAdd').hidden=false};
+$('#ttSave').onclick=ttSave;
+$('#ttDel').onclick=()=>{if(!ttEditing)return;srDeleteFrom(ttEditing,todayStr());persist();scheduleSync();renderTT();render();toast('已刪除這一節（今日起）')};
+$('#ttTerm').onclick=()=>{
+  const from=$('#ttFrom').value||todayStr(),until=$('#ttUntil').value||'';
+  if(until&&until<from){toast('學期結束日早過開始日');return}
+  const all=ttAll();for(const s of all)if(s.from!==from||(s.until||'')!==until)srUpdate(s,{from,until},from<todayStr()?todayStr():from);
+  persist();scheduleSync();render();toast(all.length?'已更新學期日期':'已儲存');
+};
+/* ---------- 全 App 搜尋：行程、清單、記事及優惠券、人生規劃 ----------
+   只在本機搜尋，不經 AI。多個字詞以空格分隔，全部符合才算（不分大小寫）。
+   重複事項每個系列只列一次（下一次；已完結則列最後一次）。 */
+let sqT=0,sqMore={};
+const sNorm=s=>String(s||'').toLowerCase();
+const sTerms=q=>sNorm(q).split(/\s+/).filter(Boolean);
+const sHit=(terms,...f)=>{const t=sNorm(f.filter(Boolean).join(' '));return terms.every(x=>t.includes(x))};
+function sMark(text,terms){
+  const s=String(text||''),low=s.toLowerCase(),on=new Array(s.length).fill(false);
+  for(const t of terms){let i=0;while(t&&(i=low.indexOf(t,i))>=0){for(let k=i;k<i+t.length;k++)on[k]=true;i+=t.length}}
+  let out='',m=false;
+  for(let i=0;i<s.length;i++){if(on[i]!==m){out+=on[i]?'<mark>':'</mark>';m=on[i]}out+=esc(s[i])}
+  return out+(m?'</mark>':'');
+}
+function searchAll(q){
+  const terms=sTerms(q);if(!terms.length)return null;
+  const t=todayStr(),out={ev:[],li:[],nt:[],lf:[]},bySr=new Map();
+  for(const e of live()){
+    if(e.nt||!sHit(terms,e.title,e.location,e.notes))continue;
+    if(e.sr){const c=bySr.get(e.sr),up=e.date>=t;
+      if(!c||(up?(c.date<t||e.date<c.date):(c.date<t&&e.date>c.date)))bySr.set(e.sr,e);continue}
+    out.ev.push(e);
+  }
+  out.ev.push(...bySr.values());
+  out.ev.sort((a,b)=>{const fa=a.date>=t,fb=b.date>=t;if(fa!==fb)return fa?-1:1;const x=a.date+sortKey(a),y=b.date+sortKey(b);return fa?x.localeCompare(y):y.localeCompare(x)});
+  for(const x of events){
+    if(x.deleted)continue;
+    if(x.cfg==='li'&&sHit(terms,x.text,x.note))out.li.push(x);
+    else if(x.cfg==='note'&&sHit(terms,x.title,x.value,x.code,x.body))out.nt.push(x);
+    else if((x.cfg==='goal'||x.cfg==='ach')&&sHit(terms,x.title,x.why,x.note,...(x.steps||[]).map(s=>s.t)))out.lf.push(x);
+  }
+  out.li.sort((a,b)=>(a.done?1:0)-(b.done?1:0));
+  out.nt.sort((a,b)=>((a.used||(a.exp&&a.exp<t))?1:0)-((b.used||(b.exp&&b.exp<t))?1:0));
+  return out;
+}
+function sWhen(ds,t){
+  const d=parseYmd(ds),n=Math.round((d-parseYmd(t))/864e5);
+  if(n===0)return '今日';if(n===1)return '明日';if(n===-1)return '昨日';
+  if(n>1&&n<7)return `${n} 日後`;if(n<-1&&n>-7)return `${-n} 日前`;
+  return mdShort(ds)+(d.getFullYear()!==new Date().getFullYear()?`<br>${d.getFullYear()}`:'');
+}
+function renderSearch(){
+  const q=$('#sq').value,r=searchAll(q),box=$('#sres');
+  if(!r){box.innerHTML=`<div class="sres-empty">搜尋行程、清單、記事、優惠券及人生規劃。<br>例如輸入「牙科」，即可知道上次幾時睇牙。</div>`;return}
+  const terms=sTerms(q),t=todayStr();
+  const grp=(key,title,items,row)=>{if(!items.length)return '';const lim=sqMore[key]?items.length:6;
+    return `<div class="sres-g"><b>${title}　${items.length}</b><div class="sres-l">${items.slice(0,lim).map(row).join('')}${items.length>lim?`<button class="sr-more" data-sqmore="${key}">顯示全部 ${items.length} 項</button>`:''}</div></div>`};
+  let h='';
+  h+=grp('ev','行程',r.ev,e=>{const s=e.sr&&srOf(e),meta=[s?srRuleText(s):fmtTime(e),e.location].filter(Boolean).join('　');
+    return `<button class="sr-item" data-sqev="${e.id}" style="--c:${cv(e.color||COLORS[0])}"><i></i><span class="b"><span class="ti">${sMark(e.title,terms)}</span>${meta?`<span class="meta">${sMark(meta,terms)}</span>`:''}</span><span class="when ${e.date<t?'past':''}">${sWhen(e.date,t)}</span></button>`});
+  h+=grp('li','清單',r.li,x=>{const l=lsById(x.list);
+    return `<button class="sr-item" data-sqli="${x.id}" style="--c:${cv(COLORS[itCat(x)])}"><i></i><span class="b"><span class="ti">${sMark(x.text,terms)}</span><span class="meta">${esc(l?l.name:'清單')}${x.done?'　已完成':''}</span></span></button>`});
+  h+=grp('nt','記事及優惠券',r.nt,n=>{const cp=n.kind==='coupon',meta=[cp?n.value:'',cp&&n.exp?'有效至 '+mdShort(n.exp):'',n.used?'已使用':''].filter(Boolean).join('　')||String(n.body||'').replace(/\s+/g,' ').slice(0,40);
+    return `<button class="sr-item" data-sqnt="${n.id}" style="--c:${cv(cp?'#FF9E5E':'#4FE3FF')}"><i></i><span class="b"><span class="ti">${sMark(n.title||n.value||'記事',terms)}</span>${meta?`<span class="meta">${sMark(meta,terms)}</span>`:''}</span></button>`});
+  h+=grp('lf','人生規劃',r.lf,g=>`<button class="sr-item" data-sqlf="${g.id}" style="--c:${cv(lfC(g.area))}"><i></i><span class="b"><span class="ti">${sMark(g.title,terms)}</span><span class="meta">${g.cfg==='goal'?'目標':'成就'}${g.date?'　'+mdShort(g.date):g.due?'　'+mdShort(g.due)+'前':''}</span></span></button>`);
+  box.innerHTML=h||`<div class="sres-empty">找不到「${esc(q.trim())}」。</div>`;
+}
+function openSearch(){sqMore={};$('#sq').value='';renderSearch();openOv('#ovSearch');setTimeout(()=>$('#sq').focus(),250)}
+$('#searchBtn').onclick=openSearch;
+$('#sq').addEventListener('input',()=>{clearTimeout(sqT);sqMore={};sqT=setTimeout(renderSearch,120)});
+$('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#sq').blur()}});
+$('#sres').addEventListener('click',e=>{
+  const m=e.target.closest('[data-sqmore]');if(m){sqMore[m.dataset.sqmore]=1;renderSearch();return}
+  const close=()=>closeOv($('#ovSearch'));
+  let b=e.target.closest('[data-sqev]');if(b){const ev=events.find(x=>x.id===b.dataset.sqev);if(ev){close();openEditor(ev)}return}
+  b=e.target.closest('[data-sqli]');if(b){close();openLi(b.dataset.sqli);return}
+  b=e.target.closest('[data-sqnt]');if(b){close();openNote(b.dataset.sqnt);return}
+  b=e.target.closest('[data-sqlf]');if(b){const g=events.find(x=>x.id===b.dataset.sqlf);close();if(g&&g.cfg==='goal')openGoal(g.id);else if(g)openAch(g.id)}
+});
+/* ---------- Siri 加事項（同步伺服器第 5 版） ----------
+   捷徑呼叫 ?act=siri&key=同步密碼&text=句子，伺服器即時寫入雲端並回覆一句（Siri 讀出）。
+   「AI 理解日期」：把 AI 設定（金鑰、網址、模型）存到使用者自己的 Apps Script 指令碼屬性；
+   沒有啟用時，伺服器把句子加入今日全日待辦。App 同步後，以 via:'siri' 提示新加入的項目。 */
+const SIRI_MIN=5;
+function siriUrl(){return settings.gdUrl+'?act=siri&key='+encodeURIComponent(settings.gdKey)+'&text='}
+function renderSiriBox(){
+  const b=$('#siriBox');if(!b)return;
+  if(DEMO){b.innerHTML=`<p class="hint" style="margin:0">示範版不可使用。正式版設定後，可以講「嘿 Siri，加日曆」直接加入事項。</p>`;return}
+  if(settings.syncMode!=='gdrive'||!settings.gdUrl){b.innerHTML=`<p class="hint" style="margin:0">需要先設定 Google Drive 同步。</p>`;return}
+  const v=settings.gdServer||0;
+  if(v<SIRI_MIN){b.innerHTML=`<p class="hint" style="margin:0 0 10px">需要把同步伺服器更新到第 ${SIRI_MIN} 版（現時第 ${v||'？'} 版）。</p><button class="btn ghost" data-srvupd style="width:100%">查看更新步驟</button>`;return}
+  const on=!!settings.siriAI,canAI=!!settings.apiKey;
+  b.innerHTML=`<p class="hint" style="margin:0 0 10px">講「嘿 Siri，加日曆」即可加入事項，不用打開 App。</p>
+    <div class="field"><label class="toggle">用 AI 理解日期及時間<input type="checkbox" id="sSiriAI" ${on?'checked':''} ${!canAI&&!on?'disabled':''}></label>
+    <p class="hint" style="margin:6px 0 0">${canAI||on?'開啟後，AI 金鑰會存到你自己的 Apps Script 專案（只有你的 Google 帳戶看到），用來理解 Siri 的句子。':'先在上面「AI 助手」填寫 API Key。未開啟時，Siri 會把句子加入今日待辦。'}</p></div>
+    <button class="btn ghost" data-siriopen style="width:100%">設定捷徑</button>`;
+  const t=$('#sSiriAI');if(t)t.onchange=()=>siriSetAI(t.checked);
+}
+async function siriSetAI(on){
+  const t=$('#sSiriAI');if(t)t.disabled=true;
+  try{
+    readSettings();
+    const r=await gdPost({act:'aikey',ai:on?{k:settings.apiKey,b:settings.baseUrl,m:settings.model}:null,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Macau'});
+    settings.siriAI=!!r.on;saveSettings();toast(r.on?'已啟用：Siri 會用 AI 理解日期':'已停用，伺服器已刪除 AI 金鑰');
+  }catch(e){toast('未能更新：'+e.message,3500);if(t)t.checked=!on}
+  renderSiriBox();
+}
+function openSiri(){
+  $('#siriAiSt').textContent=settings.siriAI?'AI 理解日期：已開啟':'AI 理解日期：未開啟（句子會加入今日待辦）';
+  $('#siriAiSt').classList.toggle('ok',!!settings.siriAI);
+  openOv('#ovSiri');
+}
+$('#siriCopy').onclick=()=>{if(!settings.gdUrl){toast('請先設定 Google Drive 同步');return}copyText(siriUrl(),'捷徑網址')};
+document.addEventListener('click',e=>{if(e.target.closest('[data-siriopen]'))openSiri()});
+/* 同步後提示 Siri 新加入的項目（只記在本機） */
+function siriNotice(){
+  const seen=new Set(store.get('cal.siriSeen',[]));
+  const fresh=events.filter(e=>e.via==='siri'&&!e.deleted&&!seen.has(e.id));
+  if(!fresh.length)return;
+  for(const e of fresh)seen.add(e.id);
+  store.set('cal.siriSeen',[...seen].slice(-200));
+  const e=fresh[0];
+  setTimeout(()=>toast(fresh.length>1?`Siri 已加入 ${fresh.length} 項`:`Siri 已加入：${e.title}${e.date?'（'+mdShort(e.date)+'）':''}`,3200),500);
+}
 autosize();
 render();
 snapDaily();

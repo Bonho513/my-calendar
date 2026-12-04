@@ -1,6 +1,6 @@
 # 我的日曆
 
-iPhone 主畫面使用的個人日曆網頁 App：以 AI 輸入行程、Google Drive 跨裝置同步、Google 日曆雙向同步、清單、優惠券、健身紀錄、人生規劃、加密備忘錄、推送通知及 Scriptable 主畫面小工具。
+iPhone 主畫面使用的個人日曆網頁 App：以 AI 輸入行程、重複事項及上課時間表、全 App 搜尋、Siri 加事項、Google Drive 跨裝置同步、Google 日曆雙向同步、清單、優惠券、健身紀錄、人生規劃、加密備忘錄、推送通知及 Scriptable 主畫面小工具。
 
 網址：https://bonho513.github.io/my-calendar/
 

@@ -1,0 +1,21 @@
+<!-- Siri 加事項：捷徑設定步驟 -->
+<div class="overlay" id="ovSiri"><div class="sheet" role="dialog" aria-label="設定 Siri 加事項">
+  <h3>設定 Siri 加事項<button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <p class="hint" style="margin:0 0 14px">設定一次，之後講「嘿 Siri，加日曆」，再講要加的事，例如「星期五下晝三點開會」。Siri 會讀出加入了甚麼；即使未打開 App 亦會即時存入雲端。</p>
+  <p class="siri-st" id="siriAiSt"></p>
+  <h4>1. 複製捷徑網址</h4>
+  <p class="hint" style="margin:0">網址包含你的同步密碼，只可放在你自己 iPhone 的捷徑，不要傳給別人。</p>
+  <div class="siri-copy"><button class="btn primary" id="siriCopy">複製捷徑網址</button></div>
+  <h4>2. 在「捷徑」App 建立捷徑</h4>
+  <p class="hint" style="margin:0 0 8px">動作可在下方搜尋欄輸入名稱找到。</p>
+  <ol class="siri-steps">
+    <li>打開「捷徑」App，按右上角「＋」，把名稱改為 <b>加日曆</b>。</li>
+    <li>加入動作「<b>要求輸入</b>」，提示寫 <code>要加咩？</code>。</li>
+    <li>加入動作「<b>URL 編碼</b>」，輸入選「提供的輸入」。</li>
+    <li>加入動作「<b>文字</b>」，貼上剛才複製的網址，然後在最尾插入變數「<b>URL 編碼文字</b>」。</li>
+    <li>加入動作「<b>取得 URL 的內容</b>」，URL 選「文字」。</li>
+    <li>加入動作「<b>朗讀文字</b>」，內容選「URL 的內容」。按「完成」。</li>
+  </ol>
+  <h4 style="margin-top:18px">3. 試用</h4>
+  <p class="hint" style="margin:0">講「嘿 Siri，加日曆」，再講「聽日下晝三點睇牙醫」。完成後打開 App 便會見到。</p>
+</div></div>

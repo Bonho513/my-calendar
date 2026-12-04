@@ -1,0 +1,33 @@
+<!-- 重複事項：只此一次／這次及之後 -->
+<div class="overlay" id="ovSrAsk"><div class="sheet sr-ask" role="dialog" aria-labelledby="srAskT">
+  <h3><span id="srAskT">修改重複事項</span><button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <div class="sr-ask-b">
+    <button class="btn ghost" data-sra="one" id="srOne">只改這一次</button>
+    <button class="btn primary" data-sra="after" id="srAfter">改這次及之後</button>
+  </div>
+</div></div>
+
+<!-- 上課時間表 -->
+<div class="overlay" id="ovTT"><div class="sheet" role="dialog" aria-label="上課時間表">
+  <h3>上課時間表<button class="x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+  <p class="hint">每週固定課堂。遇到假期自動暫停；不計入完成進度及逾期。今日頁會顯示下一節。</p>
+  <div class="row field tt-term">
+    <div><label for="ttFrom">學期開始</label><input id="ttFrom" type="date"></div>
+    <div><label for="ttUntil">學期結束</label><input id="ttUntil" type="date"></div>
+  </div>
+  <button class="lnk tt-termsave" id="ttTerm">套用學期日期</button>
+  <div id="ttList" class="tt-list"></div>
+  <button class="btn ghost" id="ttAdd" style="width:100%">新增一節</button>
+  <div class="tt-form" id="ttForm" hidden>
+    <h4 id="ttFormT">新增課堂</h4>
+    <div class="field"><label>星期</label><div class="wdays" id="ttDays" role="group" aria-label="星期"></div></div>
+    <div class="row field"><div><label for="ttStart">開始</label><input id="ttStart" type="time"></div><div><label for="ttEnd">結束</label><input id="ttEnd" type="time"></div></div>
+    <div class="field"><label for="ttTitle">班別或科目</label><input id="ttTitle" placeholder="例如：高一戊 物聯網" autocomplete="off"></div>
+    <div class="field"><label for="ttLoc">地點</label><input id="ttLoc" placeholder="例如：B201，可留空" autocomplete="off"></div>
+    <div class="actions">
+      <button class="btn danger" id="ttDel" hidden>刪除這一節</button>
+      <button class="btn ghost" id="ttCancel">取消</button>
+      <button class="btn primary" id="ttSave">儲存</button>
+    </div>
+  </div>
+</div></div>

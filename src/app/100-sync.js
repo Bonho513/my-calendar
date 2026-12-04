@@ -38,7 +38,7 @@ async function sync(manual){
       const remote=await syncDrive();const merged=merge(events,remote);
       for(const e of merged)if(!e.cfg&&!e.color&&e.title)e.color=colorFor('',e.title+' '+(e.notes||''));
       const dd=geoDedupe(merged);const changedLocal=dd||JSON.stringify(merged)!==JSON.stringify(events);
-      safetyAfterMerge(events,merged,'同步');events=merged;persist();settings.lastSync=Date.now();saveSettings();if(dd||evSig(merged)!==evSig(remote))syncAgain=true;snapDaily();
+      safetyAfterMerge(events,merged,'同步');events=merged;persist();siriNotice();settings.lastSync=Date.now();saveSettings();if(dd||evSig(merged)!==evSig(remote))syncAgain=true;snapDaily();
       if(changedLocal&&view!=='ai'){const y=window.scrollY;render();window.scrollTo(0,y)}
       if(manual)toast('已與 Google Drive 同步');
       if(gcErr&&(gcErr!==gcErrShown||manual)&&gcCfg()&&gcCfg().on){gcErrShown=gcErr;toast(gcErrMsg(gcErr),5000)}else if(!gcErr)gcErrShown='';

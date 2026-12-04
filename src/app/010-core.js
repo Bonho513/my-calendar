@@ -68,6 +68,11 @@ function demoEvents(){
   const dw=i=>{const lv=Math.floor((18-i)/6)*2.5,g=(n,b,inc,k)=>({n,s:Array.from({length:k},(_,j)=>({w:b+lv*(b>50?4:1)+inc*Math.min(j,2),r:12-j,t:1}))});return i%2?[g('哈克',60,10,4),g('腿推',100,20,3)]:[g('飛鳥',15,2.5,4),g('臥推',40,5,4)]};
   [4,6,9,11,13,16,18,20,23,27,30,32,34,37,41,44,46,48,51].forEach((o,i)=>{const st=['18:20','18:45','19:05','07:30'][i%4],len=[62,75,55,80][i%3];out.push({id:'demogym'+i,title:'健身',date:d(-o),start:st,end:fromMin(toMin(st)+len),allDay:false,color:C(3),location:'健身室',notes:'到達地點時自動記錄',done:true,geo:'gym',geoOut:true,wk:dw(i),updatedAt:1})});
   const gs=Math.max(0,nowMin()-42);out.push({id:'demogymlive',title:'健身',date:d(0),start:fromMin(gs),end:fromMin(Math.min(1439,gs+40)),allDay:false,color:C(3),location:'健身室',notes:'到達地點時自動記錄',done:false,geo:'gym',geoSeen:Date.now(),wk:[{n:'飛鳥',s:[{w:20,r:12,t:Date.now()-900000},{w:22.5,r:10,t:Date.now()-500000}]},{n:'哈克',s:[]}],updatedAt:1});
+  /* 示範上課時間表：今日稍後有一節，方便看到「下一節」 */
+  const mon=ymd(addDays(t,-((t.getDay()+6)%7))),later=fromMin(Math.min(22*60,Math.ceil((nowMin()+50)/15)*15));
+  [[1,'08:00','08:45','高一戊 物聯網','B201'],[1,'10:00','10:45','初三己 資訊科技','電腦室一'],[2,'08:50','09:35','高一丙 物聯網','B201'],[3,'08:00','08:45','高一戊 物聯網','B201'],
+   [4,'14:00','14:45','高二丙 編程','電腦室二'],[5,'09:40','10:25','初三己 資訊科技','電腦室一'],[t.getDay(),later,fromMin(Math.min(1439,toMin(later)+45)),'高一戊 專題','B201']]
+   .forEach(([wd,st,en,ti,loc],i)=>out.push({id:'sr-demo'+i,cfg:'sr',title:ti,allDay:false,start:st,end:en,location:loc,notes:'',color:C(0),tt:1,freq:'w',iv:1,days:[wd],from:mon,until:'',skipHol:true,ex:[],rv:1,updatedAt:1}));
   out.push({id:'ls-demo',cfg:'list',name:'本週要做',created:1,order:1,updatedAt:1});
   const st=a=>a.map(([t,dn],i)=>({id:'s'+i,t,done:!!dn,doneAt:dn?1:0}));
   [['考取 IT 專業認證',1,'y1',d(30),'為轉職及升級打好基礎',st([['報名考試',1],['完成模擬試題 3 份',1],['溫習網絡安全章節',0],['正式應考',0]])],

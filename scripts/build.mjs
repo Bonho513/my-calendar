@@ -26,7 +26,7 @@ export function build({ demo = false } = {}) {
     if (/<\/script/i.test(s)) throw new Error(`${n} 不可包含 </script`);
   if (demo) {
     app = app.replace('const DEMO=false;', 'const DEMO=true;');
-    app = app.replace(/store\.(get|set)\('cal\./g, "store.$1('cal.v12.");
+    app = app.replace(/store\.(get|set)\('cal\./g, "store.$1('cal.v13.");
   }
   const html = fill(read('src/index.html'), {
     STYLES: parts('src/styles'),

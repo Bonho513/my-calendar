@@ -1,11 +1,12 @@
-// 我的日曆：Google Drive 同步伺服器（Google Apps Script）第 4 版
+// 我的日曆：Google Drive 同步伺服器（Google Apps Script）第 5 版
 // 由日曆 App 自動產生，已包含你的同步密碼。
 // 首次部署：部署 → 新增部署作業 → 網頁應用程式 → 執行身分「我」→ 具有存取權的使用者「所有人」。
 // 更新：貼上新程式碼並儲存 → 函式選單選「setup」並按「執行」（授權）→ 部署 → 管理部署作業 → 編輯 → 版本選「新版本」→ 部署（網址不變）。
+// 第 5 版新增：Siri 加事項（捷徑以 ?act=siri&text= 呼叫；可選用 AI 理解日期，金鑰只存於此專案的指令碼屬性）。
 // 第 4 版新增：Google Drive 自動備份（最近 14 日每日一份、之前 12 週每週一份、12 個月每月一份）、推送通知（Web Push，VAPID 金鑰只儲存在此專案）。
 const KEY = "__KEY__";
 const FILE_NAME = "my-calendar-data.json";
-const SERVER_VERSION = 4;
+const SERVER_VERSION = 5;
 const CAL_PAST_DAYS = 30, CAL_FUTURE_DAYS = 365, CAL_PULL_EVERY = 90 * 1000, CAL_MAX_PUSH = 40;
 const TO_GCOLOR = { "#4F7BFF": "9", "#FFC94D": "5", "#FF6F9C": "4", "#3FE0A5": "10", "#A98BFF": "3", "#3FD3F0": "7", "#8C97B8": "8" };
 const FROM_GCOLOR = { "9": "#4F7BFF", "5": "#FFC94D", "6": "#FFC94D", "4": "#FF6F9C", "11": "#FF6F9C", "10": "#3FE0A5", "2": "#3FE0A5", "3": "#A98BFF", "1": "#A98BFF", "7": "#3FD3F0", "8": "#8C97B8" };
@@ -260,6 +261,7 @@ function doGet(e) {
   if (p.act === "snaps") return out_({ ok: true, snaps: snapList_() });
   if (p.act === "snap") return out_(snapGet_(p.name));
   if (p.act === "vapid") return out_({ ok: true, pub: vapid_().pub });
+  if (p.act === "siri") return text_(siri_(p.text));
   const f = getFile_();
   return out_({ ok: true, server: SERVER_VERSION, events: read_(f), updated: f.getLastUpdated().getTime() });
 }
@@ -272,6 +274,7 @@ function doPost(e) {
     return out_({ ok: false, error: "bad_request" });
   }
   if (!body || body.key !== KEY) return out_({ ok: false, error: "unauthorized" });
+  if (body.act === "aikey") return out_(aiKey_(body));
   if (body.act) return out_(pushApi_(body));
   const lock = LockService.getScriptLock();
   lock.waitLock(25000);
@@ -701,4 +704,91 @@ function pushSend_(sub, n) {
     muteHttpExceptions: true
   });
   return r.getResponseCode();
+}
+
+// ---------- Siri 加事項（第 5 版） ----------
+// 捷徑：「要求輸入」→「URL 編碼」→ 本網址 ?act=siri&key=同步密碼&text=句子 →「取得 URL 內容」→「朗讀文字」。
+// 有 AI 設定時用 AI 理解日期及時間；沒有時加入今日全日待辦。重複事項只寫入系列，App 開啟時產生每一次。
+const SIRI_CATS = [["工作", "#4F7BFF"], ["截止", "#FFC94D"], ["生活", "#FF6F9C"], ["運動", "#3FE0A5"], ["學習", "#A98BFF"], ["健康", "#3FD3F0"], ["其他", "#8C97B8"]];
+const SIRI_WD = "日一二三四五六";
+
+function aiKey_(b) {
+  const props = PropertiesService.getScriptProperties();
+  if (!b.ai || !b.ai.k) { props.deleteProperty("ai"); return { ok: true, on: false }; }
+  props.setProperty("ai", JSON.stringify({ k: String(b.ai.k), b: String(b.ai.b || "https://api.deepseek.com"), m: String(b.ai.m || "deepseek-chat"), tz: String(b.tz || "") }));
+  return { ok: true, on: true };
+}
+
+function aiCfg_() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty("ai") || "null"); } catch (e) { return null; }
+}
+
+function siriWd_(ds, tz) {
+  return Number(Utilities.formatDate(Utilities.parseDate(ds + " 12:00", tz, "yyyy-MM-dd HH:mm"), tz, "u")) % 7;
+}
+
+function siriParse_(text, ai, tz) {
+  const now = new Date(), ds = Utilities.formatDate(now, tz, "yyyy-MM-dd"), hm = Utilities.formatDate(now, tz, "HH:mm");
+  const sys = "你是日曆助手。現在是 " + ds + " " + hm + "，星期" + SIRI_WD[siriWd_(ds, tz)] + "。一週由星期一開始。\n" +
+    "把使用者講的一句話變成一個行程，只輸出 JSON：{\"title\":\"15 字內\",\"date\":\"YYYY-MM-DD\",\"start\":\"HH:MM\" 或 null,\"end\":\"HH:MM\" 或 null,\"allDay\":true 或 false,\"location\":\"\",\"notes\":\"\",\"category\":\"工作|截止|生活|運動|學習|健康|其他\",\"repeat\":null 或 {\"freq\":\"daily|weekdays|weekly|biweekly|monthly\",\"days\":[\"一\"],\"until\":\"YYYY-MM-DD\" 或 null,\"class\":true 或 false}}\n" +
+    "規則：「聽日/明天、後日、下星期三、月尾、15號」換算成實際日期；只講日子時取最近的未來日期；「下星期X」= 下一個日曆週的星期X。沒有日期 → 今日。" +
+    "時間用 24 小時制（下午3點 = 15:00，晚上7點半 = 19:30，中午 = 12:00）；沒有時間 → allDay true。只有開始時間就按性質估計結束時間（例如會議 1 小時）。" +
+    "交功課、考試、報名、deadline → 截止；會議、工作 → 工作；上課、溫習 → 學習；食飯、聚會、生日 → 生活；運動 → 運動；睇醫生 → 健康；其他 → 其他。" +
+    "句子有「逢、每」才用 repeat；上課、班別（例如高一戊）→ class true。title 精簡，地點放 location，其他細節放 notes。";
+  const base = String(ai.b || "https://api.deepseek.com").replace(/\/+$/, "");
+  const url = /\/chat\/completions$/.test(base) ? base : base + "/chat/completions";
+  const body = { model: ai.m || "deepseek-chat", temperature: 0, response_format: { type: "json_object" }, messages: [{ role: "system", content: sys }, { role: "user", content: text }] };
+  const go = function (b) { return UrlFetchApp.fetch(url, { method: "post", contentType: "application/json", headers: { Authorization: "Bearer " + ai.k }, payload: JSON.stringify(b), muteHttpExceptions: true }); };
+  let r = go(body);
+  if (r.getResponseCode() === 400) { delete body.response_format; r = go(body); }
+  if (r.getResponseCode() !== 200) return null;
+  const c = String(JSON.parse(r.getContentText()).choices[0].message.content || "");
+  const m = c.match(/\{[\s\S]*\}/);
+  return m ? JSON.parse(m[0]) : null;
+}
+
+function siri_(text) {
+  text = String(text || "").replace(/\s+/g, " ").trim().slice(0, 200);
+  if (!text) return "未聽到內容，請再講一次。";
+  const ai = aiCfg_(), tz = (ai && ai.tz) || tz_(), now = Date.now(), today = Utilities.formatDate(new Date(), tz, "yyyy-MM-dd");
+  const okd = function (v) { return /^\d{4}-\d{2}-\d{2}$/.test(String(v || "")); };
+  const okt = function (v) { return /^\d{2}:\d{2}$/.test(String(v || "")); };
+  const mdw = function (ds) { const p = ds.split("-"); return Number(p[1]) + "月" + Number(p[2]) + "日（星期" + SIRI_WD[siriWd_(ds, tz)] + "）"; };
+  let p = null;
+  if (ai) { try { p = siriParse_(text, ai, tz); } catch (e) { p = null; } }
+  let rec, say;
+  if (p && p.title) {
+    const ci = SIRI_CATS.map(function (c) { return c[0]; }).indexOf(String(p.category || ""));
+    const allDay = !!p.allDay || !okt(p.start);
+    const base = { title: String(p.title).slice(0, 60), allDay: allDay, start: allDay ? "" : p.start, end: allDay ? "" : (okt(p.end) ? p.end : ""), location: String(p.location || "").slice(0, 80), notes: String(p.notes || "").slice(0, 300), color: SIRI_CATS[ci < 0 ? 6 : ci][1] };
+    const date = okd(p.date) ? p.date : today;
+    const when = allDay ? "全日" : base.start + (base.end ? " 至 " + base.end : "");
+    if (p.repeat && p.repeat.freq) {
+      const fq = String(p.repeat.freq);
+      const days = (p.repeat.days || []).map(function (d) { return SIRI_WD.indexOf(String(d).replace(/星期|週|周/g, "").trim()); }).filter(function (x) { return x >= 0; });
+      const freq = fq === "daily" ? "d" : fq === "weekdays" ? "wd" : fq === "monthly" ? "m" : "w";
+      rec = Object.assign({ id: "sr-" + Utilities.getUuid().replace(/-/g, "").slice(0, 14), cfg: "sr" }, base, {
+        freq: freq, iv: fq === "biweekly" ? 2 : 1, days: freq === "w" ? (days.length ? days : [siriWd_(date, tz)]) : [], from: date,
+        until: okd(p.repeat.until) ? p.repeat.until : "", skipHol: !!p.repeat.class, ex: [], rv: now, updatedAt: now, via: "siri" });
+      if (p.repeat.class) rec.tt = 1;
+      const rule = freq === "d" ? "每日" : freq === "wd" ? "逢星期一至五" : freq === "m" ? "每月" : (rec.iv > 1 ? "每兩週" : "逢") + "星期" + rec.days.map(function (d) { return SIRI_WD[d]; }).join("、");
+      say = "已加入重複事項：" + rule + " " + when + "，" + base.title + "。打開 App 後會顯示每一次。";
+    } else {
+      rec = Object.assign({ id: "si-" + Utilities.getUuid().replace(/-/g, "").slice(0, 14), date: date }, base, { done: false, updatedAt: now, via: "siri" });
+      say = "已加入：" + mdw(date) + " " + when + "，" + base.title + (base.location ? "，地點 " + base.location : "") + "。";
+    }
+  } else {
+    rec = { id: "si-" + Utilities.getUuid().replace(/-/g, "").slice(0, 14), title: text.slice(0, 60), date: today, allDay: true, start: "", end: "", location: "", notes: "", color: "#8C97B8", done: false, updatedAt: now, via: "siri" };
+    say = (ai ? "未能理解日期，已加入今日待辦：" : "已加入今日待辦：") + rec.title + "。";
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(25000);
+  try {
+    const f = getFile_(), data = readAll_(f);
+    try { snapshot_(f, data.events); } catch (x) {}
+    write_(f, merge_(data.events, [rec]), data);
+  } finally {
+    lock.releaseLock();
+  }
+  return say;
 }

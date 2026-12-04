@@ -11,6 +11,14 @@
     <div><label for="fStart">開始</label><input id="fStart" type="time"></div>
     <div><label for="fEnd">結束</label><input id="fEnd" type="time"></div>
   </div>
+  <div class="field" id="repRow"><label for="fRep">重複</label><select id="fRep"><option value="">不重複</option><option value="d">每日</option><option value="wd">逢星期一至五</option><option value="w">每週</option><option value="w2">每兩週</option><option value="m">每月</option></select>
+    <p class="hint rep-info" id="repInfo" hidden></p>
+    <div class="rep-more" id="repMore" hidden>
+      <div class="wdays" id="fDays" role="group" aria-label="星期"></div>
+      <div class="field"><label for="fUntil">直到（可留空）</label><input id="fUntil" type="date"></div>
+      <label class="toggle">遇到假期暫停<input type="checkbox" id="fSkipHol"></label>
+    </div>
+  </div>
   <div class="field"><label for="fLoc">地點</label><input id="fLoc" placeholder="可留空"></div>
   <div class="field"><label for="fNotes">備註</label><textarea id="fNotes" placeholder="可留空" style="min-height:70px;resize:vertical"></textarea></div>
   <div class="field" id="doneRow"><label class="toggle">已完成<input type="checkbox" id="fDone"></label></div>

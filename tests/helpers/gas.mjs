@@ -67,7 +67,7 @@ export function loadServer({ files = {}, fetch } = {}) {
   const ctx = {
     console, BigInt, Math, Date, JSON,
     Utilities: makeUtilities(),
-    PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); } }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: (k) => { delete props[k]; } }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
     Session: { getScriptTimeZone: () => 'Asia/Macau' },
     ContentService: { MimeType: { JSON: 'json', TEXT: 'text' }, createTextOutput: (s) => ({ s, setMimeType() { return this; } }) },
@@ -79,7 +79,7 @@ export function loadServer({ files = {}, fetch } = {}) {
       createFolder: (n) => mkFolder(n),
     },
     UrlFetchApp: {
-      fetch: (url, opt) => { fetches.push({ url, opt }); const code = fetch ? fetch(url, opt) : 201; return { getResponseCode: () => code }; },
+      fetch: (url, opt) => { fetches.push({ url, opt }); const res = fetch ? fetch(url, opt) : 201; const code = typeof res === 'object' ? res.code : res; return { getResponseCode: () => code, getContentText: () => (res && res.body) || '' }; },
       getRequest: () => ({}),
     },
     ScriptApp: {

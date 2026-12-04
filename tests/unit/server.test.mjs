@@ -169,7 +169,7 @@ test('排程執行：同一通知只發一次', () => {
 test('同步：合併及每日快照（保留 14 日）', () => {
   const S = loadServer({ files: { 'my-calendar-data.json': JSON.stringify({ events: [{ id: 'x', title: '舊', updatedAt: 1 }] }) } });
   const r = S.post({ key: 'k1', events: [{ id: 'y', title: '新', updatedAt: 2 }] });
-  assert.equal(r.server, 4);
+  assert.equal(r.server, 5);
   assert.deepEqual([...r.events.map((e) => e.id)].sort(), ['x', 'y']);
   const snaps = S.get({ key: 'k1', act: 'snaps' }).snaps;
   assert.equal(snaps.length, 1);
@@ -197,4 +197,35 @@ test('備份保留：14 份每日＋12 週每週＋12 個月每月', () => {
   assert.ok(keep.includes('2026-10-31') && keep.includes('2026-01-31'), '每月最後一份');
   assert.ok(!keep.includes('2025-12-31') && !keep.includes('2025-06-15'), '超過 12 個月的刪除');
   assert.ok(keep.includes('2026-09-20') && !keep.includes('2026-09-19'), '每週最後一份（星期日）');
+});
+
+test('Siri 加事項：未設定 AI 時加入今日全日待辦', () => {
+  const s = loadServer({ files: { 'my-calendar-data.json': JSON.stringify({ events: [] }) } });
+  const say = s.api.doGet({ parameter: { key: 'k1', act: 'siri', text: '買牛奶' } }).s;
+  assert.match(say, /已加入今日待辦：買牛奶/);
+  const ev = JSON.parse(s.root[0].content).events[0];
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Macau' }).format(new Date());
+  assert.equal(ev.title, '買牛奶'); assert.equal(ev.date, today); assert.equal(ev.allDay, true); assert.equal(ev.via, 'siri');
+  assert.equal(s.api.doGet({ parameter: { key: 'bad', act: 'siri', text: 'x' } }).s, '同步密碼不正確');
+});
+
+test('Siri 加事項：AI 理解日期、時間及重複', () => {
+  let reply = { title: '開會', date: '2026-12-05', start: '15:00', end: '16:00', allDay: false, location: '會議室', category: '工作', repeat: null };
+  const s = loadServer({ files: { 'my-calendar-data.json': JSON.stringify({ events: [] }) },
+    fetch: (url, opt) => /chat\/completions/.test(url) ? { code: 200, body: JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) } }] }) } : 201 });
+  assert.equal(s.post({ key: 'k1', act: 'aikey', ai: { k: 'sk-x', b: 'https://api.deepseek.com', m: 'deepseek-chat' }, tz: 'Asia/Macau' }).on, true);
+  const say = s.api.doGet({ parameter: { key: 'k1', act: 'siri', text: '星期六下晝三點開會' } }).s;
+  assert.equal(say, '已加入：12月5日（星期六） 15:00 至 16:00，開會，地點 會議室。');
+  const call = s.fetches.find((f) => /chat\/completions/.test(f.url));
+  assert.equal(call.opt.headers.Authorization, 'Bearer sk-x');
+  let evs = JSON.parse(s.root[0].content).events;
+  assert.equal(evs[0].color, '#4F7BFF'); assert.equal(evs[0].start, '15:00');
+  reply = { title: '高一戊', date: '2026-12-07', start: '08:00', end: '08:45', allDay: false, category: '學習', repeat: { freq: 'weekly', days: ['一', '三'], until: null, class: true } };
+  const say2 = s.api.doGet({ parameter: { key: 'k1', act: 'siri', text: '逢星期一三八點高一戊上堂' } }).s;
+  assert.match(say2, /已加入重複事項：逢星期一、三 08:00 至 08:45，高一戊/);
+  evs = JSON.parse(s.root[0].content).events;
+  const sr = evs.find((e) => e.cfg === 'sr');
+  assert.deepEqual([...sr.days], [1, 3]); assert.equal(sr.tt, 1); assert.equal(sr.skipHol, true); assert.equal(sr.from, '2026-12-07');
+  assert.equal(s.post({ key: 'k1', act: 'aikey', ai: null }).on, false);
+  assert.equal(s.props.ai, undefined);
 });

@@ -47,8 +47,9 @@ function resCard(r,i,j){
     return `<div class="tk ${r.type} ${r.undone?'undone':''}" style="--c:${cv('#FFC94D')}"><div class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${AIC.list[2]}</svg><span>${r.type==='todo'?(r.items||[]).length+' 項':'清單'}</span></div><div class="b"><div class="tg"><span class="st">${lab}</span>${r.list?`<span class="cn">${esc(r.list)}</span>`:''}</div><ul class="lis">${(r.items||[]).map(x=>`<li style="--c:${cv(COLORS[x.cat]||COLORS[6])}">${esc(x.text)}</li>`).join('')}</ul><div class="ta">${r.undone?'':`<button data-lsopen="${r.lid||''}">查看清單</button>`}${und}</div></div></div>`;
   }
   const e=r.snap,k=catIdx(e.color),d=parseYmd(e.date);
-  const lab=r.undone?'已撤銷':{add:'已新增',update:'已修改',delete:'已刪除'}[r.type];
+  const lab=r.undone?'已撤銷':{add:'已新增',update:'已修改',delete:'已刪除',repeat:'已新增重複事項'}[r.type];
   let was='';
+  if(r.type==='repeat'&&r.rule)was=`<div class="was">${esc(r.rule)}</div>`;
   if(r.type==='update'&&r.before&&!r.undone){
     const b=r.before,c=[];
     if(b.date!==e.date||fmtTime(b)!==fmtTime(e))c.push(`原定 ${md(b.date)} ${fmtTime(b)}`);

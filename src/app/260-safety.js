@@ -8,7 +8,7 @@ const SF_SKIP=e=>e&&['vault','vaultkey','gcal','prefs'].includes(e.cfg);
 const SF_BOOK=['updatedAt','gcId','gcKey','gcAt','gcPushed','gcRec'];
 function sfKind(e){
   if(!e||!e.cfg)return '行程';
-  return ({list:'清單',li:'清單',note:'記事',goal:'人生規劃',ach:'人生規劃',review:'人生規劃',holidays:'設定',gcal:'設定',prefs:'設定',vault:'備忘錄',vaultkey:'備忘錄'})[e.cfg]||'其他';
+  return ({sr:'行程',list:'清單',li:'清單',note:'記事',goal:'人生規劃',ach:'人生規劃',review:'人生規劃',holidays:'設定',gcal:'設定',prefs:'設定',vault:'備忘錄',vaultkey:'備忘錄'})[e.cfg]||'其他';
 }
 function sfTitle(e){
   if(!e)return '';
@@ -57,7 +57,8 @@ function planRestore(cur,snap,now){
 /* 合併後新增了多少個刪除（用於偵測大量刪除） */
 function countNewDeletes(before,after){
   const live=new Set((before||[]).filter(e=>e&&!e.deleted&&!SF_SKIP(e)).map(e=>e.id));
-  let n=0;for(const e of after||[])if(e&&e.deleted&&live.has(e.id))n++;
+  /* 重複事項的每一次由系列產生及清理，不計入大量刪除 */
+  let n=0;for(const e of after||[])if(e&&e.deleted&&!e.sr&&live.has(e.id))n++;
   return n;
 }
 /* AI 動作：分開需要確認的大量刪除 */

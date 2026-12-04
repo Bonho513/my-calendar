@@ -51,6 +51,27 @@
 - 清單：`{id:'ls-…', cfg:'list', name, order, updatedAt}`
 - 清單事項：`{id:'li-…', cfg:'li', list, text, cat, catSrc, done, doneAt, due, note, order, updatedAt}`（用 `due` 而非 `date`，小工具會忽略）。`cat` 是 `CATS` 的索引（0–6），`catSrc` 為 `'auto'`（關鍵字判斷）、`'ai'`（AI 判斷）或 `'user'`（使用者指定，永不自動覆蓋）。`listReconcile()` 在每次 `render()` 開頭，按 `updatedAt` 較新者雙向同步清單事項與日曆事項（包括分類顏色；日曆事項的 `licat` 記錄顏色來自哪個分類）。
 
+### 重複事項及上課時間表（`330-series.js`）
+
+- 系列記錄：`{id:'sr-…', cfg:'sr', title, allDay, start, end, location, notes, color, freq:'d'|'wd'|'w'|'m', iv:1|2, days:[0–6，JS getDay], from, until, skipHol, tt, ex:[日期], rv, updatedAt}`。
+- 每一次是一般事項：id `'sv-' + 系列 id 去掉 'sr-' + '-' + yyyymmdd`（確定性，各裝置產生相同 id），欄位 `sr`（系列 id）、`srv`（產生時的系列 `rv`）。`srReconcile()` 在 `render()` 開頭產生今日起 `SR_AHEAD`（56）日；月曆或週曆看得較遠時 `srEnsure()` 延伸。
+- 產生的事項 `updatedAt = 系列 rv`，所以各裝置版本相同；使用者改動（較新）一定勝出。只有「原樣」（未完成、沒有 `srx`）的每一次會跟系列更新或清除。
+- 單次修改：設 `srx:1`。單次刪除：日期記入系列 `ex`（墓碑過期後亦不會重生）。因假期暫停而刪的墓碑有 `srh:1`，假期取消後恢復。
+- 「改這次及之後」（`srEditFrom`）：日期在今日之後就分拆（舊系列 `until` 改為前一日，新系列由該日開始）；今日或以前就原地更新（今日起生效）。「刪除這次及之後」（`srDeleteFrom`）改 `until`，由開始日刪除則整個系列刪除。
+- 上課（`tt:1`，`#ovTT` 上課時間表，每節一個系列，`skipHol` 預設開）：沒有勾選、不計入完成進度（`isTask()`）、逾期、每週回顧；今日頁 `ttLine()` 顯示「上緊／下一節」，完結後收入「已上 n 節」；明日只顯示「n 節課」一行；「之後」不列課堂，其他重複事項只列下一次。
+- 大量刪除安全網不計算有 `sr` 的墓碑。AI 動作 `repeat`（建立系列）、`repeat_stop`（這次及之後刪除）；AI 對話只看到重複事項最近兩星期的每一次（附 `repeat` 規則文字）。
+
+### 搜尋（`340-search.js`、`#ovSearch`）
+
+- 頂部放大鏡開啟，只在本機搜尋：行程（標題、地點、備註）、清單事項、記事及優惠券、人生規劃（目標、步驟、成就）。空格分隔多個字詞，全部符合才算。
+- 行程未來的排先（近到遠），之後是過去（近到遠）；重複事項每個系列只列一次。點選結果直接開啟編輯畫面。
+
+### Siri 加事項（`350-siri.js`、`#ovSiri`、伺服器第 5 版）
+
+- 捷徑：「要求輸入」→「URL 編碼」→「文字」（`同步網址?act=siri&key=同步密碼&text=` + 已編碼文字）→「取得 URL 的內容」→「朗讀文字」。伺服器 `siri_()` 即時寫入雲端並回覆一句。
+- 「用 AI 理解日期及時間」：App POST `{act:'aikey', ai:{k,b,m}, tz}`，伺服器存於指令碼屬性 `ai`（`ai:null` 刪除）。沒有啟用時加入今日全日待辦。重複句子只寫系列記錄，App 開啟時產生每一次。
+- Siri 加入的記錄有 `via:'siri'`，同步後 `siriNotice()` 以本機 `cal.siriSeen` 提示一次。
+
 ### 自動分類
 
 - `classify(text)` 以關鍵字規則（優先次序：截止 → 健康 → 運動 → 學習 → 工作 → 生活）即時判斷，找不到回傳 -1。
@@ -96,7 +117,7 @@
 - `planRestore()` 把快照以新修改寫回（`updatedAt` 為現在），不改動備忘錄及 `cfg-gcal`／`cfg-prefs`，亦不刪除快照沒有的設定。還原前一定先另存快照。
 - AI 一次刪除三項或以上（`aiSplitDeletes`）會暫緩，在對話顯示確認卡（`aiDelBlock`）。
 
-### 推送通知（`300-push.js`、`sw.js`、伺服器第 4 版）
+### 推送通知（`300-push.js`、`sw.js`、伺服器第 4 版或以上）
 
 - 只有主畫面 App（iOS 16.4 或以上）可以開啟；需要 `manifest.webmanifest`（`display: standalone`）及 `sw.js`。
 - 流程：`Notification.requestPermission()`（必須在按鈕事件內第一個呼叫）→ `?act=vapid` 取得公鑰 → `pushManager.subscribe` → POST `{act:'sub', sub, prefs, tz}`。偏好：`ev` 行程開始前（提早時間跟「提早提醒」）、`dl` 截止及考試前一晚、`cp` 優惠券到期、`brief` 早晨摘要、`review` 星期日回顧。
@@ -125,12 +146,12 @@
 - 外觀：預設深色（`settings.theme` 為 `dark`／`light`／`auto`，只存本機，`src/app/325-theme.js`）。顏色 token 在 `src/styles/010-base.css`：`--bg`、`--surface`、`--surface-2`、`--ink`、`--muted`、`--faint`、`--line`、`--line-hi`、`--accent`、`--on-color`、`--ok`、`--warn`、`--danger`、`--tkt`、`--violet`、分類色 `--k0`…`--k6`。舊名 `--cyan`、`--cobalt`、`--ai`、`--glass` 指向新 token。新樣式一律用 token，不寫死色碼；半透明用 `color-mix(in srgb,var(--x) N%,transparent)`。
 - 主畫面 App 狀態列是 `black-translucent`（白字），改 meta 不會影響已加入主畫面的 App，所以預設保持深色；淺色在主畫面 App 頂部加深色窄條。
 - `src/styles/900-clean.css` 最後載入，集中覆蓋舊樣式；改介面先看這個檔。
-- 今日頁次序（`renderTodo`）：大日期標題 → 快速新增 → 進度條及下一項 → 逾期 → 今日 → 健身卡 → 清單（前 4 項）→ 明日 → 之後 → 記事（只顯示 7 日內到期優惠券及置頂）→「更多」（記事、人生規劃、備忘錄）。分組用 `grp(title,{cnt,act,cls,body})`：標題在外、內容在 `.gl` 圓角組。
+- 今日頁次序（`renderTodo`）：大日期標題 → 快速新增 → 進度條、下一節課及下一項 → 逾期 → 今日 → 健身卡 → 清單（前 4 項）→ 明日 → 之後 → 記事（只顯示 7 日內到期優惠券及置頂）→「更多」（上課時間表、記事、人生規劃、備忘錄）。分組用 `grp(title,{cnt,act,cls,body})`：標題在外、內容在 `.gl` 圓角組。
 - 區塊樣式：`.chk` 圓形勾選（顏色用 `--c`）、`.sempty` 空白提示、`.donefold` 已完成摺疊、`.more-btn`、`.mrow` 設定式列。
 - 類別顏色（`CATS`）資料仍存原色碼：工作 #4F7BFF、截止 #FFC94D、生活 #FF6F9C、運動 #3FE0A5、學習 #A98BFF、健康 #3FD3F0、其他 #8C97B8；畫面一律經 `cv(色碼)` 轉成主題變數（例如 `--c:${cv(e.color)}`）。
 - 密度（2026-12-03 用戶要求「唔好似老人家版本」）：內文 14px、列標題 15px、分組標題 15px、大日期 38px、列上下 padding 9px；輸入框保持 16px（低於 16px 時 iPhone 聚焦會自動放大）。
 - 縮放：`*{touch-action:manipulation}`——雙擊不放大，兩指拉闊仍可放大；viewport 不可加 `user-scalable=no` 或 `maximum-scale`。
-- 頂部只有「＋」及設定；`#syncBtn` 平時隱藏，同步失敗（`body.syncerr`）才顯示。月曆格用彩色圓點，不顯示文字。
+- 頂部有搜尋、「＋」及設定；`#syncBtn` 平時隱藏，同步失敗（`body.syncerr`）才顯示。月曆格用彩色圓點，不顯示文字。
 
 ## 本機預覽
 

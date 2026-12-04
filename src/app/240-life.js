@@ -4,6 +4,7 @@ const LF_HZ=[['y1','今年'],['y3','三年內'],['y5','五年內'],['life','人�
 const LF_EX=['考取專業證書','存夠一筆儲蓄','完成半馬拉松','學一種新語言','同家人去旅行'];
 const ICON_MTN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 4 6.5 2.5-4L21 20z"/><path d="M14 4v5M14 4l4 1.5L14 7"/></svg>';
 const ICON_LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>';
+const TT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/></svg>';
 const NT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>';
 const ICON_STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 const lfLeft=g=>g.due?Math.round((parseYmd(g.due)-parseYmd(todayStr()))/864e5):null;
@@ -28,6 +29,7 @@ function spaceTiles(){
   const cps=all.filter(n=>n.kind==='coupon'&&!n.used&&!(ntDays(n)<0)).length;
   const row=(attr,ic,t,sub)=>`<button class="mrow" ${attr}><i>${ic}</i><b>${t}</b><span>${esc(sub)}</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>`;
   return reviewBanner()+`<section class="grp more"><div class="gh"><b>更多</b></div><div class="gl">`+
+    row('data-ttopen',TT_ICON,'上課時間表',ttSummary())+
     row('data-ntopen',NT_ICON,'記事',all.length?(cps?`${cps} 張優惠券未使用`:`${all.length} 項`):'優惠券、會員號碼')+
     row('data-lfopen',ICON_MTN,'人生規劃',ls)+
     row('data-vtopen',ICON_LOCK,'備忘錄',h?`已加密　${vtRecs().length} 項`:'加密保存密碼')+`</div></section>`;

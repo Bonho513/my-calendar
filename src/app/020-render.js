@@ -1,7 +1,9 @@
 /* ---------- render ---------- */
 let slideDir='';
 function render(){
-  if(listReconcile()|ntReconcile()|prefsReconcile()){persist();scheduleSync()}
+  if(view==='month')srEnsure(ymd(new Date(cursor.getFullYear(),cursor.getMonth()+1,7)));
+  else if(view!=='todo'&&view!=='ai')srEnsure(ymd(addDays(view==='day'?parseYmd(selected):startOfWeek(cursor),13)));
+  if(listReconcile()|ntReconcile()|prefsReconcile()|srReconcile()){persist();scheduleSync()}
   document.body.classList.toggle('ai',view==='ai');
   document.body.classList.toggle('todo',view==='todo');
   document.body.classList.toggle('cal',view==='day'||view==='week');
@@ -60,10 +62,10 @@ function freeSlots(ds){
 }
 function renderDayMetrics(ds){
   const evs=eventsOn(ds),timed=evs.filter(e=>!e.allDay);
-  const hrs=timed.reduce((a,e)=>a+hoursOf(e),0),done=evs.filter(e=>e.done).length;
+  const hrs=timed.reduce((a,e)=>a+hoursOf(e),0),tasks=evs.filter(isTask),done=tasks.filter(e=>e.done).length;
   const slots=freeSlots(ds),longest=slots.reduce((a,[x,y])=>Math.max(a,y-x),0)/60;
   return `<div class="metrics">
-    <div class="metric"><b>${done}<small>/ ${evs.length}</small></b><span>已完成</span></div>
+    <div class="metric"><b>${done}<small>/ ${tasks.length}</small></b><span>已完成</span></div>
     <div class="metric"><b>${fmtH(hrs)}<small>小時</small></b><span>已排時間</span></div>
     <div class="metric"><b>${slots.length?fmtH(longest):'0'}<small>小時</small></b><span>最長空檔</span></div></div>`;
 }
@@ -90,7 +92,7 @@ function renderTimeline(ds){
   for(const[a,b]of freeSlots(ds)){h+=`<div class="free" data-free="${ds}|${fromMin(a)}|${fromMin(b)}" role="button" tabindex="0" style="top:${y(a)+3}px;height:${y(b)-y(a)-6}px">${ICON_PLUS}空檔 ${fmtH((b-a)/60)} 小時　${fromMin(a)}–${fromMin(b)}</div>`}
   for(const it of layoutCols(items)){
     const e=it.ev,top=y(it.s)+1,ht=Math.max(y(it.e)-y(it.s)-3,22),short=ht<44;
-    h+=`<div class="blk ${short?'short':''} ${e.done?'done':''}" data-id="${e.id}" tabindex="0" style="--c:${cv(e.color||COLORS[0])};top:${top}px;height:${ht}px;left:calc(56px + (100% - 64px) * ${it.col/it.n});width:calc((100% - 64px) / ${it.n} - 4px)">
+    h+=`<div class="blk ${short?'short':''} ${e.done?'done':''} ${e.tt?'tt':''}" data-id="${e.id}" tabindex="0" style="--c:${cv(e.color||COLORS[0])};top:${top}px;height:${ht}px;left:calc(56px + (100% - 64px) * ${it.col/it.n});width:calc((100% - 64px) / ${it.n} - 4px)">
       <button class="bchk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button>
       <div class="bt">${esc(e.title)}</div><div class="bm">${fmtTime(e)}${e.location?'　'+esc(e.location):''}</div></div>`;
   }
@@ -124,7 +126,7 @@ function evRow(e){
   const parts=[];
   if(e.location)parts.push(`<span>${ICON_PIN}${esc(e.location)}</span>`);
   if(e.notes)parts.push(esc(e.notes));
-  return `<div class="ev ${e.done?'done':''}" data-id="${e.id}" style="--c:${cv(e.color||COLORS[0])}" tabindex="0">${timeCol(e)}<div class="bar"></div><div class="b"><div class="ti">${esc(e.title)}</div>${parts.length?`<div class="sub">${parts.join('\n')}</div>`:''}${ntChip(ntMatches(e))}</div><button class="chk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button></div>`;
+  return `<div class="ev ${e.done?'done':''} ${e.tt?'tt':''}" data-id="${e.id}" style="--c:${cv(e.color||COLORS[0])}" tabindex="0">${timeCol(e)}<div class="bar"></div><div class="b"><div class="ti">${esc(e.title)}</div>${parts.length?`<div class="sub">${parts.join('\n')}</div>`:''}${ntChip(ntMatches(e))}</div><button class="chk ${e.done?'on':''}" data-done="${e.id}" aria-label="標記完成"></button></div>`;
 }
 function relLabel(ds){
   const diff=Math.round((parseYmd(ds)-parseYmd(todayStr()))/864e5);
@@ -164,7 +166,7 @@ function renderWeek(s){
 function rangeEvents(s,n=7){const a=ymd(s),b=ymd(addDays(s,n-1));return live().filter(e=>e.date>=a&&e.date<=b)}
 function renderStats(s){
   const evs=rangeEvents(s),prev=rangeEvents(addDays(s,-7));
-  const today0=todayStr(),dueEvs=evs.filter(e=>e.date<=today0),total=evs.length,due=dueEvs.length,done=dueEvs.filter(e=>e.done).length,pct=due?Math.round(done/due*100):0;
+  const today0=todayStr(),dueEvs=evs.filter(e=>e.date<=today0&&isTask(e)),total=evs.filter(isTask).length,due=dueEvs.length,done=dueEvs.filter(e=>e.done).length,pct=due?Math.round(done/due*100):0;
   const hrs=evs.reduce((a,e)=>a+hoursOf(e),0),phrs=prev.reduce((a,e)=>a+hoursOf(e),0),delta=hrs-phrs;
   let busiest=null,bh=0;for(let i=0;i<7;i++){const ds=ymd(addDays(s,i)),h=eventsOn(ds).reduce((a,e)=>a+hoursOf(e),0);if(h>bh){bh=h;busiest=ds}}
   const C=2*Math.PI*48,dash=pct/100*C;

@@ -1,0 +1,65 @@
+/* ---------- 重複事項、上課時間表、搜尋、Siri ---------- */
+.wdays{display:flex;gap:5px;flex-wrap:wrap}
+.wdays button{width:36px;height:34px;border-radius:9px;background:var(--surface-2);color:var(--muted);font-size:14px;font-weight:500}
+.wdays button.on{background:var(--accent);color:var(--on-color);font-weight:600}
+.rep-more{display:grid;gap:12px;margin-top:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.rep-more .field{margin:0}
+.rep-info{margin:8px 0 0;color:var(--accent)}
+.sr-ask-b{display:grid;gap:10px}
+.sr-ask-b .btn{width:100%}
+
+/* 上課：沒有勾選，以小方點標示 */
+.chk.ttmk{border:0;width:21px;height:21px;display:grid;place-items:center;background:none}
+.chk.ttmk::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+.ev.tt .chk,.blk.tt .bchk{display:none}
+.td.tt.past .ti,.td.tt.past .tm{color:var(--muted)}
+.td.tt.now{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tds-t .cls{font-size:12.5px;color:var(--muted)}
+.tdsum .nx.tt b{color:var(--ink)}
+.tdsum .nx.tt.now b{color:var(--accent)}
+.ttsum{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;text-align:left;font-size:14px;color:var(--muted);--c:var(--k0)}
+.ttsum+.td{border-top:1px solid var(--line)}
+
+/* 上課時間表 */
+.tt-term{margin-bottom:4px}
+.tt-termsave{display:block;margin:0 0 16px;padding:2px 0;font-size:13px;color:var(--accent)}
+.tt-list{display:grid;gap:14px;margin-bottom:14px}
+.tt-day>b{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:0 2px 6px}
+.tt-slot{display:flex;gap:12px;align-items:center;width:100%;padding:9px 12px;text-align:left;background:var(--surface-2);border-radius:10px}
+.tt-slot+.tt-slot{margin-top:4px}
+.tt-slot .tm{width:44px;flex:none;font-size:13px;font-weight:500;line-height:1.25}
+.tt-slot .tm small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.tt-slot .b{display:flex;flex-direction:column;min-width:0}
+.tt-slot .ti{font-size:15px}
+.tt-slot .meta{font-size:12px;color:var(--muted)}
+.tt-form{margin-top:6px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tt-form h4{margin-top:0}
+
+/* 搜尋 */
+#ovSearch .sheet{min-height:72vh}
+.sq-wrap{position:relative;margin-bottom:12px}
+.sq-wrap svg{position:absolute;left:12px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.sq-wrap input{padding-left:38px}
+.sres{display:grid;gap:18px}
+.sres-g>b{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin:0 4px 6px}
+.sres-l{background:color-mix(in srgb,var(--ink) 4%,transparent);border-radius:12px;overflow:hidden}
+.sr-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;text-align:left;border-top:1px solid var(--line)}
+.sres-l>.sr-item:first-child{border-top:0}
+.sr-item i{width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,var(--accent))}
+.sr-item .b{flex:1;min-width:0;display:flex;flex-direction:column}
+.sr-item .ti{font-size:15px;line-height:1.3;word-break:break-word}
+.sr-item .meta{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-item .when{flex:none;font-size:12px;color:var(--muted);text-align:right}
+.sr-item .when.past{color:var(--faint)}
+.sr-item mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.sres-empty{padding:28px 8px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6}
+.sr-more{display:block;width:100%;padding:9px;font-size:13px;color:var(--accent);border-top:1px solid var(--line)}
+
+/* Siri */
+.siri-steps{margin:0;padding-left:20px;display:grid;gap:10px;font-size:14px;line-height:1.55}
+.siri-steps b{font-weight:600}
+.siri-steps code{font-family:inherit;padding:1px 6px;border-radius:5px;background:var(--surface-2);font-size:13px}
+.siri-copy{display:flex;gap:8px;margin:12px 0 18px}
+.siri-copy .btn{flex:1}
+.siri-st{font-size:13px;color:var(--muted);margin:0 0 10px}
+.siri-st.ok{color:var(--ok)}

@@ -31,7 +31,7 @@ function reviewStats(list,mon,now,cats){
   const cps=live.filter(n=>n.cfg==='note'&&n.kind==='coupon');
   return {
     week:{start:mon,end:sun},
-    ev:{total:wk.length,done:wk.filter(e=>e.done).length,hours:Math.round(wk.reduce((a,e)=>a+hrs(e),0)*10)/10,
+    ev:{total:wk.filter(e=>!e.tt).length,done:wk.filter(e=>e.done&&!e.tt).length,hours:Math.round(wk.reduce((a,e)=>a+hrs(e),0)*10)/10,
       byCat:Object.entries(byCat).map(([k,v])=>[k,Math.round(v*10)/10]).sort((a,b)=>b[1]-a[1]),busiest:busiest(wk)},
     sport:wk.filter(e=>(e.geo||e.color===sportColor)&&(e.done||e.geo||e.date<today)).length,
     lists:live.filter(e=>e.cfg==='li'&&e.done&&inW(rvDay(e.doneAt))).length,

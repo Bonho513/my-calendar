@@ -34,8 +34,10 @@ $('#sendBtn').onclick=()=>send(chatIn.value);
 function chatPrompt(){
   const n=new Date(),def=ctxDate||todayStr();
   const from=ymd(addDays(n,-14)),to=ymd(addDays(n,120));
-  const list=live().filter(e=>e.date>=from&&e.date<=to).sort((a,b)=>(a.date+sortKey(a)).localeCompare(b.date+sortKey(b))).slice(0,220)
-    .map(e=>({id:e.id,title:e.title,date:e.date,start:e.allDay?null:e.start||null,end:e.allDay?null:e.end||null,allDay:!!e.allDay,location:e.location||'',category:CATS[catIdx(e.color)][0],done:!!e.done}));
+  /* 重複事項只放最近兩星期，避免課堂佔滿清單 */
+  const srTo=ymd(addDays(n,14)),srFrom=ymd(addDays(n,-2));
+  const list=live().filter(e=>e.date>=from&&e.date<=to&&(!e.sr||(e.date>=srFrom&&e.date<=srTo))).sort((a,b)=>(a.date+sortKey(a)).localeCompare(b.date+sortKey(b))).slice(0,220)
+    .map(e=>({id:e.id,title:e.title,date:e.date,start:e.allDay?null:e.start||null,end:e.allDay?null:e.end||null,allDay:!!e.allDay,location:e.location||'',category:CATS[catIdx(e.color)][0],done:!!e.done,...(e.sr?{repeat:srRuleText(srOf(e))||'重複'}:{}),...(e.tt?{class:true}:{})}));
   return `你是「我的日曆」App 內的 AI 助手，負責理解使用者的指示（繁體中文、廣東話、普通話或英文），並直接管理行事曆。
 現在：${ymd(n)} ${pad(n.getHours())}:${pad(n.getMinutes())}，星期${WK[n.getDay()]}。一週由星期一開始。
 預設日期：${def}（星期${WK[parseYmd(def).getDay()]}）。使用者沒有提到任何日期時，用這個日期。
@@ -52,6 +54,8 @@ ${JSON.stringify(ntCtx())}
 - 新增：{"type":"add","event":{"title":"","date":"YYYY-MM-DD","start":"HH:MM"|null,"end":"HH:MM"|null,"allDay":false,"location":"","notes":"","category":"工作"}}
 - 修改：{"type":"update","id":"現有 id","changes":{只放要改的欄位，欄位同上，另可用 "done":true/false}}
 - 刪除：{"type":"delete","id":"現有 id"}
+- 停止重複（這次及之後全部刪除）：{"type":"repeat_stop","id":"有 repeat 欄位的行程 id"}
+- 重複事項：{"type":"repeat","event":{同新增的 event，date 為第一次的日期},"freq":"daily|weekdays|weekly|biweekly|monthly","days":["一","三"],"until":"YYYY-MM-DD"|null,"skipHolidays":true|false,"class":true|false}
 - 加入清單：{"type":"todo","items":["事項一","事項二"],"list":"清單名稱（可省略，省略即加入目前清單）"}
 - 完成清單事項：{"type":"todo_done","id":"清單事項 id"}
 - 記低資料或優惠券：{"type":"note","kind":"coupon 或 note","title":"商戶或標題","value":"優惠內容，例如 滿$200減$30","code":"優惠碼，沒有則空","exp":"到期日 YYYY-MM-DD，沒有則空","body":"使用條件或內容"}
@@ -62,7 +66,7 @@ ${JSON.stringify(ntCtx())}
 - 「聽日/明天、後日/後天、下星期三、月尾、15號」等換算成實際日期；只講日子未講月份時取最近的未來日期。「下星期X」= 下一個日曆週的星期X；「今個星期X/這星期X」= 本週。
 - 時間用 24 小時制：「下午3點/3pm」=15:00，「晚上7點半」=19:30，「中午」=12:00。沒有具體時間 → allDay=true，start/end 為 null。只有開始時間時，按事情性質估計合理的結束時間（例如會議 1 小時、溫習 2 小時）。
 - category：交功課、考試、報名、deadline → 截止；會議、工作任務 → 工作；溫習、上課、讀書 → 學習；食飯、聚會、生日 → 生活；運動 → 運動；睇醫生 → 健康；其他 → 其他。
-- 重複事件（例如「逢星期一，下兩個星期」）展開成多個 add，最多 20 個。
+- 重複事件（例如「逢星期一」「每日」「每兩週」「每月 5 號」）用 repeat，不要展開成多個 add；有講結束日或次數就填 until（例如「下兩個星期」→ 第二週的最後一日）。上課、課堂、班別（例如高一戊、初三己）→ class:true。有 repeat 欄位的行程是重複事項：只改或刪一次用 update／delete；要取消之後全部用 repeat_stop。
 - 使用者說「做完、完成、搞掂」某件事 → 若是現有行程，update 該行程 "done":true；若是清單事項，用 todo_done。
 - 使用者要求「加入清單」「待辦」「要做」而沒有具體日期或時間 → 用 todo；有具體日期或時間 → 用 add。
 - 使用者要求記低資料（例如優惠券、會員號碼、地址、尺寸）→ 用 note；優惠券用 kind coupon 並盡量填 value、code、exp。查詢優惠券或記事時，直接在 reply 回答。
@@ -143,8 +147,15 @@ function applyActions(acts){
   const res=[],now=Date.now();
   for(const a of (Array.isArray(acts)?acts:[]).slice(0,25)){
     if(a.type==='add'){const e=normEvent(a.event);if(!e)continue;const ev={id:uid(),...e,updatedAt:now};events.push(ev);res.push({type:'add',id:ev.id,snap:{...ev}})}
-    else if(a.type==='update'){const ev=events.find(x=>x.id===a.id&&!x.deleted&&!x.cfg);if(!ev)continue;const before={...ev};Object.assign(ev,normChanges(a.changes),{updatedAt:now});res.push({type:'update',id:ev.id,before,snap:{...ev}})}
-    else if(a.type==='delete'){const ev=events.find(x=>x.id===a.id&&!x.deleted&&!x.cfg);if(!ev)continue;const before={...ev};ev.deleted=true;ev.updatedAt=now;res.push({type:'delete',id:ev.id,before,snap:before})}
+    else if(a.type==='update'){const ev=events.find(x=>x.id===a.id&&!x.deleted&&!x.cfg);if(!ev)continue;const before={...ev};Object.assign(ev,normChanges(a.changes),{updatedAt:now});if(ev.sr)ev.srx=1;res.push({type:'update',id:ev.id,before,snap:{...ev}})}
+    else if(a.type==='delete'){const ev=events.find(x=>x.id===a.id&&!x.deleted&&!x.cfg);if(!ev)continue;const before={...ev};if(ev.sr)srDeleteOne(ev);else{ev.deleted=true;ev.updatedAt=now}res.push({type:'delete',id:ev.id,before,snap:before})}
+    else if(a.type==='repeat_stop'){const ev=events.find(x=>x.id===a.id&&!x.deleted&&x.sr);const s=ev&&srOf(ev);if(!s)continue;const before={...ev},sstop={id:s.id,until:s.until||'',del:!!s.deleted};srDeleteFrom(s,ev.date);res.push({type:'delete',id:ev.id,before,sstop,snap:{...before,title:before.title+'（之後不再重複）'}})}
+    else if(a.type==='repeat'){
+      const e=normEvent(a.event);if(!e)continue;
+      const fq=String(a.freq||'weekly'),WD='日一二三四五六',days=(Array.isArray(a.days)?a.days:[]).map(x=>WD.indexOf(String(x).replace(/星期|週|周/g,'').trim())).filter(x=>x>=0);
+      const rule={freq:fq==='daily'?'d':fq==='weekdays'?'wd':fq==='monthly'?'m':'w',iv:fq==='biweekly'?2:1,days:/weekly/.test(fq)?(days.length?days:[parseYmd(e.date).getDay()]):[],from:e.date,until:/^\d{4}-\d{2}-\d{2}$/.test(String(a.until||''))?a.until:'',skipHol:a.skipHolidays!==false&&(a.skipHolidays===true||!!a.class)};
+      const s=srCreate({...e,tt:a.class?1:0},rule);res.push({type:'repeat',id:s.id,rule:srRuleText(s),snap:{...e,date:e.date}});
+    }
     else if(a.type==='todo'){
       const texts=(Array.isArray(a.items)?a.items:[a.text]).map(x=>String(x||'').replace(/\n/g,' ').trim()).filter(Boolean).slice(0,20);if(!texts.length)continue;
       const nm=String(a.list||'').trim();let l=(nm&&lsLists().find(x=>x.name===nm))||lsActive();if(!l)l=lsNew(nm?nm.slice(0,30):'我的清單');
@@ -184,7 +195,10 @@ function undo(key){
   else if(r.type==='todo'){for(const id of r.ids||[]){const x=events.find(e=>e.id===id);if(x){x.deleted=true;x.updatedAt=now}}}
   else if(r.type==='tdone'){const x=events.find(e=>e.id===r.id);if(x){x.done=r.was;if(!r.was)x.doneAt=0;x.updatedAt=now}}
   else{const ev=events.find(e=>e.id===r.id);
-    if(r.type==='add'){if(ev){ev.deleted=true;ev.updatedAt=now}}
+    if(r.type==='repeat'){const s=srById(r.id);if(s)srDeleteFrom(s,s.from)}
+    else if(r.type==='add'){if(ev){ev.deleted=true;ev.updatedAt=now}}
+    else if(r.sstop){const s=srById(r.sstop.id);if(s){s.until=r.sstop.until;s.deleted=r.sstop.del;s.rv=s.updatedAt=now;srKey=''}}
+    else if(r.type==='delete'&&ev&&ev.sr){const s=srOf(ev);if(s){s.ex=(s.ex||[]).filter(x=>x!==ev.date);s.updatedAt=now}Object.assign(ev,r.before,{deleted:false,updatedAt:now})}
     else if(ev){Object.assign(ev,r.before,{deleted:false,updatedAt:now})}}
   r.undone=true;persist();saveChat();scheduleSync();renderChat();toast('已撤銷');
 }

@@ -16,13 +16,13 @@ def live(evs, cfg=None):
     return [e for e in evs if not e.get('deleted') and (e.get('cfg') == cfg)]
 
 
-def test_boot_sync_and_server_v4(app, gas):
+def test_boot_sync_and_server_latest(app, gas):
     gas([ev(1), ev(2)])
     a = app()
     a.page.wait_for_timeout(800)
     assert a.errors == []
     assert {e['id'] for e in live(a.events())} == {'e1', 'e2'}
-    assert a.settings()['gdServer'] == 4
+    assert a.settings()["gdServer"] == 5
     snaps = a.snaps()
     assert [s['reason'] for s in snaps] == [] or all(s['id'].startswith(('d-', 'o-')) for s in snaps)
     a.settings_open()
@@ -368,4 +368,248 @@ def test_clean_ui_today_order_and_theme(app, gas):
     a.page.reload()
     a.page.wait_for_timeout(800)
     assert a.page.evaluate('document.documentElement.dataset.theme') == 'light'
+    assert a.errors == []
+
+
+# ---------- 重複事項、上課時間表、搜尋、Siri ----------
+from zoneinfo import ZoneInfo
+import urllib.request
+import urllib.parse
+
+MO = lambda: dt.datetime.now(ZoneInfo('Asia/Macau'))
+MT = lambda n=0: (MO().date() + dt.timedelta(days=n))
+JSWD = lambda d: (d.weekday() + 1) % 7  # JS getDay()：星期日 = 0
+
+
+def _goto_day(a, d):
+    """月曆頁跳到某日並開啟該日清單。"""
+    a.page.click('.dock [data-v="month"]')
+    a.page.wait_for_timeout(250)
+    for _ in range(3):
+        if a.page.query_selector(f'.cell[data-day="{d.isoformat()}"]:not(.out)'):
+            break
+        a.page.click('#next')
+        a.page.wait_for_timeout(250)
+    a.page.click(f'.cell[data-day="{d.isoformat()}"]:not(.out)')
+    a.page.wait_for_timeout(250)
+
+
+def test_repeat_series_edit_and_delete(app, gas):
+    gas([])
+    a = app()
+    t = MT()
+    a.page.click('#addBtn')
+    a.page.wait_for_timeout(350)
+    a.page.fill('#fTitle', '週會')
+    a.page.fill('#fDate', t.isoformat())
+    a.page.check('#fAll')
+    a.page.select_option('#fRep', 'w')
+    assert a.page.is_visible('#fDays')
+    a.page.click('#saveBtn')
+    a.page.wait_for_timeout(400)
+    sr = live(a.events(), 'sr')
+    assert len(sr) == 1 and sr[0]['days'] == [JSWD(t)] and sr[0]['from'] == t.isoformat()
+    occ = sorted((e for e in live(a.events()) if e.get('sr') == sr[0]['id']), key=lambda e: e['date'])
+    assert [e['date'] for e in occ] == [(t + dt.timedelta(days=7 * i)).isoformat() for i in range(9)], '今日起 8 週，每週一次'
+    assert all(e['updatedAt'] == sr[0]['rv'] for e in occ), '產生的事項用系列版本作 updatedAt'
+
+    # 只改這一次
+    a.page.click('.dock [data-v="todo"]')
+    a.page.click(f'.td[data-id="{occ[0]["id"]}"] .ti')
+    a.page.wait_for_timeout(350)
+    assert a.page.input_value('#fRep') == 'w'
+    a.page.fill('#fTitle', '週會（提早）')
+    a.page.click('#saveBtn')
+    a.page.wait_for_selector('#ovSrAsk.show')
+    a.page.click('#srOne')
+    a.page.wait_for_timeout(300)
+    by = {e['id']: e for e in a.events()}
+    assert by[occ[0]['id']]['title'] == '週會（提早）' and by[occ[0]['id']].get('srx') == 1
+    assert by[occ[1]['id']]['title'] == '週會'
+
+    # 改這次及之後（下星期起）：分拆成新系列，之前的保持原樣
+    d1 = t + dt.timedelta(days=7)
+    _goto_day(a, d1)
+    a.page.click(f'.ev[data-id="{occ[1]["id"]}"] .ti')
+    a.page.wait_for_timeout(350)
+    a.page.fill('#fLoc', 'B201')
+    a.page.click('#saveBtn')
+    a.page.wait_for_selector('#ovSrAsk.show')
+    a.page.click('#srAfter')
+    a.page.wait_for_timeout(400)
+    evs = a.events()
+    srs = sorted(live(evs, 'sr'), key=lambda s: s['from'])
+    assert len(srs) == 2 and srs[0]['until'] == (d1 - dt.timedelta(days=1)).isoformat() and srs[1]['from'] == d1.isoformat()
+    new = sorted((e for e in live(evs) if e.get('sr') == srs[1]['id']), key=lambda e: e['date'])
+    assert new[0]['date'] == d1.isoformat() and all(e['location'] == 'B201' for e in new)
+    assert {e['id']: e for e in evs}[occ[0]['id']]['location'] == '', '之前的一次不受影響'
+    assert not any(e.get('sr') == srs[0]['id'] and e['date'] >= d1.isoformat() for e in live(evs)), '舊系列之後的不應保留'
+
+    # 只刪除這一次：記入 ex，之後不會再產生
+    d2 = t + dt.timedelta(days=14)
+    _goto_day(a, d2)
+    a.page.click(f'.ev[data-id="{new[1]["id"]}"] .ti')
+    a.page.wait_for_timeout(350)
+    a.page.click('#delBtn')
+    a.page.wait_for_selector('#ovSrAsk.show')
+    assert a.page.inner_text('#srOne') == '只刪除這一次'
+    a.page.click('#srOne')
+    a.page.wait_for_timeout(300)
+    s2 = {e['id']: e for e in a.events()}[srs[1]['id']]
+    assert d2.isoformat() in s2['ex']
+    a.page.reload()
+    a.page.wait_for_timeout(900)
+    assert not any(e.get('sr') == srs[1]['id'] and e['date'] == d2.isoformat() for e in live(a.events()))
+
+    # 刪除這次及之後
+    d3 = t + dt.timedelta(days=21)
+    _goto_day(a, d3)
+    a.page.click(f'.ev[data-id="{new[2]["id"]}"] .ti')
+    a.page.wait_for_timeout(350)
+    a.page.click('#delBtn')
+    a.page.wait_for_selector('#ovSrAsk.show')
+    a.page.click('#srAfter')
+    a.page.wait_for_timeout(300)
+    s2 = {e['id']: e for e in a.events()}[srs[1]['id']]
+    assert s2['until'] == (d3 - dt.timedelta(days=1)).isoformat()
+    assert [e['date'] for e in live(a.events()) if e.get('sr') == srs[1]['id']] == [d1.isoformat()]
+    assert a.errors == []
+
+
+def test_timetable_skips_holidays_and_shows_next_class(app, gas):
+    t = MT()
+    nxt_mon = t + dt.timedelta(days=(7 - t.weekday()) % 7 or 7)
+    hol = {'id': 'cfg-holidays', 'cfg': 'holidays', 'list': [{'id': 'h1', 'name': '學校假期', 'date': nxt_mon.isoformat(), 'yearly': False, 'type': 'own'}], 'updatedAt': NOW_MS()}
+    gas([hol])
+    a = app()
+    a.page.click('.dock [data-v="todo"]')
+    a.page.click('[data-ttopen]')
+    a.page.wait_for_selector('#ovTT.show')
+    a.page.click('#ttAdd')
+    a.page.click('#ttDays [data-wd="1"]')
+    a.page.click('#ttDays [data-wd="3"]')
+    a.page.fill('#ttStart', '08:00')
+    a.page.fill('#ttEnd', '08:45')
+    a.page.fill('#ttTitle', '高一戊 物聯網')
+    a.page.fill('#ttLoc', 'B201')
+    a.page.click('#ttSave')
+    a.page.wait_for_timeout(400)
+    srs = live(a.events(), 'sr')
+    assert sorted(s['days'][0] for s in srs) == [1, 3] and all(s['tt'] == 1 and s['skipHol'] for s in srs)
+    occ = [e for e in live(a.events()) if e.get('sr')]
+    assert occ and all(e['tt'] == 1 and e['title'] == '高一戊 物聯網' and JSWD(dt.date.fromisoformat(e['date'])) in (1, 3) for e in occ)
+    assert nxt_mon.isoformat() not in {e['date'] for e in occ}, '假期不上課'
+    assert '星期一' in a.page.inner_text('#ttList') and '星期三' in a.page.inner_text('#ttList')
+
+    # 今日的課：加一節今日稍後的課，今日頁顯示「下一節」，而且不計入待辦
+    now = MO()
+    if now.hour < 21:
+        st = f'{now.hour + 2:02d}:00'
+        assert a.page.is_visible('#ttForm') and a.page.input_value('#ttStart') == '08:45', '儲存後表格保留，開始時間接上一節'
+        a.page.click('#ttCancel')
+        a.page.click('#ttAdd')
+        a.page.click(f'#ttDays [data-wd="{JSWD(t)}"]')
+        a.page.fill('#ttStart', st)
+        a.page.fill('#ttEnd', f'{now.hour + 2:02d}:45')
+        a.page.fill('#ttTitle', '初三己')
+        a.page.click('#ttSave')
+        a.page.wait_for_timeout(300)
+        a.page.click('#ovTT [data-close]')
+        a.page.wait_for_timeout(300)
+        assert '下一節' in a.page.inner_text('.tdsum') and '初三己' in a.page.inner_text('.tdsum')
+        assert '節課' in a.page.inner_text('.tds-t')
+        assert a.page.query_selector('.td.tt button.chk') is None, '課堂沒有勾選'
+        assert '0 項' not in a.page.inner_text('.tds-t')
+    assert a.errors == []
+
+
+def test_global_search(app, gas):
+    t = MT()
+    seed = [
+        {'id': 'p1', 'title': '牙科覆診', 'date': (t - dt.timedelta(days=40)).isoformat(), 'allDay': False, 'start': '15:00', 'end': '16:00', 'location': '新馬路', 'color': '#3FD3F0', 'done': True, 'updatedAt': 1},
+        {'id': 'f1', 'title': '牙科覆診', 'date': (t + dt.timedelta(days=20)).isoformat(), 'allDay': False, 'start': '10:00', 'end': '11:00', 'color': '#3FD3F0', 'done': False, 'updatedAt': 1},
+        {'id': 'o1', 'title': '開會', 'date': t.isoformat(), 'allDay': True, 'color': '#4F7BFF', 'done': False, 'updatedAt': 1},
+        {'id': 'ls-1', 'cfg': 'list', 'name': '購物', 'order': 1, 'updatedAt': 1},
+        {'id': 'li-1', 'cfg': 'li', 'list': 'ls-1', 'text': '買牙膏', 'cat': 2, 'done': False, 'order': 1, 'updatedAt': 1},
+        {'id': 'nt-1', 'cfg': 'note', 'kind': 'note', 'title': '牙醫診所電話', 'body': '2833 1234', 'updatedAt': 1},
+    ]
+    gas(seed)
+    a = app()
+    a.page.click('#searchBtn')
+    a.page.wait_for_selector('#ovSearch.show')
+    assert '例如' in a.page.inner_text('#sres')
+    a.page.fill('#sq', '牙')
+    a.page.wait_for_timeout(300)
+    txt = a.page.inner_text('#sres')
+    assert '行程　2' in txt and '清單　1' in txt and '記事及優惠券　1' in txt
+    items = a.page.query_selector_all('[data-sqev]')
+    assert [i.get_attribute('data-sqev') for i in items] == ['f1', 'p1'], '未來的排先，之後是過去'
+    assert 'past' in items[1].query_selector('.when').get_attribute('class')
+    assert a.page.query_selector('#sres mark') is not None
+    a.page.fill('#sq', '牙科 新馬路')
+    a.page.wait_for_timeout(300)
+    assert [i.get_attribute('data-sqev') for i in a.page.query_selector_all('[data-sqev]')] == ['p1'], '多個字詞全部符合'
+    a.page.fill('#sq', '完全沒有')
+    a.page.wait_for_timeout(300)
+    assert '找不到' in a.page.inner_text('#sres')
+    a.page.fill('#sq', '牙科')
+    a.page.wait_for_timeout(300)
+    a.page.click('[data-sqev="f1"]')
+    a.page.wait_for_selector('#ovEdit.show')
+    assert a.page.input_value('#fTitle') == '牙科覆診' and not a.page.is_visible('#ovSearch')
+    assert a.errors == []
+
+
+def test_siri_settings_and_server_add(app, gas):
+    g = gas([])
+    a = app()
+    a.settings_open()
+    box = a.page.inner_text('#siriBox')
+    assert '嘿 Siri' in box and a.page.is_visible('#siriBox [data-siriopen]')
+    a.page.check('#sSiriAI')
+    a.page.wait_for_timeout(600)
+    assert 'ai' in g.state()['props'] and a.settings()['siriAI'] is True
+    assert 'sk-test' in g.state()['props']['ai']
+    a.page.click('#siriBox [data-siriopen]')
+    a.page.wait_for_selector('#ovSiri.show')
+    assert '已開啟' in a.page.inner_text('#siriAiSt') and '要求輸入' in a.page.inner_text('#ovSiri')
+    a.page.click('#ovSiri [data-close]')
+    # 模擬 Siri 捷徑呼叫（測試伺服器沒有 AI，會加入今日待辦）
+    q = urllib.parse.urlencode({'key': 'k1', 'act': 'siri', 'text': '買牛奶'})
+    say = urllib.request.urlopen(f'http://127.0.0.1:{g.port}/exec?{q}').read().decode()
+    assert '買牛奶' in say
+    a.page.evaluate("document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show'))")
+    a.page.evaluate("document.getElementById('syncBtn').click()")
+    a.page.wait_for_timeout(1500)
+    assert any(e['title'] == '買牛奶' and e.get('via') == 'siri' for e in live(a.events()))
+    assert 'Siri 已加入' in a.toast()
+    a.settings_open()
+    a.page.uncheck('#sSiriAI')
+    a.page.wait_for_timeout(600)
+    assert 'ai' not in g.state()['props']
+    assert a.errors == []
+
+
+def test_series_holiday_pause_and_resume(app, gas):
+    t = MT()
+    d = t + dt.timedelta(days=7)
+    sr = {'id': 'sr-x1', 'cfg': 'sr', 'title': '高一戊', 'allDay': False, 'start': '08:00', 'end': '08:45', 'location': '', 'notes': '', 'color': '#4F7BFF', 'tt': 1,
+          'freq': 'w', 'iv': 1, 'days': [JSWD(t)], 'from': t.isoformat(), 'until': '', 'skipHol': True, 'ex': [], 'rv': 1000, 'updatedAt': 1000}
+    g = gas([sr])
+    a = app()
+    oid = 'sv-x1-' + d.isoformat().replace('-', '')
+    assert any(e['id'] == oid for e in live(a.events())), '下星期應有一節'
+    hol = lambda lst, ts: {'id': 'cfg-holidays', 'cfg': 'holidays', 'list': lst, 'updatedAt': ts}
+    state = g.state()['data']['events']
+    g.set_events([e for e in state if e['id'] != 'cfg-holidays'] + [hol([{'id': 'h1', 'name': '假期', 'date': d.isoformat(), 'yearly': False, 'type': 'own'}], NOW_MS())])
+    a.page.evaluate("document.getElementById('syncBtn').click()")
+    a.page.wait_for_timeout(1500)
+    o = {e['id']: e for e in a.events()}[oid]
+    assert o.get('deleted') and o.get('srh') == 1, '假期暫停'
+    state = g.state()['data']['events']
+    g.set_events([e for e in state if e['id'] != 'cfg-holidays'] + [hol([], NOW_MS() + 5)])
+    a.page.evaluate("document.getElementById('syncBtn').click()")
+    a.page.wait_for_timeout(1500)
+    o = {e['id']: e for e in a.events()}[oid]
+    assert not o.get('deleted') and 'srh' not in o, '假期取消後恢復'
     assert a.errors == []
